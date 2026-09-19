@@ -1,4 +1,4 @@
-﻿using Dalamud.Utility;
+using Dalamud.Utility;
 using FFXIVClientStructs.FFXIV.Client.Enums;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using FFXIVClientStructs.Interop;
@@ -21,10 +21,10 @@ public unsafe partial class NodeBase {
             field = value;
             if (!value.IsEmpty) {
                 TryRegisterTooltipEvents();
-                tooltipType |= AtkTooltipType.Text;
+                tooltipType |= AtkTooltipManager.AtkTooltipType.Text;
             }
             else {
-                tooltipType &= ~AtkTooltipType.Text;
+                tooltipType &= ~AtkTooltipManager.AtkTooltipType.Text;
             }
         }
     }
@@ -41,10 +41,10 @@ public unsafe partial class NodeBase {
             field = value;
             if (value is not 0) {
                 TryRegisterTooltipEvents();
-                tooltipType |= AtkTooltipType.Action;
+                tooltipType |= AtkTooltipManager.AtkTooltipType.Action;
             }
             else {
-                tooltipType &= ~AtkTooltipType.Action;
+                tooltipType &= ~AtkTooltipManager.AtkTooltipType.Action;
             }
         }
     }
@@ -61,10 +61,10 @@ public unsafe partial class NodeBase {
             field = value;
             if (value is not 0) {
                 TryRegisterTooltipEvents();
-                tooltipType |= AtkTooltipType.Item;
+                tooltipType |= AtkTooltipManager.AtkTooltipType.Item;
             }
             else {
-                tooltipType &= ~AtkTooltipType.Item;
+                tooltipType &= ~AtkTooltipManager.AtkTooltipType.Item;
             }
         }
     }
@@ -81,10 +81,10 @@ public unsafe partial class NodeBase {
             field = value;
             if (value is not null) {
                 TryRegisterTooltipEvents();
-                tooltipType |= AtkTooltipType.Item;
+                tooltipType |= AtkTooltipManager.AtkTooltipType.Item;
             }
             else {
-                tooltipType &= ~AtkTooltipType.Item;
+                tooltipType &= ~AtkTooltipManager.AtkTooltipType.Item;
             }
         }
     }
@@ -102,7 +102,7 @@ public unsafe partial class NodeBase {
     /// </summary>
     public virtual void ShowTooltip() {
         if (ParentAddon is null) return; // Shouldn't be possible
-        if (tooltipType is AtkTooltipType.None) return;
+        if (tooltipType is AtkTooltipManager.AtkTooltipType.None) return;
 
         using var stringBuilder = new RentedSeStringBuilder();
         using var stringBuffer = new RentedAtkValues(1);
@@ -112,25 +112,25 @@ public unsafe partial class NodeBase {
 
         var tooltipArgs = new AtkTooltipManager.AtkTooltipArgs();
 
-        if (tooltipType.HasFlag(AtkTooltipType.Text)) {
+        if (tooltipType.HasFlag(AtkTooltipManager.AtkTooltipType.Text)) {
             tooltipArgs.TextArgs.AtkArrayType = 0;
             tooltipArgs.TextArgs.Text = stringBuffer[0].String;
         }
 
-        if (tooltipType.HasFlag(AtkTooltipType.Action)) {
+        if (tooltipType.HasFlag(AtkTooltipManager.AtkTooltipType.Action)) {
             tooltipArgs.ActionArgs.Flags = 1;
             tooltipArgs.ActionArgs.Kind = DetailKind.Action;
             tooltipArgs.ActionArgs.Id = (int)ActionTooltip;
         }
 
-        if (tooltipType.HasFlag(AtkTooltipType.Item) && InventoryItemTooltip is { } inventoryTooltip) {
+        if (tooltipType.HasFlag(AtkTooltipManager.AtkTooltipType.Item) && InventoryItemTooltip is { } inventoryTooltip) {
             tooltipArgs.ItemArgs.Kind = DetailKind.InventoryItem;
             tooltipArgs.ItemArgs.InventoryType = inventoryTooltip.Inventory;
             tooltipArgs.ItemArgs.Slot = inventoryTooltip.Slot;
             tooltipArgs.ItemArgs.BuyQuantity = -1;
             tooltipArgs.ItemArgs.Flag1 = 0;
         }
-        else if (tooltipType.HasFlag(AtkTooltipType.Item) && InventoryItemTooltip is null) {
+        else if (tooltipType.HasFlag(AtkTooltipManager.AtkTooltipType.Item) && InventoryItemTooltip is null) {
             tooltipArgs.ItemArgs.Kind = DetailKind.Item;
             tooltipArgs.ItemArgs.ItemId = (int)ItemTooltip;
             tooltipArgs.ItemArgs.BuyQuantity = -1;
@@ -192,6 +192,6 @@ public unsafe partial class NodeBase {
         }
     }
 
-    private AtkTooltipType tooltipType = AtkTooltipType.None;
+    private AtkTooltipManager.AtkTooltipType tooltipType = AtkTooltipManager.AtkTooltipType.None;
     private bool tooltipEventsRegistered;
 }

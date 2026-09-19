@@ -69,7 +69,7 @@ namespace Artisan.IPC
 
             Svc.PluginInterface.GetIpcProvider<Dictionary<int, string>>("Artisan.GetLists").RegisterFunc(GetLists);
             Svc.PluginInterface.GetIpcProvider<int, object>("Artisan.StartListById").RegisterAction(StartListById);
-            Svc.PluginInterface.GetIpcProvider<string, int, int>("Artisan.GetRelicToolListId").RegisterFunc(GetRelicToolListId);
+            Svc.PluginInterface.GetIpcProvider<int, uint, uint>("Artisan.GetRelicToolListId").RegisterFunc(GetRelicToolListId);
 
             Svc.PluginInterface.GetIpcProvider<ushort, int, object>("Artisan.CraftItemWithSubcrafts").RegisterAction(CraftItemWithSubcrafts);
 
@@ -126,7 +126,7 @@ namespace Artisan.IPC
 
             Svc.PluginInterface.GetIpcProvider<Dictionary<int, string>>("Artisan.GetLists").UnregisterFunc();
             Svc.PluginInterface.GetIpcProvider<int, object>("Artisan.StartListById").UnregisterAction();
-            Svc.PluginInterface.GetIpcProvider<string, int, int>("Artisan.GetRelicToolListId").UnregisterFunc();
+            Svc.PluginInterface.GetIpcProvider<int, int, int>("Artisan.GetRelicToolListId").UnregisterFunc();
 
             Svc.PluginInterface.GetIpcProvider<ushort, int, object>("Artisan.CraftItemWithSubcrafts").UnregisterAction();
 
@@ -564,12 +564,9 @@ namespace Artisan.IPC
             return dict;
         }
 
-        /// <summary>
-        /// Resolves a relic-tool premade list ID.
-        /// </summary>
-        public static int GetRelicToolListId(string stepName, int craftTypeSlot)
+        public static uint GetRelicToolListId(int stepOrdinal, uint craftTypeSlot)
         {
-            return RelicToolPremadeLists.TryGetListId(stepName, craftTypeSlot, out int listId) ? listId : 0;
+            return RelicToolPremadeLists.TryGetListId(stepOrdinal, craftTypeSlot, out uint listId) ? listId : 0;
         }
 
         /// <summary>
