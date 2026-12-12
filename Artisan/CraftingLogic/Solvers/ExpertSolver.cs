@@ -1,9 +1,7 @@
 ﻿using Artisan.CraftingLogic.CraftData;
 using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
-using ECommons.DalamudServices;
 using System.Collections.Generic;
-using TerraFX.Interop.Windows;
 using static Artisan.CraftingLogic.Solvers.ExpertSolverProfiles;
 using static Artisan.CraftingLogic.Solvers.ExpertSolverSettings;
 
@@ -11,19 +9,20 @@ namespace Artisan.CraftingLogic.Solvers;
 
 public class ExpertSolverDefinition : ISolverDefinition
 {
-    public string MouseoverDescription { get; set; } = "This is for expert recipes, it is not a more advanced standard recipe solver.";
+    /// <summary>The name other plugins know this solver by over IPC, whatever language the UI is in.</summary>
+    public const string EnglishName = "Expert Recipe Solver";
 
     public IEnumerable<ISolverDefinition.Desc> Flavours(CraftState craft)
     {
         if (craft.CraftExpert)
-            yield return new(this, 0, 0, "Expert Recipe Solver", craft.StatLevel < 90 ? "Requires Level 90" : !craft.UnlockedManipulation ? "You need to unlock Manipulation" : "");
+            yield return new(this, 0, 0, SolversStrings.ExpertRecipeSolver, craft.StatLevel < 90 ? "Requires Level 90" : !craft.UnlockedManipulation ? "You need to unlock Manipulation" : "");
     }
 
     public Solver Create(CraftState craft, int flavour) => new ExpertSolver();
 
     public IEnumerable<ISolverDefinition.Desc> Flavours()
     {
-        yield return new(this, 0, 0, "Expert Recipe Solver");
+        yield return new(this, 0, 0, SolversStrings.ExpertRecipeSolver);
     }
 }
 
@@ -81,7 +80,22 @@ public class ExpertSolver : Solver
         ActiveProfile = activeProfile;
     }
 
-    public override Recommendation Solve(CraftState craft, StepState step) => SolveNextStep(ActiveProfile, craft, step);
+    /// <summary>Off for the solver's own playouts, and wherever the rules alone are wanted.</summary>
+    public bool Lookahead { get; set; } = true;
+
+    public override Recommendation Solve(CraftState craft, StepState step)
+    {
+        // The rules label their branches ("mid pre quality: iq" and so on) for whoever reads the code; players get the
+        // lookahead's notes instead, which say what was weighed up and how the craft is expected to go
+        var rec = SolveNextStep(ActiveProfile, craft, step) with { Comment = "" };
+        if (Lookahead && P.Config.ExpertSolverLookahead)
+            rec = ExpertSolverLookahead.Improve(ActiveProfile, craft, step, rec);
+        return rec;
+    }
+
+    /// <summary>The quality the solver aims for: the recipe's required quality, else its top collectable tier (or its maximum, where the settings ask for that).</summary>
+    internal static int QualityTarget(ExpertSolverSettings cfg, CraftState craft)
+        => craft.CraftRequiredQuality > 0 ? craft.CraftRequiredQuality : (craft.IshgardExpert && cfg.MaxIshgardRecipes) || (craft.IsCosmic && cfg.MaxCosmicRecipes) ? craft.CraftQualityMax : craft.CraftQualityMin3; // TODO: reconsider, this is a bit of a hack
 
 
     public static Recommendation SolveNextStep(ExpertProfile profile, CraftState craft, StepState step)
@@ -113,7 +127,7 @@ public class ExpertSolver : Solver
         var progressDeficit = remainingProgress - estCarefulSynthProgress; // if >0, we need more progress before we can start finisher
         var cpAvailableForQuality = step.RemainingCP - reservedCPForProgress;
 
-        var qualityTarget = craft.CraftRequiredQuality > 0 ? craft.CraftRequiredQuality : (craft.IshgardExpert && cfg.MaxIshgardRecipes) || (craft.IsCosmic && cfg.MaxCosmicRecipes) ? craft.CraftQualityMax : craft.CraftQualityMin3; // TODO: reconsider, this is a bit of a hack
+        var qualityTarget = QualityTarget(cfg, craft);
         if (step.Index == 1)
         {
             // always open with special action

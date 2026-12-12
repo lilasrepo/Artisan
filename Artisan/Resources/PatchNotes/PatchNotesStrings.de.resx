@@ -1,0 +1,229 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Neuigkeiten in Artisan</value>
+  </data>
+  <data name="ButtonLabel" xml:space="preserve">
+    <value>Neuigkeiten</value>
+  </data>
+  <data name="LatestReleaseX" xml:space="preserve">
+    <value>{0} (aktuell)</value>
+  </data>
+  <data name="HeadingNewLook" xml:space="preserve">
+    <value>Neues Aussehen</value>
+  </data>
+  <data name="HeadingLanguages" xml:space="preserve">
+    <value>Sprachen</value>
+  </data>
+  <data name="HeadingCraftingLists" xml:space="preserve">
+    <value>Herstellungslisten</value>
+  </data>
+  <data name="HeadingSimulator" xml:space="preserve">
+    <value>Simulator</value>
+  </data>
+  <data name="HeadingMacros" xml:space="preserve">
+    <value>Makros</value>
+  </data>
+  <data name="HeadingWhileCrafting" xml:space="preserve">
+    <value>Beim Herstellen</value>
+  </data>
+  <data name="HeadingMisc" xml:space="preserve">
+    <value>Sonstiges</value>
+  </data>
+  <data name="HeadingRemoved" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="HeadingForOtherPlugins" xml:space="preserve">
+    <value>Für andere Plugins</value>
+  </data>
+  <data name="V501LightTheme" xml:space="preserve">
+    <value>Wähle mit dem Sonne/Mond-Knopf neben den Akzentfarben unten in der Seitenleiste ein helles oder dunkles Design.</value>
+  </data>
+  <data name="V501UISpacing" xml:space="preserve">
+    <value>Mehr auf dem Bildschirm? Unter {0} &gt; {1} &gt; {2} gibt es die Layouts „{3}“ und „{4}“, die Abstände und Zeilenhöhen in ganz Artisan verringern.</value>
+  </data>
+  <data name="V501ListProgressBars" xml:space="preserve">
+    <value>Neue Option unter {0} &gt; {1}: „{2}“. Ist sie aktiv, zählen die Fortschrittsbalken während einer laufenden Liste nur abgeschlossene Herstellungen, nicht die gerade laufende.</value>
+  </data>
+  <data name="V500Redesign" xml:space="preserve">
+    <value>Die Fenster von Artisan wurden mit einem neuen Design überarbeitet: Karten, Umschalter, Abschnittsüberschriften und eine einzige Akzentfarbe.</value>
+  </data>
+  <data name="V500AccentColour" xml:space="preserve">
+    <value>Wähle deine Akzentfarbe aus sechs Vorgaben unten in der Seitenleiste.</value>
+  </data>
+  <data name="V500SettingsSearch" xml:space="preserve">
+    <value>Die Einstellungen haben jetzt ein Suchfeld, das die Seite auf passende Optionen filtert.</value>
+  </data>
+  <data name="V500Tabs" xml:space="preserve">
+    <value>Alle Tabs wurden an ein besseres Layout angepasst; besonders hervorzuheben sind {0} und {1}, die komplett neu gestaltet wurden.</value>
+  </data>
+  <data name="V500Languages" xml:space="preserve">
+    <value>Artisan ist jetzt auf Deutsch, Französisch, Japanisch, Koreanisch, vereinfachtem Chinesisch und traditionellem Chinesisch verfügbar.</value>
+  </data>
+  <data name="V500LanguageDefault" xml:space="preserve">
+    <value>Standardmäßig folgt es der Sprache von Dalamud; in den Einstellungen kannst du eine andere wählen.</value>
+  </data>
+  <data name="V500ListEditor" xml:space="preserve">
+    <value>Der Listen-Editor wurde überarbeitet.</value>
+  </data>
+  <data name="V500Ingredients" xml:space="preserve">
+    <value>Der Tab „{0}“ zeigt jetzt, was dir noch fehlt und wo du es bekommst, nach Quelle gruppiert; bereits Abgedecktes wird eingeklappt. Die klassische Tabelle ist weiterhin als Option verfügbar.</value>
+  </data>
+  <data name="V500Preflight" xml:space="preserve">
+    <value>Wenn eine Liste mittendrin ein hergestelltes Material aufbrauchen würde, wirst du jetzt vor dem Start gewarnt und kannst die fehlenden Herstellungen hinzufügen.</value>
+  </data>
+  <data name="V500BellWalk" xml:space="preserve">
+    <value>Wenn du beim Auffüllen über Gehilfen nicht an einer Krämerklingel stehst, bietet Artisan jetzt an, dich zu einer sichtbaren zu führen (benötigt vnavmesh).</value>
+  </data>
+  <data name="V500TimeRemaining" xml:space="preserve">
+    <value>Das Fenster, das während einer laufenden Liste angezeigt wird, schätzt die Restzeit anhand deines tatsächlichen Tempos.</value>
+  </data>
+  <data name="V500SimulatorMerged" xml:space="preserve">
+    <value>Der alte GUI-Modus des Simulators und die {0} wurden zusammengeführt.</value>
+  </data>
+  <data name="V500MacroSim" xml:space="preserve">
+    <value>Du kannst ein Makro jetzt schon beim Erstellen simulieren: Wähle im Makro-Editor ein Rezept, und jeder Schritt zeigt die verbleibenden HP und die verbleibende Belastbarkeit.</value>
+  </data>
+  <data name="V500MacroSimAssumptions" xml:space="preserve">
+    <value>Die Simulation geht durchgehend vom Zustand „{0}“ aus und davon, dass jede Aktion gelingt. Sie zeigt also den Grundverlauf des Makros statt eines glücklichen oder unglücklichen Durchlaufs.</value>
+  </data>
+  <data name="V500MacroSimNoRecipe" xml:space="preserve">
+    <value>Ohne ausgewähltes Rezept zeigt jeder Schritt die bisher verbrauchten HP.</value>
+  </data>
+  <data name="V500MacroList" xml:space="preserve">
+    <value>Die Makroliste zeigt die Schrittzahl und die HP-Kosten jedes Makros auf einen Blick, und Makros lassen sich per Ziehen neu anordnen.</value>
+  </data>
+  <data name="V500NextActionToast" xml:space="preserve">
+    <value>Neues Pop-up „{0}“ im eigenen Stil von Artisan, das die Einblendungen des Spiels ersetzt. Du kannst es verschieben und festlegen, wie lange es angezeigt wird.</value>
+  </data>
+  <data name="V500HotbarHighlight" xml:space="preserve">
+    <value>Die Hervorhebung der nächsten Aktion in den Kommandomenüs wurde komplett überarbeitet und ist jetzt ansprechender und moderner.</value>
+  </data>
+  <data name="V500CompactCraftingWindow" xml:space="preserve">
+    <value>Das Herstellungsfenster hat einen kompakten Modus, der nur die Kopfzeile und den Status zeigt.</value>
+  </data>
+  <data name="V500Controller" xml:space="preserve">
+    <value>Verbesserte Controller-Unterstützung: Du kannst jetzt durch die nativen Schaltflächen und Eingabefelder im Handwerker-Notizbuch und in anderen Fenstern navigieren.</value>
+  </data>
+  <data name="V500EquipmentFix" xml:space="preserve">
+    <value>Ein Fehler wurde behoben, durch den Herstellungen, die ein Ausrüstungsteil benötigen, nicht automatisch ausgefüllt wurden.</value>
+  </data>
+  <data name="V500RestockSmarter" xml:space="preserve">
+    <value>Das Auffüllen vermeidet jetzt etwas geschickter unnötige Wege zu Gehilfen und entnimmt zuerst alles von einem Gehilfen, bevor es zum nächsten geht.</value>
+  </data>
+  <data name="V500ScriptSolverRemoved" xml:space="preserve">
+    <value>Der Skript-Solver wurde entfernt. Er war fehlerhaft und für die meisten Nutzer zu kompliziert.</value>
+  </data>
+  <data name="V500IpcEnglishNames" xml:space="preserve">
+    <value>IPC-Aufrufe, die einen Solver-Namen erwarten, akzeptieren weiterhin die englischen Namen, egal in welcher Sprache Artisan angezeigt wird.</value>
+  </data>
+  <data name="V502PatchNotesSetting" xml:space="preserve">
+    <value>Soll dieses Fenster nach Updates nicht mehr erscheinen? Deaktiviere {0} &gt; {1} &gt; „{2}“. Über den Knopf „{3}“ unten in der Seitenleiste kannst du es trotzdem jederzeit öffnen.</value>
+  </data>
+  <data name="V502IngredientsByLocation" xml:space="preserve">
+    <value>Gesammelte Zutaten und Fische lassen sich jetzt nach ihrem Fundort gruppieren. Aktiviere „{0}“ im Abschnitt „{1}“ oder „{2}“ des Tabs „{3}“ einer Liste.</value>
+  </data>
+  <data name="V502WhereToBuy" xml:space="preserve">
+    <value>Artisan findet Händler jetzt selbst. Wähle „{0}“ im Menü einer Zutat, um zu sehen, wer sie verkauft, wo und zu welchem Preis, und setze eine Markierung auf der Karte oder teleportiere dich zum nächsten Ätheryten. Item Vendor Location wird nicht mehr benötigt, wird aber weiterhin angeboten, wenn du es installiert hast.</value>
+  </data>
+  <data name="V502DroppedBy" xml:space="preserve">
+    <value>Monsterbeute funktioniert genauso: Wähle „{0}“ im Menü einer Zutat, um zu sehen, welche Monster sie fallen lassen, ihre Stufe und wo sie erscheinen, mit denselben Karten- und Teleport-Knöpfen. Monster Loot Hunter wird nicht mehr benötigt, wird aber weiterhin angeboten, wenn du es installiert hast.</value>
+  </data>
+  <data name="V502Desynthesis" xml:space="preserve">
+    <value>Zutaten, die man durch Verwertung erhalten kann, zeigen das jetzt an und landen in einem eigenen Abschnitt „{1}“, wenn das der beste Weg ist. Wähle „{0}“ im Menü einer Zutat, um zu sehen, was du verwerten kannst, welche Klasse es verwertet und wie viele du schon hast.</value>
+  </data>
+  <data name="V502MoreSources" xml:space="preserve">
+    <value>Viele weitere Zutaten zeigen jetzt, woher sie stammen: Gärtnerei, Aufträge, Inhalte, Luftschiff- und Tauchboot-Erkundungen, Truhen und Schatzkarten, Raffinieren, Unternehmungen und FATEs. Gezüchtete landen im Abschnitt „{0}“, der Rest in „{1}“, und Materialien aus dem Diadem in „{2}“. Wähle „{3}“ im Menü einer Zutat für die Details, darunter wie viele Samen, Truhen und Ähnliches du schon hast, sowie Karten- und Teleport-Knöpfe für Auftraggeber und FATEs.</value>
+  </data>
+  <data name="V502MoreVendors" xml:space="preserve">
+    <value>„{0}“ umfasst jetzt auch die Schein-Tauschhändler mit Reitern und die Sammlerstück-Tauschhändler, die Gegenstände geben, etwa Komponenten für Prachtwerkzeuge. Speerfische zählen jetzt ebenfalls als „{1}“.</value>
+  </data>
+  <data name="V502ProgressOnlyUnlock" xml:space="preserve">
+    <value>Aktiviere {0} &gt; {1} &gt; „{2}“, und alles, was per Schnellsynthese hergestellt werden soll, aber noch nie hergestellt wurde, wird einmal mit dem Nur-Fortschritt-Solver hergestellt. Der Rest wird dann per Schnellsynthese hergestellt. Das funktioniert in Herstellungslisten und in {3}.</value>
+  </data>
+  <data name="V502CrystalHighlight" xml:space="preserve">
+    <value>Kristalle, von denen du für das ausgewählte Rezept nicht genug hast, werden im Handwerker-Notizbuch jetzt umrahmt, damit fehlende Kristalle nicht übersehen werden. Abschalten lässt sich das unter {0} &gt; {1} &gt; „{2}“.</value>
+  </data>
+  <data name="V502StandardLookahead" xml:space="preserve">
+    <value>Der {0} plant jetzt voraus. Er sucht ähnlich wie Raphael eine ganze Rotation, schnell genug, um während des Herstellens zu laufen, und plant neu, wenn ein Zustand etwas ändert. Mit denselben Werten erreicht er deutlich mehr Qualität, verschwendet weniger Schritte und lässt weniger Herstellungen scheitern. Um zum alten Verhalten zurückzukehren, deaktiviere {1} &gt; {2} &gt; „{3}“.</value>
+  </data>
+  <data name="V502ExpertLookahead" xml:space="preserve">
+    <value>Auch der {0} schaut jetzt voraus. Die Zustände bei Expertenrezepten sind für einen festen Plan zu zufällig, daher spielt er vor jeder Aktion den Rest der Herstellung viele Male mit so gewürfelten Zuständen durch, wie das Rezept sie würfelt, und nimmt eine andere Aktion als nach seinen üblichen Regeln, wenn sie im Schnitt deutlich besser abschneidet. Um zum alten Verhalten zurückzukehren, deaktiviere {1} &gt; {2} &gt; „{3}“.</value>
+  </data>
+  <data name="V502DynamicOpener" xml:space="preserve">
+    <value>Der {0} hat eine neue Auswahl „{3}“ dafür, wie Herstellungen beginnen. Zu Beginn jeder Herstellung ermittelt er, ob {4} oder {5} die besten Chancen bietet, die gewünschte Qualität zu erreichen, und beginnt damit. Wähle sie unter {1} &gt; {2} &gt; „{6}“; das ersetzt die alte Einstellung, Herstellungen mit {5} zu beginnen.</value>
+  </data>
+  <data name="V502ExpectedResult" xml:space="preserve">
+    <value>Das Herstellungsfenster hat unter den Werten der Herstellung eine neue Zeile „{0}“. Sie zeigt, wie die Herstellung enden sollte, wenn der Plan des Solvers umgesetzt wird: die HQ-Chance, maximale Qualität, die erreichte Sammlerstufe oder ein Scheitern. Eine blassere Füllung im Balken „{1}“ zeigt, wie weit die Qualität kommen sollte. Beides wird nach jedem Schritt aktualisiert; mit der Maus über der Zeile wird erklärt, wie es berechnet wird.</value>
+  </data>
+  <data name="V502ResetData" xml:space="preserve">
+    <value>Es gibt den neuen Bereich {0} &gt; „{1}“. Dort lassen sich Gericht, Arznei, Leitfäden oder Solver bei allen Rezepten auf einmal auf den Standard zurücksetzen, und es wird angezeigt, wie viele Rezepte jeweils betroffen wären. „{2}“ ist von {3} dorthin umgezogen.</value>
+  </data>
+  <data name="V502GameLanguage" xml:space="preserve">
+    <value>Artisans eigene Texte und die Texte aus dem Spiel, z. B. Namen von Gegenständen und Aktionen, können jetzt in verschiedenen Sprachen angezeigt werden. Wähle sie mit „{2}“ und „{3}“ unter {0} &gt; {1}.</value>
+  </data>
+  <data name="V503Knightshopper" xml:space="preserve">
+    <value>Artisan arbeitet jetzt mit Knightshopper zusammen. Ist es installiert, schickt „{1}“ &gt; „{2}“ bei jeder Überschrift im Reiter „{0}“ einer Liste ihm alles, was du dort noch brauchst und Händler verkaufen. Per Rechtsklick auf eine Zutat kannst du auch nur diese hinzufügen oder sie sofort kaufen. Zum Kaufen musst du Artisan in den Einstellungen von Knightshopper erlauben.</value>
+  </data>
+  <data name="V503SendTo" xml:space="preserve">
+    <value>Im Reiter „{0}“ einer Liste sind die Schaltflächen, mit denen du Zutaten an andere Plugins schickst, jetzt in Menüs namens „{1}“ zusammengefasst: eines bei jeder Überschrift und eines für die ganze Liste. Die beiden Export-Schaltflächen sind jetzt ein Menü „{2}“.</value>
+  </data>
+</root>

@@ -1,0 +1,229 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Artisan 更新内容</value>
+  </data>
+  <data name="ButtonLabel" xml:space="preserve">
+    <value>更新内容</value>
+  </data>
+  <data name="LatestReleaseX" xml:space="preserve">
+    <value>{0}（最新）</value>
+  </data>
+  <data name="HeadingNewLook" xml:space="preserve">
+    <value>全新外观</value>
+  </data>
+  <data name="HeadingLanguages" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="HeadingCraftingLists" xml:space="preserve">
+    <value>制作清单</value>
+  </data>
+  <data name="HeadingSimulator" xml:space="preserve">
+    <value>模拟器</value>
+  </data>
+  <data name="HeadingMacros" xml:space="preserve">
+    <value>宏</value>
+  </data>
+  <data name="HeadingWhileCrafting" xml:space="preserve">
+    <value>制作时</value>
+  </data>
+  <data name="HeadingMisc" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="HeadingRemoved" xml:space="preserve">
+    <value>已移除</value>
+  </data>
+  <data name="HeadingForOtherPlugins" xml:space="preserve">
+    <value>面向其他插件</value>
+  </data>
+  <data name="V501LightTheme" xml:space="preserve">
+    <value>使用侧边栏底部强调色旁的太阳/月亮按钮，可在浅色和深色主题之间选择。</value>
+  </data>
+  <data name="V501UISpacing" xml:space="preserve">
+    <value>想在屏幕上显示更多内容？在 {0} &gt; {1} &gt; {2} 中选择“{3}”或“{4}”布局，可缩小整个 Artisan 的间距和行高。</value>
+  </data>
+  <data name="V501ListProgressBars" xml:space="preserve">
+    <value>{0} &gt; {1} 中新增选项“{2}”。开启后，清单运行时的进度条只计算已完成的制作，不包括正在进行的那一次。</value>
+  </data>
+  <data name="V500Redesign" xml:space="preserve">
+    <value>Artisan 的窗口采用全新主题重新设计：卡片、开关、分区标题，以及单一的强调色。</value>
+  </data>
+  <data name="V500AccentColour" xml:space="preserve">
+    <value>可在侧边栏底部的六种预设中选择强调色。</value>
+  </data>
+  <data name="V500SettingsSearch" xml:space="preserve">
+    <value>设置页面新增搜索框，可筛选出匹配的选项。</value>
+  </data>
+  <data name="V500Tabs" xml:space="preserve">
+    <value>所有标签页都已更新为更好的布局，其中{0}和{1}进行了全面重新设计。</value>
+  </data>
+  <data name="V500Languages" xml:space="preserve">
+    <value>Artisan 现已支持德语、法语、日语、韩语、简体中文和繁体中文。</value>
+  </data>
+  <data name="V500LanguageDefault" xml:space="preserve">
+    <value>默认跟随 Dalamud 的语言，也可以在设置中选择其他语言。</value>
+  </data>
+  <data name="V500ListEditor" xml:space="preserve">
+    <value>清单编辑器已重新制作。</value>
+  </data>
+  <data name="V500Ingredients" xml:space="preserve">
+    <value>“{0}”标签页现在会按来源分组显示仍需要的物品及获取途径，已满足的部分会被折叠。经典表格仍可作为选项使用。</value>
+  </data>
+  <data name="V500Preflight" xml:space="preserve">
+    <value>如果清单会在中途用完某种制作出的材料，开始前会先发出警告，并提供添加所缺制作的选项。</value>
+  </data>
+  <data name="V500BellWalk" xml:space="preserve">
+    <value>不在传唤铃旁时从雇员处补货，现在会提供前往视野内传唤铃的选项（需要 vnavmesh）。</value>
+  </data>
+  <data name="V500TimeRemaining" xml:space="preserve">
+    <value>清单运行时显示的窗口会根据你的实际速度估算剩余时间。</value>
+  </data>
+  <data name="V500SimulatorMerged" xml:space="preserve">
+    <value>模拟器的旧版 GUI 模式与{0}现已合并。</value>
+  </data>
+  <data name="V500MacroSim" xml:space="preserve">
+    <value>现在可以在编写宏时进行模拟：在宏编辑器中选择配方，每一步都会显示剩余的制作力和耐久。</value>
+  </data>
+  <data name="V500MacroSimAssumptions" xml:space="preserve">
+    <value>模拟始终假设状态为“{0}”且每个技能都会成功，因此显示的是宏的基准结果，而不是运气好或运气差的情况。</value>
+  </data>
+  <data name="V500MacroSimNoRecipe" xml:space="preserve">
+    <value>未选择配方时，每一步会显示到目前为止消耗的制作力。</value>
+  </data>
+  <data name="V500MacroList" xml:space="preserve">
+    <value>宏列表会直观显示每个宏的步骤数和制作力消耗，并且可以拖动宏来调整顺序。</value>
+  </data>
+  <data name="V500NextActionToast" xml:space="preserve">
+    <value>新增 Artisan 风格的“{0}”弹窗，取代游戏自带的提示。可以移动位置并设置显示时长。</value>
+  </data>
+  <data name="V500HotbarHighlight" xml:space="preserve">
+    <value>热键栏上提示下一个技能的高亮效果已全面重做，更加美观、现代。</value>
+  </data>
+  <data name="V500CompactCraftingWindow" xml:space="preserve">
+    <value>制作窗口新增紧凑模式，只显示标题栏和状态。</value>
+  </data>
+  <data name="V500Controller" xml:space="preserve">
+    <value>手柄支持得到改进，现在可以在制作笔记等窗口中操作游戏原生的按钮和输入框。</value>
+  </data>
+  <data name="V500EquipmentFix" xml:space="preserve">
+    <value>修复了需要装备的制作不会自动填充的问题。</value>
+  </data>
+  <data name="V500RestockSmarter" xml:space="preserve">
+    <value>补货时会更聪明地减少往返雇员的次数，先从一个雇员处取出所有物品，再前往下一个。</value>
+  </data>
+  <data name="V500ScriptSolverRemoved" xml:space="preserve">
+    <value>脚本求解器已移除。它已无法正常工作，而且对普通用户来说过于复杂。</value>
+  </data>
+  <data name="V500IpcEnglishNames" xml:space="preserve">
+    <value>接受求解器名称的 IPC 调用仍然接受英文名称，无论 Artisan 以何种语言显示。</value>
+  </data>
+  <data name="V502PatchNotesSetting" xml:space="preserve">
+    <value>不想在更新后弹出此窗口？请关闭 {0} &gt; {1} &gt;“{2}”。你仍可随时通过侧边栏底部的“{3}”按钮打开它。</value>
+  </data>
+  <data name="V502IngredientsByLocation" xml:space="preserve">
+    <value>采集材料和鱼类现在可以按所在区域分组。在清单的“{3}”标签页中，于“{1}”或“{2}”分组里开启“{0}”。</value>
+  </data>
+  <data name="V502WhereToBuy" xml:space="preserve">
+    <value>Artisan 现在可以自行查找商店。在材料的菜单中选择“{0}”，即可查看谁在出售、位置和价格，并在地图上插旗或传送到最近的以太之光。不再需要 Item Vendor Location，但如果已安装，仍会提供该选项。</value>
+  </data>
+  <data name="V502DroppedBy" xml:space="preserve">
+    <value>怪物掉落也是如此：在材料的菜单中选择“{0}”，即可查看哪些怪物掉落、它们的等级和出现位置，并可使用相同的地图和传送按钮。不再需要 Monster Loot Hunter，但如果已安装，仍会提供该选项。</value>
+  </data>
+  <data name="V502Desynthesis" xml:space="preserve">
+    <value>可通过分解获得的材料现在会显示这一点；若分解是最佳获取方式，则会归入单独的“{1}”分组。在材料的菜单中选择“{0}”，即可查看要分解什么、由哪个职业分解，以及你已持有多少。</value>
+  </data>
+  <data name="V502MoreSources" xml:space="preserve">
+    <value>更多材料现在会显示其来源：园艺、任务、副本、飞空艇与潜水艇探索、宝箱与宝藏图、精选、雇员探险以及危命任务。可栽培的归入“{0}”分组，其余归入“{1}”，云冠群岛的材料则归入“{2}”。在材料的菜单中选择“{3}”即可查看详情，包括你已持有多少种子、宝箱等，以及任务委托人和危命任务的地图与传送按钮。</value>
+  </data>
+  <data name="V502MoreVendors" xml:space="preserve">
+    <value>“{0}”现在也包括带标签页的工票兑换，以及可换取物品的收藏品交易（例如辉耀工具的材料）。刺鱼获得的鱼现在也算作“{1}”。</value>
+  </data>
+  <data name="V502ProgressOnlyUnlock" xml:space="preserve">
+    <value>开启 {0} &gt; {1} &gt; “{2}”后，设为简易制作但从未制作过的物品会先用仅进展求解器制作一次，其余再进行简易制作。适用于制作清单和{3}。</value>
+  </data>
+  <data name="V502CrystalHighlight" xml:space="preserve">
+    <value>当所选配方需要的水晶不足时，制作笔记中的该水晶现在会加上边框，让缺少水晶更加醒目。可在 {0} &gt; {1} &gt; “{2}”中关闭。</value>
+  </data>
+  <data name="V502StandardLookahead" xml:space="preserve">
+    <value>{0}现在会预先规划。它会像 Raphael 一样搜索完整的制作流程，速度快到可以在制作时运行，并在状态改变局面时重新规划。同样的属性能做出高得多的品质，浪费的步骤和失败的制作也更少。若要恢复旧的行为，请关闭 {1} &gt; {2} &gt;“{3}”。</value>
+  </data>
+  <data name="V502ExpertLookahead" xml:space="preserve">
+    <value>{0}现在也会预先推演了。高难度配方的状态太过随机，无法使用固定的计划，因此每次行动前，它都会按配方的方式随机生成状态，把剩余的制作过程推演很多遍；当另一个行动平均来看明显更好时，就会改用它而不是常规规则的选择。若要恢复旧的行为，请关闭 {1} &gt; {2} &gt;“{3}”。</value>
+  </data>
+  <data name="V502DynamicOpener" xml:space="preserve">
+    <value>{0}的起手方式新增了“{3}”选项。每次制作开始时，它会计算{4}和{5}哪个更有可能达到你想要的品质，并以它起手。可以在 {1} &gt; {2} &gt;“{6}”中选择，它取代了原先以{5}起手的设置。</value>
+  </data>
+  <data name="V502ExpectedResult" xml:space="preserve">
+    <value>制作窗口在制作数值下方新增了一行“{0}”。它显示按求解器的计划进行时制作会如何结束：HQ 几率、品质最大、达到的收藏价值档位，或是失败。“{1}”条上较浅的部分显示品质预计能达到多少。两者每一步都会更新，将鼠标悬停在这一行上会说明计算方式。</value>
+  </data>
+  <data name="V502ResetData" xml:space="preserve">
+    <value>新增了{0} &gt;“{1}”部分。可以一次性把所有配方的食物、药品、指南或求解器恢复为默认，并显示每项会影响多少个配方。“{2}”已从{3}移到这里。</value>
+  </data>
+  <data name="V502GameLanguage" xml:space="preserve">
+    <value>Artisan 自身的文本与来自游戏的文本（例如物品和技能名称）现在可以使用不同的语言。可在 {0} &gt; {1} 的“{2}”和“{3}”中设置。</value>
+  </data>
+  <data name="V503Knightshopper" xml:space="preserve">
+    <value>Artisan 现已支持 Knightshopper。安装后，在清单的“{0}”标签页中，点击任意分类上的“{1}”&gt;“{2}”，即可将该分类下仍需要且商店有售的材料全部发送给它。也可以右键点击某个材料，只添加该材料或立即购买。购买前需要在 Knightshopper 的设置中允许 Artisan。</value>
+  </data>
+  <data name="V503SendTo" xml:space="preserve">
+    <value>在清单的“{0}”标签页中，将材料发送给其他插件的按钮现已合并到“{1}”菜单中：每个分类一个，整个清单一个。两个导出按钮也合并为一个“{2}”菜单。</value>
+  </data>
+</root>

@@ -1,8 +1,7 @@
 ﻿using Artisan.RawInformation.Character;
+using Dalamud.Game;
 using ECommons;
 using ECommons.DalamudServices;
-using FFXIVClientStructs.FFXIV.Client.Game;
-using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
 using System;
@@ -17,129 +16,194 @@ namespace Artisan.RawInformation
     {
 
         public static Dictionary<uint, Recipe>? RecipeSheet;
-
         public static ILookup<string, Recipe>? recipeLookup;
-
+        public static ILookup<uint, Recipe>? RecipesByResultItem;
+        public static ILookup<uint, Recipe>? RecipesByIngredient;
+        public static Dictionary<uint, uint>? GatheringItemByItemId;
+        public static ILookup<uint, GatheringPointBase>? GatheringPointBasesByGatheringItem;
+        public static Dictionary<uint, GatheringPoint>? GatheringPointByBase;
+        public static HashSet<uint>? FishingSpotItemIds;
+        /// <summary>The zone of the first fishing spot found for each fish; fish only caught where there's no zone (ocean fishing) are left out.</summary>
+        public static Dictionary<uint, TerritoryType>? FishingZoneByItem;
+        public static HashSet<uint>? RetainerVentureItemIds;
         public static Dictionary<uint, GatheringItem>? GatheringItemSheet;
-
         public static Dictionary<uint, SpearfishingItem>? SpearfishingItemSheet;
-
         public static Dictionary<uint, GatheringPointBase>? GatheringPointBaseSheet;
-
         public static Dictionary<uint, FishParameter>? FishParameterSheet;
-
         public static Dictionary<uint, ClassJob>? ClassJobSheet;
-
         public static Dictionary<uint, Item>? ItemSheet;
-
         public static Dictionary<uint, Action>? ActionSheet;
-
         public static Dictionary<uint, Status>? StatusSheet;
-
         public static Dictionary<uint, CraftAction>? CraftActions;
-
         public static Dictionary<uint, RecipeLevelTable>? RecipeLevelTableSheet;
-
         public static Dictionary<uint, Addon>? AddonSheet;
-
         public static Dictionary<uint, SpecialShop>? SpecialShopSheet;
-
         public static Dictionary<uint, LogMessage>? LogMessageSheet;
-
         public static Dictionary<uint, ItemFood>? ItemFoodSheet;
-
         public static Dictionary<uint, ENpcResident>? ENPCResidentSheet;
-
         public static Dictionary<uint, Quest>? QuestSheet;
-
         public static Dictionary<uint, CompanyCraftPart>? WorkshopPartSheet;
-
         public static Dictionary<uint, CompanyCraftProcess>? WorkshopProcessSheet;
-
         public static Dictionary<uint, CompanyCraftSequence>? WorkshopSequenceSheet;
-
         public static Dictionary<uint, CompanyCraftSupplyItem>? WorkshopSupplyItemSheet;
 
-        public static void Init()
+        /// <summary>Language the cached sheets were loaded in. See <see cref="Configuration.GameLanguage"/>.</summary>
+        public static ClientLanguage Language => language ?? Svc.ClientState.ClientLanguage;
+        private static ClientLanguage? language;
+
+        /// <summary>A game sheet in <see cref="Language"/>. Use this for anything Artisan displays.</summary>
+        public static ExcelSheet<T> Sheet<T>() where T : struct, IExcelRow<T>
+            => Svc.Data.GetExcelSheet<T>(Language);
+
+        /// <summary>
+        /// A game sheet in the game client's own language. Use this only for text that is compared against,
+        /// or written into, the game's own UI and messages.
+        /// </summary>
+        public static ExcelSheet<T> ClientSheet<T>() where T : struct, IExcelRow<T>
+            => Svc.Data.GetExcelSheet<T>();
+
+        /// <summary>Loads (or reloads) every cached sheet in <paramref name="sheetLanguage"/>, defaulting to the game client's language.</summary>
+        public static void Init(ClientLanguage? sheetLanguage = null)
         {
-            RecipeSheet = Svc.Data?.GetExcelSheet<Recipe>()?
+            language = sheetLanguage ?? Svc.ClientState.ClientLanguage;
+
+            RecipeSheet = Sheet<Recipe>()?
            .Where(x => x.ItemResult.RowId > 0)
                 .DistinctBy(x => x.RowId)
                 .OrderBy(x => x.RecipeLevelTable.Value.ClassJobLevel)
-                .ThenBy(x => x.ItemResult.Value.Name.ToDalamudString().ToString())
+                .ThenBy(x => x.ItemResult.Localized().Name.ToDalamudString().ToString())
                 .ToDictionary(x => x.RowId, x => x);
-
-            // Preprocess the recipe data into a lookup table (ILookup) for faster access.
+            
             recipeLookup = RecipeSheet.Values
-                .ToLookup(x => x.ItemResult.Value.Name.ToDalamudString().ToString());
+                .ToLookup(x => x.ItemResult.Localized().Name.ToDalamudString().ToString());
 
-            GatheringItemSheet = Svc.Data?.GetExcelSheet<GatheringItem>()?
+            GatheringItemSheet = Sheet<GatheringItem>()?
                 .Where(x => x.GatheringItemLevel.Value.GatheringItemLevel > 0)
                 .ToDictionary(i => i.RowId, i => i);
 
-            SpearfishingItemSheet = Svc.Data?.GetExcelSheet<SpearfishingItem>()?
+            SpearfishingItemSheet = Sheet<SpearfishingItem>()?
                 .Where(x => x.GatheringItemLevel.Value.GatheringItemLevel > 0)
                 .ToDictionary(i => i.RowId, i => i);
 
-            GatheringPointBaseSheet = Svc.Data?.GetExcelSheet<GatheringPointBase>()?
+            GatheringPointBaseSheet = Sheet<GatheringPointBase>()?
                .Where(x => x.GatheringLevel > 0)
                .ToDictionary(i => i.RowId, i => i);
 
-            FishParameterSheet = Svc.Data?.GetExcelSheet<FishParameter>()?
+            FishParameterSheet = Sheet<FishParameter>()?
                  .Where(x => x.GatheringItemLevel.Value.GatheringItemLevel > 0)
                  .ToDictionary(i => i.RowId, i => i);
 
-            ClassJobSheet = Svc.Data?.GetExcelSheet<ClassJob>()?
+            ClassJobSheet = Sheet<ClassJob>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            ItemSheet = Svc.Data?.GetExcelSheet<Item>()?
+            ItemSheet = Sheet<Item>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            ActionSheet = Svc.Data?.GetExcelSheet<Action>()?
+            ActionSheet = Sheet<Action>()?
                         .ToDictionary(i => i.RowId, i => i);
 
-            StatusSheet = Svc.Data?.GetExcelSheet<Status>()?
+            StatusSheet = Sheet<Status>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            CraftActions = Svc.Data?.GetExcelSheet<CraftAction>()?
+            CraftActions = Sheet<CraftAction>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            RecipeLevelTableSheet = Svc.Data?.GetExcelSheet<RecipeLevelTable>()?
+            RecipeLevelTableSheet = Sheet<RecipeLevelTable>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            AddonSheet = Svc.Data?.GetExcelSheet<Addon>()?
+            AddonSheet = Sheet<Addon>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            SpecialShopSheet = Svc.Data?.GetExcelSheet<SpecialShop>()?
+            SpecialShopSheet = Sheet<SpecialShop>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            LogMessageSheet = Svc.Data?.GetExcelSheet<LogMessage>()?
+            LogMessageSheet = Sheet<LogMessage>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            ItemFoodSheet = Svc.Data?.GetExcelSheet<ItemFood>()?
+            ItemFoodSheet = Sheet<ItemFood>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            ENPCResidentSheet = Svc.Data?.GetExcelSheet<ENpcResident>()?
+            ENPCResidentSheet = Sheet<ENpcResident>()?
                        .Where(x => x.Singular.GetText().Length > 0)
                        .ToDictionary(i => i.RowId, i => i);
 
-            QuestSheet = Svc.Data?.GetExcelSheet<Quest>()?
+            QuestSheet = Sheet<Quest>()?
                         .Where(x => x.Id.GetText().Length > 0)
                         .ToDictionary(i => i.RowId, i => i);
 
-            WorkshopPartSheet = Svc.Data?.GetExcelSheet<CompanyCraftPart>()?
+            WorkshopPartSheet = Sheet<CompanyCraftPart>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            WorkshopProcessSheet = Svc.Data?.GetExcelSheet<CompanyCraftProcess>()?
+            WorkshopProcessSheet = Sheet<CompanyCraftProcess>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            WorkshopSequenceSheet = Svc.Data?.GetExcelSheet<CompanyCraftSequence>()?
+            WorkshopSequenceSheet = Sheet<CompanyCraftSequence>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            WorkshopSupplyItemSheet = Svc.Data?.GetExcelSheet<CompanyCraftSupplyItem>()?
+            WorkshopSupplyItemSheet = Sheet<CompanyCraftSupplyItem>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            Svc.Log.Debug("Lumina sheets initialized");
+            BuildLookups();
+
+            Svc.Log.Debug($"Lumina sheets initialized ({Language})");
+        }
+
+        private static void BuildLookups()
+        {
+            RecipesByResultItem = RecipeSheet!.Values.ToLookup(x => x.ItemResult.RowId);
+
+            RecipesByIngredient = RecipeSheet.Values
+                .SelectMany(r => r.Ingredients().Select(i => i.Item.RowId).Where(id => id != 0).Distinct().Select(id => (id, r)))
+                .ToLookup(x => x.id, x => x.r);
+
+            GatheringItemByItemId = new();
+            foreach (var gi in GatheringItemSheet!.Values)
+                GatheringItemByItemId.TryAdd(gi.Item.RowId, gi.RowId);
+
+            GatheringPointBasesByGatheringItem = GatheringPointBaseSheet!.Values
+                .SelectMany(b => b.Item.Select(i => i.RowId).Distinct().Select(id => (id, b)))
+                .ToLookup(x => x.id, x => x.b);
+
+            GatheringPointByBase = new();
+            foreach (var gp in LuminaSheets.Sheet<GatheringPoint>())
+            {
+                if (gp.TerritoryType.IsValid && gp.TerritoryType.Value.PlaceName.RowId > 0)
+                    GatheringPointByBase.TryAdd(gp.GatheringPointBase.RowId, gp);
+            }
+
+            FishingSpotItemIds = LuminaSheets.Sheet<FishingSpot>()
+                .SelectMany(x => x.Item.Select(y => y.RowId))
+                .ToHashSet();
+
+            FishingZoneByItem = new();
+            foreach (var spot in LuminaSheets.Sheet<FishingSpot>())
+            {
+                if (!spot.TerritoryType.IsValid || spot.TerritoryType.Value.PlaceName.RowId == 0)
+                    continue;
+                foreach (var fish in spot.Item)
+                    if (fish.RowId > 0)
+                        FishingZoneByItem.TryAdd(fish.RowId, spot.TerritoryType.Value);
+            }
+
+            // Spearfishing has its own sheet of fish. Its spots are notebook entries, each with a zone and a
+            // gathering point whose items are rows of that sheet
+            var spearfish = LuminaSheets.Sheet<SpearfishingItem>();
+            foreach (var spear in spearfish)
+                if (spear.Item.RowId != 0)
+                    FishingSpotItemIds.Add(spear.Item.RowId);
+            foreach (var spot in LuminaSheets.Sheet<SpearfishingNotebook>())
+            {
+                if (!spot.TerritoryType.IsValid || spot.TerritoryType.Value.PlaceName.RowId == 0 || !spot.GatheringPointBase.IsValid)
+                    continue;
+                foreach (var entry in spot.GatheringPointBase.Value.Item)
+                    if (entry.RowId != 0 && spearfish.TryGetRow(entry.RowId, out var spear) && spear.Item.RowId != 0)
+                        FishingZoneByItem.TryAdd(spear.Item.RowId, spot.TerritoryType.Value);
+            }
+
+            RetainerVentureItemIds = LuminaSheets.Sheet<RetainerTaskNormal>()
+                .Where(x => x.GatheringLog.RowId == 0 && x.FishingLog.RowId == 0)
+                .Select(x => x.Item.RowId)
+                .ToHashSet();
         }
 
         public static void Dispose()
@@ -154,12 +218,23 @@ namespace Artisan.RawInformation
 
     public static class SheetExtensions
     {
+        /// <summary>
+        /// The row a link points to, in <see cref="LuminaSheets.Language"/>. Use this rather than the link's own Value
+        /// for anything displayed: sheets with no text of their own (recipes, zones, maps, workshop projects) have no
+        /// language, so a link from one of them always gives the game client's language instead.
+        /// </summary>
+        public static T Localized<T>(this RowRef<T> link) where T : struct, IExcelRow<T>
+            => LuminaSheets.Sheet<T>().TryGetRow(link.RowId, out var row) ? row : link.Value;
+
         public static string NameOfAction(this Skills skill, bool raphParseEn = false)
+            => skill.NameOfAction(raphParseEn ? ClientLanguage.English : LuminaSheets.Language);
+
+        public static string NameOfAction(this Skills skill, ClientLanguage language)
         {
             if (skill == Skills.TouchCombo) return "Touch Combo";
             if (skill == Skills.TouchComboRefined) return "Touch Combo (Refined Touch Route)";
             var id = skill.ActionId(ECommons.ExcelServices.Job.CRP);
-            return id == 0 ? "Artisan Recommendation" : id < 100000 ? Svc.Data.GetExcelSheet<Action>(raphParseEn ? Dalamud.Game.ClientLanguage.English : Svc.ClientState.ClientLanguage)[id].Name.ToString() : Svc.Data.GetExcelSheet<CraftAction>(raphParseEn ? Dalamud.Game.ClientLanguage.English : Svc.ClientState.ClientLanguage)[id].Name.ToString();
+            return id == 0 ? "Artisan Recommendation" : id < 100000 ? Svc.Data.GetExcelSheet<Action>(language)[id].Name.ToString() : Svc.Data.GetExcelSheet<CraftAction>(language)[id].Name.ToString();
         }
 
         public static ushort IconOfAction(this Skills skill, ECommons.ExcelServices.Job job)
@@ -177,7 +252,7 @@ namespace Artisan.RawInformation
         public static string GetSkillDescription(this Skills skill)
         {
             var id = skill.ActionId(ECommons.ExcelServices.Job.CRP);
-            string description = id == 0 ? "" : id < 100000 ? Svc.Data.Excel.GetSheet<ActionTransient>().GetRow(id).Description.ToDalamudString().ToString() : LuminaSheets.CraftActions[id].Description.ToDalamudString().ToString();
+            string description = id == 0 ? "" : id < 100000 ? Svc.Data.GetExcelSheet<ActionTransient>(LuminaSheets.Language).GetRow(id).Description.ToDalamudString().ToString() : LuminaSheets.CraftActions[id].Description.ToDalamudString().ToString();
             description = skill switch
             {
                 Skills.BasicSynthesis => description.Replace($": %", $": 100%/120%").Replace($"効率：", $"効率：100/120").Replace($"Effizienz: ", $"Effizienz: 100/120"),
@@ -208,20 +283,17 @@ namespace Artisan.RawInformation
             if (!LuminaSheets.RecipeSheet.ContainsKey(id))
                 return "";
 
-            return LuminaSheets.RecipeSheet[id].ItemResult.Value.Name.ToDalamudString().ToString();
+            return LuminaSheets.RecipeSheet[id].ItemResult.Localized().Name.ToDalamudString().ToString();
         }
 
         public static string NameOfQuest(this ushort id)
         {
-            if (id == 9998 || id == 9999)
-                id = 1493;
-
             if (id > 0)
             {
-                var digits = id.ToString().Length;
-                if (LuminaSheets.QuestSheet!.Any(x => Convert.ToInt16(x.Value.Id.ToString().GetLast(digits)) == id))
+                // Quest sheet rows are the quest ID offset by 0x10000.
+                if (LuminaSheets.QuestSheet!.TryGetValue(id + 0x10000u, out var quest))
                 {
-                    return LuminaSheets.QuestSheet!.First(x => Convert.ToInt16(x.Value.Id.ToString().GetLast(digits)) == id).Value.Name.GetText().Replace("", "").Trim();
+                    return quest.Name.GetText().Replace("", "").Trim();
                 }
             }
             return "";
@@ -235,33 +307,19 @@ namespace Artisan.RawInformation
             {
                 Svc.Data.GameData.Options.PanicOnSheetChecksumMismatch = false;
                 var id = recipe.RowId;
-                //First, find the MissionRecipe with our recipe
-                var missionRec = Svc.Data.GetExcelSheet<WKSMissionRecipe>().FirstOrDefault(missionRec => missionRec.Recipe.Any(recipe => recipe.RowId == id));
-                //Bail if there's no MissionRecipe (this isn't a Cosmic Craft)
+      
+                var missionRec = LuminaSheets.Sheet<WKSMissionRecipe>().FirstOrDefault(missionRec => missionRec.Recipe.Any(recipe => recipe.RowId == id));
+        
                 if (missionRec.RowId == 0)
                     return false;
 
-                //Next, find the MissionUnit that has our MissionRecipe row
-                var missionUnit = Svc.Data.GetExcelSheet<WKSMissionUnit>().First(missionUnit => missionUnit.WKSMissionRecipe.RowId == missionRec.RowId);
+                var missionUnit = LuminaSheets.Sheet<WKSMissionUnit>().First(missionUnit => missionUnit.WKSMissionRecipe.RowId == (ushort)missionRec.RowId);
+                
+                var missionToDo = LuminaSheets.Sheet<WKSMissionToDo>().GetRow(missionUnit.MissionToDo[0].RowId);
+                
+                action = missionToDo.Unknown0; // porting-note(api13): api13 Lumina names TemporaryAction Unknown0 (same column TC used before)
 
-                // DLLSET-RECHECK(api13 official 13.0.0.16 / Lumina.Excel 7.3.1): if a future Lumina stops naming
-                // MissionToDo, this reverts to an index scan. Re-judged 2026-07-28: the official set's
-                // Lumina.Excel.dll is byte-identical to the preview one and WKSMissionUnit.MissionToDo is present,
-                // so the named-collection reading stands.
-                // porting-note(api13): this DLL set's Lumina identified WKSMissionUnit, so the
-                // magic Unknown7 index is now the named MissionToDo collection. Scan all of its
-                // entries rather than reintroducing a hard-coded index -- that is what the
-                // question ("does this mission involve an extra action?") actually asks.
-                foreach (var todo in missionUnit.MissionToDo)
-                {
-                    if (todo.ValueNullable is { } missionToDo && (missionToDo.Unknown0 == (uint)Skills.MaterialMiracle || missionToDo.Unknown0 == (uint)Skills.SteadyHand))
-                    {
-                        action = missionToDo.Unknown0;
-                        return true;
-                    }
-                }
-
-                return false;
+                return true;
             }
             catch (Exception e)
             {

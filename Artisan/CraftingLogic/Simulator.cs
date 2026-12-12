@@ -1,15 +1,17 @@
-﻿using Artisan.CraftingLogic.CraftData;
+﻿using Artisan.RawInformation;
 using Artisan.GameInterop;
+using ECommons.DalamudServices;
 using Artisan.GameInterop.CSExt;
 using Artisan.RawInformation.Character;
+using Artisan.UI;
 using Dalamud.Interface.Colors;
-using ECommons.DalamudServices;
 using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Numerics;
+using System.Threading.Tasks;
 using Condition = Artisan.CraftingLogic.CraftData.Condition;
 
 namespace Artisan.CraftingLogic;
@@ -124,37 +126,140 @@ public static class Simulator
         }
     }
 
+    /// <summary>What a recipe's simulated result depends on, so it can be kept instead of worked out every frame.</summary>
+    private readonly record struct ResultKey(uint RecipeId, int StartingQuality, ISolverDefinition.Desc Solver, CraftState Craft, int Settings);
+
+    /// <summary>
+    ///     A recipe's simulated result: the line to show, its colour before the theme adjusts it (null for plain
+    ///     text), when it was worked out, and the simulation working it out afresh, if one is running.
+    /// </summary>
+    private sealed class ResultEntry
+    {
+        public string? Hint;
+        public Vector4? Colour;
+        public long Tick;
+        public long CostMs; // how long the last simulation took
+        public Task<(string Hint, Vector4? Colour)>? Pending;
+    }
+
+    private static readonly Dictionary<ResultKey, ResultEntry> ResultCache = new();
+
+    /// <summary>The last result shown for each recipe, to keep on screen while a changed setting is simulated again.</summary>
+    private static readonly Dictionary<uint, (string Hint, Vector4? Colour)> LastResult = new();
+
+    /// <summary>
+    ///     How long a kept result stays good. Solver settings and recipe stats are part of the key, so most changes
+    ///     show at once; this catches the rest (an edited macro, a Raphael solution arriving).
+    /// </summary>
+    private const long ResultLifetimeMs = 2000;
+
+    /// <summary>A result is kept at least this many times as long as it took to simulate: a 100 ms simulation stays for 5 s.</summary>
+    private const long ResultCostMultiple = 50;
+
+    /// <summary>The settings the standard solver and the time estimate read.</summary>
+    private static int ResultSettingsKey() => HashCode.Combine(
+        HashCode.Combine(P.Config.MaxPercentage, P.Config.SolverCollectibleMode, P.Config.StandardOpener, P.Config.UseTricksGood, P.Config.UseTricksExcellent, P.Config.UseSpecialist, P.Config.MaxIQPrepTouch),
+        HashCode.Combine(P.Config.StandardMMUses, P.Config.StandardMMSteps, P.Config.StandardSolverLookahead, P.Config.ExpertSolverLookahead),
+        HashCode.Combine(P.Config.AutoDelay, P.Config.DelayRecommendation, P.Config.RecommendationDelay, P.Config.ReplicateMacroDelay));
+
+    /// <summary>
+    ///     The one-line simulated result shown under a recipe. Recipe windows draw this every frame, and the standard
+    ///     solver plans a craft out before its first action, which can take a good part of a second the first time a
+    ///     recipe is seen. So the craft is played out off the game thread; until it's done the last result for the
+    ///     recipe stays up (or "Simulating…" the first time), and results are kept for a short while after.
+    /// </summary>
     public unsafe static string SimulatorResult(Recipe recipe, RecipeConfig config, CraftState craft, out Vector4 hintColor, bool assumeMaxStartingQuality = false)
     {
-        hintColor = ImGuiColors.DalamudWhite;
-        var solver = CraftingProcessor.GetSolverForRecipe(config, craft).CreateSolver(craft);
-        if (solver == null) return "No valid solver found.";
+        var desc = CraftingProcessor.GetSolverForRecipe(config, craft);
         var startingQuality = GetStartingQuality(recipe, assumeMaxStartingQuality, craft.StatLevel);
+        // The condition odds and sheet rows don't change the playout (it assumes Normal conditions) and would make every frame's craft look new
+        var key = new ResultKey(recipe.RowId, startingQuality, desc, craft with { CraftConditionProbabilities = Array.Empty<float>(), Recipe = default, LevelTable = default }, ResultSettingsKey());
+        var now = Environment.TickCount64;
+
+        if (!ResultCache.TryGetValue(key, out var entry))
+        {
+            if (ResultCache.Count > 64)
+                ResultCache.Clear();
+            ResultCache[key] = entry = new();
+        }
+
+        if (entry.Pending is { IsCompleted: true } done)
+        {
+            entry.Pending = null;
+            entry.Tick = now;
+            if (done.IsCompletedSuccessfully)
+            {
+                (entry.Hint, entry.Colour) = done.Result;
+                LastResult[recipe.RowId] = done.Result;
+            }
+            else
+            {
+                Svc.Log.Error(done.Exception, "Simulating a recipe failed");
+                entry.Hint ??= SimulatorStrings.ResultShouldNotSee;
+            }
+        }
+
+        // A result is simulated again now and then, but a costly one (a solver that looks ahead) rarely, as each
+        // run takes CPU from the game while the recipe window is up
+        if (entry.Pending == null && (entry.Hint == null || now - entry.Tick >= Math.Max(ResultLifetimeMs, entry.CostMs * ResultCostMultiple)))
+        {
+            // Solvers are made here, on the game thread, as some read game state; only the playout moves off it
+            var solver = desc.CreateSolver(craft);
+            if (solver == null)
+            {
+                (entry.Hint, entry.Colour, entry.Tick) = (SimulatorStrings.ResultNoValidSolver, null, now);
+            }
+            else
+            {
+                var simCraft = craft;
+                var started = now;
+                var simEntry = entry;
+                entry.Pending = SolverThreads.Run(() =>
+                {
+                    var result = SimulateHint(solver, simCraft, startingQuality);
+                    simEntry.CostMs = Environment.TickCount64 - started;
+                    return result;
+                });
+            }
+        }
+
+        var shown = entry.Hint != null ? (entry.Hint, entry.Colour)
+            : LastResult.TryGetValue(recipe.RowId, out var last) ? last
+            : (SimulatorStrings.ResultSimulating, null);
+        hintColor = shown.Item2 is { } colour ? Theme.Readable(colour) : Theme.Text;
+        return shown.Item1;
+    }
+
+    /// <summary>Plays a craft out with <paramref name="solver"/> and describes how it ends. Safe off the game thread.</summary>
+    private static (string Hint, Vector4? Colour) SimulateHint(Solver solver, CraftState craft, int startingQuality)
+    {
         var time = SolverUtils.EstimateCraftTime(solver, craft, startingQuality);
         var result = SolverUtils.SimulateSolverExecution(solver, craft, startingQuality);
         var status = result != null ? Status(craft, result) : CraftStatus.InProgress;
-        var hq = result != null ? Calculations.GetHQChance((float)result.Quality / craft.CraftQualityMax * 100) : 0;
+        var hq = result != null ? Calculations.GetHQChance(result.Quality * 100.0 / craft.CraftQualityMax) : 0;
+
+        string Percent(int value, int max) => ((float)value / max * 100).ToString("f0");
+        var seconds = time.TotalSeconds.ToString("f0");
 
         string solverHint = status switch
         {
-            CraftStatus.InProgress => "Craft did not finish (solver failed to return any more steps before finishing).",
-            CraftStatus.FailedDurability => $"Craft failed due to durability shortage. (P: {(float)result.Progress / craft.CraftProgress * 100:f0}%, Q: {(float)result.Quality / craft.CraftQualityMax * 100:f0}%)",
-            CraftStatus.FailedMinQuality => $"Craft completed but didn't meet minimum quality(P: {(float)result.Progress / craft.CraftProgress * 100:f0}%, Q: {(float)result.Quality / craft.CraftQualityMax * 100:f0}%).",
-            CraftStatus.SucceededQ1 => $"Craft completed and managed to hit 1st quality threshold in {time.TotalSeconds:f0}s.",
-            CraftStatus.SucceededQ2 => $"Craft completed and managed to hit 2nd quality threshold in {time.TotalSeconds:f0}s.",
-            CraftStatus.SucceededQ3 => $"Craft completed and managed to hit 3rd quality threshold in {time.TotalSeconds:f0}s!",
-            CraftStatus.SucceededMaxQuality => $"Craft completed with full quality in {time.TotalSeconds:f0}s!",
-            CraftStatus.SucceededSomeQuality => $"Craft completed but didn't max out quality ({hq}%) in {time.TotalSeconds:f0}s",
-            CraftStatus.SucceededNoQualityReq => $"Craft completed, no quality required in {time.TotalSeconds:f0}s!",
-            CraftStatus.SucceededMetQualityReq => $"Craft completed and minimum quality required met in {time.TotalSeconds:f0}s!",
-            CraftStatus.Count => "You shouldn't be able to see this. Report it please.",
-            _ => "You shouldn't be able to see this. Report it please.",
+            CraftStatus.InProgress => SimulatorStrings.ResultDidNotFinish,
+            CraftStatus.FailedDurability => string.Format(SimulatorStrings.ResultFailedDurability, Percent(result!.Progress, craft.CraftProgress), Percent(result.Quality, craft.CraftQualityMax)),
+            CraftStatus.FailedMinQuality => string.Format(SimulatorStrings.ResultFailedMinQuality, Percent(result!.Progress, craft.CraftProgress), Percent(result.Quality, craft.CraftQualityMax)),
+            CraftStatus.SucceededQ1 => string.Format(SimulatorStrings.ResultThreshold1, seconds),
+            CraftStatus.SucceededQ2 => string.Format(SimulatorStrings.ResultThreshold2, seconds),
+            CraftStatus.SucceededQ3 => string.Format(SimulatorStrings.ResultThreshold3, seconds),
+            CraftStatus.SucceededMaxQuality => string.Format(SimulatorStrings.ResultFullQuality, seconds),
+            CraftStatus.SucceededSomeQuality => string.Format(SimulatorStrings.ResultSomeQuality, hq, seconds),
+            CraftStatus.SucceededNoQualityReq => string.Format(SimulatorStrings.ResultNoQualityRequired, seconds),
+            CraftStatus.SucceededMetQualityReq => string.Format(SimulatorStrings.ResultMetQualityRequired, seconds),
+            CraftStatus.Count => SimulatorStrings.ResultShouldNotSee,
+            _ => SimulatorStrings.ResultShouldNotSee,
         };
 
-
-        hintColor = status switch
+        // The theme adjusts these when they're drawn, so a theme switch shows straight away
+        Vector4? colour = status switch
         {
-            CraftStatus.InProgress => ImGuiColors.DalamudWhite,
             CraftStatus.FailedDurability => ImGuiColors.DalamudRed,
             CraftStatus.FailedMinQuality => ImGuiColors.DalamudRed,
             CraftStatus.SucceededQ1 => new Vector4(0.7f, 0.5f, 0.5f, 1f),
@@ -164,11 +269,10 @@ public static class Simulator
             CraftStatus.SucceededSomeQuality => new Vector4(1 - (hq / 100f), 0 + (hq / 100f), 1 - (hq / 100f), 255),
             CraftStatus.SucceededNoQualityReq => ImGuiColors.ParsedGreen,
             CraftStatus.SucceededMetQualityReq => ImGuiColors.ParsedGreen,
-            CraftStatus.Count => ImGuiColors.DalamudWhite,
-            _ => ImGuiColors.DalamudWhite,
+            _ => null,
         };
 
-        return solverHint;
+        return (solverHint, colour);
     }
 
     public unsafe static int GetStartingQuality(Recipe recipe, bool assumeMaxStartingQuality, int characterLevel)
@@ -176,7 +280,7 @@ public static class Simulator
         var rd = RecipeNoteRecipeData.Ptr();
         var re = rd != null ? rd->FindRecipeById(recipe.RowId) : null;
         var shqf = (float)recipe.MaterialQualityFactor / 100;
-        var lt = recipe.Number == 0 && characterLevel < 100 ? Svc.Data.GetExcelSheet<RecipeLevelTable>().First(x => x.ClassJobLevel == characterLevel) : recipe.RecipeLevelTable.Value;
+        var lt = recipe.Number == 0 && characterLevel < 100 ? (LuminaSheets.Sheet<RecipeLevelTable>().Where(x => x.ClassJobLevel == characterLevel).Cast<RecipeLevelTable?>().FirstOrDefault() ?? recipe.RecipeLevelTable.Value) : recipe.RecipeLevelTable.Value;
         var startingQuality = assumeMaxStartingQuality ? (int)(Calculations.RecipeMaxQuality(recipe, lt) * shqf) : re != null ? Calculations.GetStartingQuality(recipe, re->GetAssignedHQIngredients(), lt) : 0;
         return startingQuality;
     }
@@ -200,7 +304,9 @@ public static class Simulator
         {
             if (next.Quality != step.Quality)
                 ++next.IQStacks;
-            if (action is Skills.PreciseTouch or Skills.PreparatoryTouch or Skills.Reflect or Skills.RefinedTouch)
+            // Refined Touch only gets its extra stack as a combo, i.e. straight after Basic Touch
+            if (action is Skills.PreciseTouch or Skills.PreparatoryTouch or Skills.Reflect
+                || (action == Skills.RefinedTouch && step.PrevComboAction == Skills.BasicTouch))
                 ++next.IQStacks;
             if (next.IQStacks > 10)
                 next.IQStacks = 10;
@@ -345,6 +451,8 @@ public static class Simulator
                 Skills.QuickInnovation => !craft.Specialist ? "You are not a specialist" : Crafting.DelineationCount() == 0 ? "You have run out of Delineations." : step.QuickInnoLeft == 0 ? "You don't have Quick Innovation available anymore for this craft" : step.InnovationLeft > 0 ? "You have an Innovation buff" : "",
                 Skills.MaterialMiracle => !craft.MissionHasMaterialMiracle ? "This craft cannot use Material Miracle" : step.MaterialMiracleActive ? "You already have Material Miracle active" : step.MaterialMiracleCharges == 0 ? "You have no more Material Miracle charges" : "",
                 Skills.SteadyHand => !craft.MissionHasSteadyHand ? "This craft cannot use Steady Hand" : step.SteadyHandCharges == 0 ? "You have no more Steady Hand charges" : "",
+                // Anything else can only be unusable for lack of CP or level; the CP case is named below
+                _ => "",
             };
 
             if (step.RemainingCP < GetCPCost(step, action))
@@ -454,12 +562,23 @@ public static class Simulator
         if (potency == 0)
             return 0;
 
-        float buffMod = 1 + (step.MuscleMemoryLeft > 0 ? 1 : 0) + (step.VenerationLeft > 0 ? 0.5f : 0);
-        float effPotency = potency * buffMod;
-
-        float condMod = step.Condition == Condition.Malleable ? 1.5f : 1;
-        return (int)(BaseProgress(craft) * condMod * effPotency / 100);
+        return ProgressIncrease(BaseProgress(craft), potency, step.MuscleMemoryLeft > 0, step.VenerationLeft > 0, step.Condition == Condition.Malleable);
     }
+
+    // Whole numbers throughout: the game rounds down only at the end, and floats can land just under (425 x 4.2 as 1784.99)
+    public static int ProgressIncrease(int baseProgress, int potency, bool muscleMemory, bool veneration, bool malleable)
+    {
+        var halves = 2 + (muscleMemory ? 2 : 0) + (veneration ? 1 : 0);
+        return (int)((long)baseProgress * potency * halves * (malleable ? 3 : 2) / 400);
+    }
+
+    /// <param name="conditionQuarters">The condition's multiplier, times four.</param>
+    public static int QualityIncrease(int baseQuality, int potency, int innerQuiet, bool greatStrides, bool innovation, int conditionQuarters)
+    {
+        var halves = 2 + (greatStrides ? 2 : 0) + (innovation ? 1 : 0);
+        return (int)((long)baseQuality * potency * halves * (10 + innerQuiet) * conditionQuarters / 8000);
+    }
+
 
     public static int CalculateQuality(CraftState craft, StepState step, Skills action)
     {
@@ -486,17 +605,14 @@ public static class Simulator
         if (potency == 0)
             return 0;
 
-        float buffMod = (1 + (step.GreatStridesLeft > 0 ? 1 : 0) + (step.InnovationLeft > 0 ? 0.5f : 0)) * (100 + 10 * step.IQStacks) / 100;
-        float effPotency = potency * buffMod;
-
-        float condMod = step.Condition switch
+        var conditionQuarters = step.Condition switch
         {
-            Condition.Good => craft.SplendorCosmic ? 1.75f : 1.5f,
-            Condition.Excellent => 4,
-            Condition.Poor => 0.5f,
-            _ => 1
+            Condition.Good => craft.SplendorCosmic ? 7 : 6,
+            Condition.Excellent => 16,
+            Condition.Poor => 2,
+            _ => 4
         };
-        return (int)(BaseQuality(craft) * condMod * effPotency / 100);
+        return QualityIncrease(BaseQuality(craft), potency, step.IQStacks, step.GreatStridesLeft > 0, step.InnovationLeft > 0, conditionQuarters);
     }
 
     public static bool WillFinishCraft(CraftState craft, StepState step, Skills action) => step.FinalAppraisalLeft == 0 && step.Progress + CalculateProgress(craft, step, action) >= craft.CraftProgress;
@@ -530,8 +646,9 @@ public static class Simulator
         if (step.MaterialMiracleActive)
         {
             // initial testing suggests that all MM conditions have an equal chance
-            var MMConditions = new List<Condition> { Condition.Good, Condition.Centered, Condition.Sturdy, Condition.Pliant, Condition.Malleable, Condition.Primed };
-            return Random.Shared.GetItems(MMConditions.ToArray(), 1)[0];
+            // Picked by the roll like any other condition, so a replayed step (or a playout's shared rolls) comes out the same
+            ReadOnlySpan<Condition> mmConditions = [Condition.Good, Condition.Centered, Condition.Sturdy, Condition.Pliant, Condition.Malleable, Condition.Primed];
+            return mmConditions[Math.Clamp((int)(roll * mmConditions.Length), 0, mmConditions.Length - 1)];
         }
         for (int i = 1; i < craft.CraftConditionProbabilities.Length; ++i)
         {
@@ -540,26 +657,6 @@ public static class Simulator
                 return (Condition)i;
         }
         return Condition.Normal;
-    }
-
-    public static ConditionFlags ConditionToFlag(this Condition condition)
-    {
-        return condition switch
-        {
-            Condition.Normal => ConditionFlags.Normal,
-            Condition.Good => ConditionFlags.Good,
-            Condition.Excellent => ConditionFlags.Excellent,
-            Condition.Poor => ConditionFlags.Poor,
-            Condition.Centered => ConditionFlags.Centered,
-            Condition.Sturdy => ConditionFlags.Sturdy,
-            Condition.Pliant => ConditionFlags.Pliant,
-            Condition.Malleable => ConditionFlags.Malleable,
-            Condition.Primed => ConditionFlags.Primed,
-            Condition.GoodOmen => ConditionFlags.GoodOmen,
-            Condition.Robust => ConditionFlags.Robust,
-            Condition.Unknown => throw new NotImplementedException(),
-            _ => throw new NotImplementedException(),
-        };
     }
 
 }

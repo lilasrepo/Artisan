@@ -6,12 +6,10 @@ using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Hooking;
-using Dalamud.Interface.Colors;
 using ECommons;
 using ECommons.Automation;
 using ECommons.DalamudServices;
 using ECommons.ExcelServices;
-using ECommons.ImGuiMethods;
 using ECommons.Logging;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI;
@@ -46,15 +44,29 @@ public unsafe static class PreCrafting
     public static List<(Func<TaskResult> task, TimeSpan retryDelay)> Tasks = new();
     private static DateTime _nextRetry;
 
+    private static bool ReloadedShitItself = false;
+
     static PreCrafting()
     {
-        _clickButton = Svc.Hook.HookFromSignature<ClickSynthesisButton>("40 55 53 56 57 41 56 48 8D 6C 24 D1 48 81 EC C0 00 00 00", ClickSynthButtons);
-        _clickButton?.Enable();
+        if (!ReloadedShitItself && Svc.ClientState.IsLoggedIn)
+        {
+            try
+            {
+                _clickButton ??= Svc.Hook.HookFromSignature<ClickSynthesisButton>("40 55 53 56 57 41 56 48 8D 6C 24 D1 48 81 EC C0 00 00 00", ClickSynthButtons);
+                _clickButton?.Enable();
 
-        _gearsetCallback = Svc.Hook.HookFromAddress<AtkUnitBase.Delegates.FireCallback>(AtkUnitBase.MemberFunctionPointers.FireCallback, CallbackDetour);
+                _gearsetCallback ??= Svc.Hook.HookFromAddress<AtkUnitBase.Delegates.FireCallback>(AtkUnitBase.MemberFunctionPointers.FireCallback, CallbackDetour);
 
-        _cosmicCallback = Svc.Hook.HookFromSignature<AddonWKSRecipeNote_ReceiveEventDelegate>("4C 8B DC 49 89 6B 20 41 56 48 83 EC 60", ClickCosmicButton);
-        _cosmicCallback?.Enable();
+                _cosmicCallback ??= Svc.Hook.HookFromSignature<AddonWKSRecipeNote_ReceiveEventDelegate>("4C 8B DC 49 89 6B 20 41 56 48 83 EC 60", ClickCosmicButton);
+                _cosmicCallback?.Enable();
+
+            }
+            catch (Exception)
+            {
+                ReloadedShitItself = true;
+                Svc.Framework.RunOnTick(() => DuoLog.Error(CraftingStrings.ArtisanHasFailedToInitialiseAMemory), TimeSpan.FromSeconds(3));
+            }
+        }
     }
 
     private static nint ClickCosmicButton(nint a1, ushort a2, uint a3, nint a4, nint a5)
@@ -130,7 +142,7 @@ public unsafe static class PreCrafting
     {
         try
         {
-            Svc.Log.Debug($"Starting {type} crafting: {recipe.RowId} '{recipe.ItemResult.Value.Name.ToDalamudString()}'");
+            Svc.Log.Debug($"Starting {type} crafting: {recipe.RowId} '{recipe.ItemResult.Localized().Name.ToDalamudString()}'");
 
             var requiredClass = Job.CRP + (byte)recipe.CraftType.RowId;
             var config = P.Config.RecipeConfigs.GetValueOrDefault(recipe.RowId) ?? new();
@@ -145,13 +157,13 @@ public unsafe static class PreCrafting
             // handle errors when we're forbidden from rectifying them automatically
             if (P.Config.DontEquipItems && needClassChange)
             {
-                DuoLog.Error($"Can't craft {recipe.ItemResult.Value.Name.ToDalamudString()}: wrong class, {requiredClass} needed");
+                DuoLog.Error(string.Format(CraftingStrings.CantCraftXWrongClassXNeeded, recipe.ItemResult.Localized().Name.ToDalamudString(), requiredClass));
                 PauseOrDisableModes();
                 return;
             }
             if (P.Config.DontEquipItems && needEquipItem)
             {
-                DuoLog.Error($"Can't craft {recipe.ItemResult.Value.Name.ToDalamudString()}: required item {recipe.ItemRequired.Value.Name} not equipped");
+                DuoLog.Error(string.Format(CraftingStrings.CantCraftXRequiredItemXNot, recipe.ItemResult.Localized().Name.ToDalamudString(), recipe.ItemRequired.Localized().Name));
                 PauseOrDisableModes();
                 return;
             }
@@ -181,7 +193,7 @@ public unsafe static class PreCrafting
             {
                 List<string> missingIngredients = MissingIngredients(recipe);
 
-                DuoLog.Error($"Not all ingredients for {recipe.ItemResult.Value.Name.ToDalamudString()} found.\r\nMissing: {string.Join(", ", missingIngredients)}");
+                DuoLog.Error(string.Format(CraftingStrings.NotAllIngredientsForXFoundMissing, recipe.ItemResult.Localized().Name.ToDalamudString(), string.Join(", ", missingIngredients)));
                 return;
             }
 
@@ -237,7 +249,7 @@ public unsafe static class PreCrafting
     {
         List<string> missingConsumables = MissingConsumables(config);
 
-        DuoLog.Error($"Can't craft {recipe.ItemResult.Value.Name.ToDalamudString()}: required consumables not up and missing {string.Join(", ", missingConsumables)}");
+        DuoLog.Error(string.Format(CraftingStrings.CantCraftXRequiredConsumablesNotUp, recipe.ItemResult.Localized().Name.ToDalamudString(), string.Join(", ", missingConsumables)));
     }
 
     internal static bool NeedsConsumablesCheck(CraftType type, RecipeConfig? config, Recipe recipe)
@@ -365,7 +377,7 @@ public unsafe static class PreCrafting
 
         if (equipGearsetLoops >= 5)
         {
-            DuoLog.Error("Unable to switch gearsets.");
+            DuoLog.Error(CraftingStrings.UnableToSwitchGearsets);
             return TaskResult.Abort;
         }
 
@@ -398,7 +410,7 @@ public unsafe static class PreCrafting
             }
         }
 
-        DuoLog.Error($"Failed to find gearset for {job}");
+        DuoLog.Error(string.Format(CraftingStrings.FailedToFindGearsetForX, job));
         return TaskResult.Abort;
     }
 
@@ -413,7 +425,7 @@ public unsafe static class PreCrafting
         var pos = FindItemInInventory(ItemId, [InventoryType.Inventory1, InventoryType.Inventory2, InventoryType.Inventory3, InventoryType.Inventory4, InventoryType.ArmoryMainHand, InventoryType.ArmoryHands]);
         if (pos == null)
         {
-            DuoLog.Error($"Failed to find item {itemSheet.Name} (ID: {ItemId}) in inventory");
+            DuoLog.Error(string.Format(CraftingStrings.FailedToFindItemXIDX, itemSheet.Name, ItemId));
             Endurance.ToggleEndurance(false);
             if (CraftingListUI.Processing)
                 CraftingListFunctions.Paused = true;
@@ -626,10 +638,10 @@ public unsafe static class PreCrafting
     private static void StartCraftingFromSynth(int eventParam)
     {
         var re = Operations.GetSelectedRecipeEntry();
-        var recipe = re != null ? Svc.Data.GetExcelSheet<Recipe>()?.GetRow(re->RecipeId) : null;
+        var recipe = re != null ? LuminaSheets.Sheet<Recipe>()?.GetRow(re->RecipeId) : null;
         if (recipe != null)
             StartCrafting(recipe.Value, eventParam is 14 ? CraftType.Normal : eventParam is 15 ? CraftType.Quick : CraftType.Trial);
         else
-            DuoLog.Error($"Somehow recipe is null. Please report this on the Discord.");
+            DuoLog.Error(CraftingStrings.SomehowRecipeIsNullPleaseReportThis);
     }
 }

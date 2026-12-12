@@ -63,7 +63,7 @@ public static unsafe class NeoTasks
         }, $"ApproachObjectViaAutomove({getObjectFunc()}, {distance})", configuration);
     }
 
-    public static TaskManagerTask InteractWithObject(Func<IGameObject> getObjectFunc, bool checkLos = false, TaskManagerConfiguration? configuration = null)
+    public static TaskManagerTask InteractWithObject(Func<IGameObject?> getObjectFunc, bool checkLos = false, TaskManagerConfiguration? configuration = null)
     {
         return new(() =>
         {
@@ -94,11 +94,11 @@ public static unsafe class NeoTasks
 
     public static TaskManagerTask WaitForScreenAndPlayer(TaskManagerConfiguration? configuration = null)
     {
-        return new(() => Player.Interactable && !Player.IsAnimationLocked && GenericHelpers.IsScreenReady(), "Wait for screen fadeout complete", configuration);
+        return new(() => Player.Interactable && !Player.IsAnimationLocked && GenericHelpers.IsScreenReady(), "Wait for screen fadeout complete", new TaskManagerConfiguration(timeLimitMS: (int)TimeSpan.FromMinutes(10).TotalMilliseconds).With(configuration));
     }
 
     public static TaskManagerTask WaitForNotOccupied(TaskManagerConfiguration? configuration = null)
     {
-        return new(() => !GenericHelpers.IsOccupied() && Player.Interactable && !Player.IsAnimationLocked && GenericHelpers.IsScreenReady(), "Wait for screen fadeout complete", configuration);
+        return new(() => !GenericHelpers.IsOccupied() && Player.Interactable && !Player.IsAnimationLocked && GenericHelpers.IsScreenReady(), "Wait for screen fadeout complete", new TaskManagerConfiguration(timeLimitMS: (int)TimeSpan.FromMinutes(10).TotalMilliseconds).With(configuration));
     }
 }

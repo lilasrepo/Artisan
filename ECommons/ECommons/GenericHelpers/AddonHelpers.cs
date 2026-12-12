@@ -6,18 +6,25 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 namespace ECommons;
+
 public static unsafe partial class GenericHelpers
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool IsAddonReady(AtkUnitBase* Addon)
-        => Addon->IsVisible && Addon->UldManager.LoadedState == AtkLoadState.Loaded && Addon->IsFullyLoaded();
+    {
+        return Addon->IsVisible && Addon->UldManager.LoadedState == AtkLoadState.Loaded && Addon->IsFullyLoaded();
+    }
 
-    public static bool IsReady(this AtkUnitBase Addon)
-        => Addon.IsVisible && Addon.UldManager.LoadedState == AtkLoadState.Loaded && Addon.IsFullyLoaded();
+    public static bool IsReady(this ref AtkUnitBase Addon)
+    {
+        return Addon.IsVisible && Addon.UldManager.LoadedState == AtkLoadState.Loaded && Addon.IsFullyLoaded();
+    }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool IsAddonReady(AtkComponentNode* Addon)
-        => Addon->AtkResNode.IsVisible() && Addon->Component->UldManager.LoadedState == AtkLoadState.Loaded;
+    {
+        return Addon->AtkResNode.IsVisible() && Addon->Component->UldManager.LoadedState == AtkLoadState.Loaded;
+    }
 
     /// <summary>
     /// Gets a node given a chain of node IDs
@@ -149,5 +156,20 @@ public static unsafe partial class GenericHelpers
             AddonPtr = (T*)a.Address;
             return true;
         }
+    }
+
+    public static bool IsString(this AtkValueType type)
+    {
+        return type == AtkValueType.String || type == AtkValueType.String8 || type == AtkValueType.WideString || type == AtkValueType.ManagedString;
+    }
+
+    public static bool IsString(this AtkValue value)
+    {
+        var type = value.Type;
+        if(type == AtkValueType.String || type == AtkValueType.String8 || type == AtkValueType.WideString || type == AtkValueType.ManagedString)
+        {
+            return value.String.HasValue;
+        }
+        return false;
     }
 }

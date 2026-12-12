@@ -10,13 +10,13 @@
          upstream's next release; .1801 encodes "upstream 18, TC fix 1". Re-base on the
          next upstream bump: 4.0.5.19 -> 4.0.5.1901.
          .1802: pre-consumable TaskExitCraft restored (mid-list food re-eat stall). -->
-    <Version>4.0.5.1806</Version>
+    <Version>5.0.3.1</Version>
     <Description>A 'simple' crafting plugin.</Description>
     <Copyright>Taurenkey</Copyright>
   </PropertyGroup>
 
 	<PropertyGroup>
-		<DalamudLibPath>$(MSBuildThisFileDirectory)..\..\..\TC_ok\_dalamud_api13\</DalamudLibPath>
+		<DalamudLibPath>$(MSBuildThisFileDirectory)..\..\..\ref\_dalamud_api13\</DalamudLibPath>
 		<DalamudPluginPath>$(appdata)\XIVLauncher\installedPlugins\Artisan\$(version)</DalamudPluginPath>
 		<DalamudDevPlugins>$(appdata)\XIVLauncher\devPlugins\Artisan\</DalamudDevPlugins>
 		<AssemblyName>Artisan</AssemblyName>
@@ -53,12 +53,12 @@
 	</PropertyGroup>
 
   <PropertyGroup>
-    <DalamudLibPath>$(MSBuildThisFileDirectory)..\..\..\TC_ok\_dalamud_api13\</DalamudLibPath>
+    <DalamudLibPath>$(MSBuildThisFileDirectory)..\..\..\ref\_dalamud_api13\</DalamudLibPath>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- TODO(api13): KamiToolKit wall, see ProjectReference comment below -->
-    <Compile Remove="UI\KTK\NativeCraftAll.cs" />
+    <Compile Remove="UI\Native\**" /> <!-- upstream moved the KamiToolKit consumers to UI/Native (2026-12) -->
   </ItemGroup>
 
   <ItemGroup>
@@ -120,7 +120,7 @@
     <PackageReference Include="SharpDX.Direct2D1" Version="4.2.0" />
     <ProjectReference Include="..\AutoRetainerAPI\AutoRetainerAPI\AutoRetainerAPI.csproj" />
     <!-- TODO(api13): KamiToolKit's NodeBase<T> : ICreatable<T> hierarchy doesn't compile against
-         TC_ok/_dalamud_api13's FFXIVClientStructs; NativeCraftAll.cs (the only consumer) is Compile-Removed below. -->
+         ref/_dalamud_api13's FFXIVClientStructs; NativeCraftAll.cs (the only consumer) is Compile-Removed below. -->
     <ProjectReference Include="..\OtterGui\OtterGui.csproj" />
     <ProjectReference Include="..\PunishLib\PunishLib\PunishLib.csproj" />
     <Reference Include="Newtonsoft.Json">

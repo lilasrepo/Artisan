@@ -1,0 +1,229 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>What's new in Artisan</value>
+  </data>
+  <data name="ButtonLabel" xml:space="preserve">
+    <value>What's new</value>
+  </data>
+  <data name="LatestReleaseX" xml:space="preserve">
+    <value>{0} (latest)</value>
+  </data>
+  <data name="HeadingNewLook" xml:space="preserve">
+    <value>New look</value>
+  </data>
+  <data name="HeadingLanguages" xml:space="preserve">
+    <value>Languages</value>
+  </data>
+  <data name="HeadingCraftingLists" xml:space="preserve">
+    <value>Crafting lists</value>
+  </data>
+  <data name="HeadingSimulator" xml:space="preserve">
+    <value>Simulator</value>
+  </data>
+  <data name="HeadingMacros" xml:space="preserve">
+    <value>Macros</value>
+  </data>
+  <data name="HeadingWhileCrafting" xml:space="preserve">
+    <value>While crafting</value>
+  </data>
+  <data name="HeadingMisc" xml:space="preserve">
+    <value>Misc</value>
+  </data>
+  <data name="HeadingRemoved" xml:space="preserve">
+    <value>Removed</value>
+  </data>
+  <data name="HeadingForOtherPlugins" xml:space="preserve">
+    <value>For other plugins</value>
+  </data>
+  <data name="V501LightTheme" xml:space="preserve">
+    <value>Pick a light or dark theme with the sun/moon button next to the accent colours at the bottom of the sidebar.</value>
+  </data>
+  <data name="V501UISpacing" xml:space="preserve">
+    <value>Want more on screen? {0} &gt; {1} &gt; {2} has {3} and {4} layouts that tighten spacing and row heights throughout Artisan.</value>
+  </data>
+  <data name="V501ListProgressBars" xml:space="preserve">
+    <value>New option in {0} &gt; {1}: "{2}". With it on, the progress bars while a list is running count only crafts that are done, not the one in progress.</value>
+  </data>
+  <data name="V500Redesign" xml:space="preserve">
+    <value>Artisan's windows have been redesigned with a new theme: cards, toggle switches, section headings and a single accent colour.</value>
+  </data>
+  <data name="V500AccentColour" xml:space="preserve">
+    <value>Choose your accent colour from six presets at the bottom of the sidebar.</value>
+  </data>
+  <data name="V500SettingsSearch" xml:space="preserve">
+    <value>Settings now has a search box that filters the page down to matching options.</value>
+  </data>
+  <data name="V500Tabs" xml:space="preserve">
+    <value>All tabs have been updated to fit a better layout, with notable mentions going to {0} and {1} that have been completely redesigned.</value>
+  </data>
+  <data name="V500Languages" xml:space="preserve">
+    <value>Artisan is now available in German, French, Japanese, Korean, Simplified Chinese and Traditional Chinese.</value>
+  </data>
+  <data name="V500LanguageDefault" xml:space="preserve">
+    <value>By default it follows Dalamud's language; you can pick a different one in settings.</value>
+  </data>
+  <data name="V500ListEditor" xml:space="preserve">
+    <value>The list editor has been reworked.</value>
+  </data>
+  <data name="V500Ingredients" xml:space="preserve">
+    <value>The {0} tab now shows what you still need and where to get it, grouped by source, with anything already covered folded away. The classic table is still available as an option.</value>
+  </data>
+  <data name="V500Preflight" xml:space="preserve">
+    <value>Starting a list that would run out of a crafted ingredient part-way through now warns you first, and offers to add the missing crafts.</value>
+  </data>
+  <data name="V500BellWalk" xml:space="preserve">
+    <value>Restocking from retainers when you're away from a summoning bell now offers to walk you to one in sight (requires vnavmesh).</value>
+  </data>
+  <data name="V500TimeRemaining" xml:space="preserve">
+    <value>The window shown while a list is running has a time-remaining estimate based on your actual pace.</value>
+  </data>
+  <data name="V500SimulatorMerged" xml:space="preserve">
+    <value>The simulator's old GUI mode and {0} are now merged together.</value>
+  </data>
+  <data name="V500MacroSim" xml:space="preserve">
+    <value>You can now simulate a macro while you build it: pick a recipe in the macro editor and each step shows the CP and durability it leaves behind.</value>
+  </data>
+  <data name="V500MacroSimAssumptions" xml:space="preserve">
+    <value>The simulation assumes {0} condition throughout and that every action succeeds, so it shows the macro's baseline rather than a lucky or unlucky run.</value>
+  </data>
+  <data name="V500MacroSimNoRecipe" xml:space="preserve">
+    <value>Without a recipe selected, each step shows the CP spent so far.</value>
+  </data>
+  <data name="V500MacroList" xml:space="preserve">
+    <value>The macro list shows each macro's step count and CP cost at a glance, and macros can be dragged to reorder.</value>
+  </data>
+  <data name="V500NextActionToast" xml:space="preserve">
+    <value>New "{0}" pop-up in Artisan's own style, replacing the game's toasts. You can move it and set how long it stays.</value>
+  </data>
+  <data name="V500HotbarHighlight" xml:space="preserve">
+    <value>The hotbar highlight for the next action has been completely reworked to be visually more appealing and modern.</value>
+  </data>
+  <data name="V500CompactCraftingWindow" xml:space="preserve">
+    <value>The crafting window has a compact mode showing only the header and status.</value>
+  </data>
+  <data name="V500Controller" xml:space="preserve">
+    <value>Better controller support is available, you can now navigate the native buttons and inputs in the crafting log and other windows.</value>
+  </data>
+  <data name="V500EquipmentFix" xml:space="preserve">
+    <value>Fixed an issue where crafts requiring a piece of equipment would not be filled automatically.</value>
+  </data>
+  <data name="V500RestockSmarter" xml:space="preserve">
+    <value>Restocking will be a little bit smarter about reducing trips to retainers, looking to withdraw everything from one retainer before going to the next.</value>
+  </data>
+  <data name="V500ScriptSolverRemoved" xml:space="preserve">
+    <value>The script solver has been removed. It was broken and too complicated for average users.</value>
+  </data>
+  <data name="V500IpcEnglishNames" xml:space="preserve">
+    <value>IPC calls that take a solver name still accept the English names, whatever language Artisan is displayed in.</value>
+  </data>
+  <data name="V502PatchNotesSetting" xml:space="preserve">
+    <value>Don't want this window popping up after updates? Turn off {0} &gt; {1} &gt; "{2}". You can still open it any time with the "{3}" button at the bottom of the sidebar.</value>
+  </data>
+  <data name="V502IngredientsByLocation" xml:space="preserve">
+    <value>Gathered ingredients and fish can now be grouped by where they're found. Turn on "{0}" in the {1} or {2} section of a list's {3} tab.</value>
+  </data>
+  <data name="V502WhereToBuy" xml:space="preserve">
+    <value>Artisan now finds vendors itself. Choose "{0}" from an ingredient's menu to see who sells it, where they are and what it costs, then put a flag on the map or teleport to the nearest aetheryte. Item Vendor Location is no longer needed, though it's still offered if you have it.</value>
+  </data>
+  <data name="V502DroppedBy" xml:space="preserve">
+    <value>Monster drops work the same way: choose "{0}" from an ingredient's menu to see which monsters drop it, their level and where they spawn, with the same map and teleport buttons. Monster Loot Hunter is no longer needed, though it's still offered if you have it.</value>
+  </data>
+  <data name="V502Desynthesis" xml:space="preserve">
+    <value>Ingredients that can come from desynthesis now say so, and go in their own {1} section when that's the best way to get them. Choose "{0}" from an ingredient's menu to see what to desynthesise, which class does it, and how many you already have.</value>
+  </data>
+  <data name="V502MoreSources" xml:space="preserve">
+    <value>Many more ingredients now say where they come from: gardening, quests, duties, airship and submersible voyages, coffers and treasure maps, aetherial reduction, ventures and FATEs. Grown ones go in a {0} section, the rest in {1}, and Diadem materials in {2}. Choose "{3}" from an ingredient's menu for the details, including how many seeds, coffers and the like you already have, and map and teleport buttons for quest givers and FATEs.</value>
+  </data>
+  <data name="V502MoreVendors" xml:space="preserve">
+    <value>"{0}" now also covers the scrip exchanges with tabs and the collectables exchanges that give items, such as Resplendent materials. Spearfished fish now count as {1} too.</value>
+  </data>
+  <data name="V502ProgressOnlyUnlock" xml:space="preserve">
+    <value>Turn on {0} &gt; {1} &gt; "{2}" and anything set to quick synth that you've never made gets crafted once with the Progress Only Solver, then the rest are quick synthesised. This works in crafting lists and in {3}.</value>
+  </data>
+  <data name="V502CrystalHighlight" xml:space="preserve">
+    <value>Crystals you don't have enough of for the selected recipe now have a box around them in the crafting log, so running out is harder to miss. It can be turned off with {0} &gt; {1} &gt; "{2}".</value>
+  </data>
+  <data name="V502StandardLookahead" xml:space="preserve">
+    <value>The {0} now plans ahead. It searches for a whole rotation much as Raphael does, fast enough to run while you craft, and plans again when a condition changes things. It gets a lot more quality out of the same stats, wastes fewer steps and fails fewer crafts. To go back to the old behaviour, turn off {1} &gt; {2} &gt; "{3}".</value>
+  </data>
+  <data name="V502ExpertLookahead" xml:space="preserve">
+    <value>The {0} now looks ahead too. Expert conditions are too random for a fixed plan, so before each action it plays the rest of the craft out many times with conditions rolled the way the recipe rolls them, and uses a different action from its usual rules when that comes out clearly better on average. To go back to the old behaviour, turn off {1} &gt; {2} &gt; "{3}".</value>
+  </data>
+  <data name="V502DynamicOpener" xml:space="preserve">
+    <value>The {0} has a new "{3}" choice for how crafts start. At the start of each craft it works out whether {4} or {5} gives the best chance of reaching the quality you want, and opens with that one. Pick it in {1} &gt; {2} &gt; "{6}", which replaces the old setting for starting crafts with {5}.</value>
+  </data>
+  <data name="V502ExpectedResult" xml:space="preserve">
+    <value>The crafting window has a new "{0}" line under the craft's numbers. It shows how the craft should end if the solver's plan goes ahead: the HQ chance, max quality, the collectable threshold reached, or a failure. A fainter fill on the {1} bar shows how far quality should get. Both update after every step, and hovering the line explains how it's worked out.</value>
+  </data>
+  <data name="V502ResetData" xml:space="preserve">
+    <value>There's a new {0} &gt; "{1}" section. It can put food, medicine, manuals or solvers back to the default on every recipe at once, and shows how many recipes each would change. "{2}" has moved there from {3}.</value>
+  </data>
+  <data name="V502GameLanguage" xml:space="preserve">
+    <value>Artisan's own text and the text it takes from the game, such as item and action names, can now be in different languages. Set them with "{2}" and "{3}" in {0} &gt; {1}.</value>
+  </data>
+  <data name="V503Knightshopper" xml:space="preserve">
+    <value>Artisan now works with Knightshopper. With it installed, "{1}" &gt; "{2}" on any heading in a list's {0} tab sends it everything there that you still need and vendors sell. You can also right-click an ingredient to add just that one or to buy it straight away. Buying needs you to allow Artisan in Knightshopper's settings.</value>
+  </data>
+  <data name="V503SendTo" xml:space="preserve">
+    <value>In a list's {0} tab, the buttons for sending ingredients to other plugins are now together in "{1}" menus: one on each heading, and one for the whole list. The two export buttons are now one "{2}" menu.</value>
+  </data>
+</root>

@@ -1,5 +1,4 @@
-﻿using System;
-using Lumina.Excel.Sheets;
+﻿using Lumina.Excel.Sheets;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,25 +6,8 @@ using Condition = Artisan.CraftingLogic.CraftData.Condition;
 
 namespace Artisan.RawInformation
 {
-    internal static class HelperExtensions
+    public static class HelperExtensions
     {
-        public static int FindClosestIndex(this List<int> list, int valueToFind)
-        {
-            int closestIndex = 0;
-            int smallestDifference = int.MaxValue;
-
-            for (int i = 0; i < list.Count; i++)
-            {
-                int currentDifference = Math.Abs(list[i] - valueToFind);
-                if (currentDifference < smallestDifference)
-                {
-                    smallestDifference = list[i];
-                    closestIndex = i;
-                }
-            }
-
-            return closestIndex;
-        }
 
         public static int GetByIndexOrDefault(this List<int> list, int index, int defaultValue = 0)
         {
@@ -62,26 +44,26 @@ namespace Artisan.RawInformation
             return success;
         }
 
-        internal record IngredientExtension()
+        public record IngredientExtension()
         {
             public required Item Item { get; init; }
             public required int Amount { get; init; }
         }
 
-        internal record SupplyItemExtension()
+        public record SupplyItemExtension()
         {
             public required CompanyCraftSupplyItem SupplyItem { get; init; }
             public required int SetsRequired { get; init; }
             public required int SetQuantity { get;init; }
         }
 
-        internal record BaseParamExtension()
+        public record BaseParamExtension()
         {
             public required BaseParam BaseParam { get; init; }
             public required short BaseParamValue { get; init; } 
         }
 
-        internal record BaseParamSpecialExtension()
+        public record BaseParamSpecialExtension()
         {
             public required BaseParam BaseParamSpecial { get; init; }
             public required short BaseParamValueSpecial { get; init; }

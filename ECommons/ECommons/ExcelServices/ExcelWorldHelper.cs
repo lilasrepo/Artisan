@@ -1,10 +1,11 @@
-using ECommons.DalamudServices;
+﻿using ECommons.DalamudServices;
 using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using static FFXIVClientStructs.FFXIV.Client.UI.Misc.DataCenterHelper;
 
 namespace ECommons.ExcelServices;
@@ -20,6 +21,21 @@ public static class ExcelWorldHelper
     public static bool IsPublic(this World w)
     {
         if(w.IsPublic) return true;
+        if(Svc.ClientState.ClientLanguage >= (Dalamud.Game.ClientLanguage)4)
+        {
+            //TODO: somehow differentiate CN, KR, TW
+            //104	豆豆柴	8	104	5	False
+#pragma warning disable RS0030
+            // KR case
+            if(w.RowId > 2000 && w.UserType.Equals(201))
+            {
+                var internalName = w.InternalName.ToString();
+                return internalName.StartsWith("Kr") && !internalName.Equals("KrOmega");
+            }
+            if(w.RowId > 1000 && w.UserType.Equals(101)) return true;
+            //.EqualsAny<uint>(1180, 1183, 1186, 1192, 1200, 1201)
+#pragma warning restore RS0030
+        }
         return false;//w.RowId.EqualsAny<uint>(408, 409, 410, 411, 415);
     }
 
@@ -27,7 +43,7 @@ public static class ExcelWorldHelper
     {
         if(name == null) return null;
         if(NameCache.TryGetValue(name, out var world)) return world;
-        if(Svc.Data.GetExcelSheet<World>().TryGetFirst(x => x.Name.ToString().EqualsIgnoreCase(name) && (!onlyPublic || x.Region.EqualsAny(Enum.GetValues<Region>().Select(z => (byte)z).ToArray())), out var result))
+        if(Svc.Data.GetExcelSheet<World>().OrderBy(x => !x.RowId.EqualsAny<uint>(1180, 1183, 1186, 1192, 1200, 1201)).TryGetFirst(x => x.Name.ToString().EqualsIgnoreCase(name) && (!onlyPublic || x.GetRegion().EqualsAny(Enum.GetValues<Region>())), out var result))
         {
             NameCache[name] = result;
             return result;
@@ -38,7 +54,7 @@ public static class ExcelWorldHelper
     public static World? Get(uint id, bool onlyPublic = false)
     {
         var result = Svc.Data.GetExcelSheet<World>().GetRowOrDefault(id);
-        if(result != null && (!onlyPublic || result.Value.Region.EqualsAny(Enum.GetValues<Region>().Select(z => (byte)z).ToArray())))
+        if(result != null && (!onlyPublic || result.Value.GetRegion().EqualsAny(Enum.GetValues<Region>().Select(z => z))))
         {
             return result;
         }
@@ -70,16 +86,26 @@ public static class ExcelWorldHelper
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="dataCenter">0 - all data centers<param>
+    /// <param name="dataCenter">0 - all data centers</param>
     /// <returns></returns>
     public static World[] GetPublicWorlds(uint dataCenter)
     {
         return Svc.Data.GetExcelSheet<World>().Where(x => x.IsPublic() && (dataCenter == 0 || x.DataCenter.RowId == dataCenter)).ToArray();
     }
 
+    public static World[] GetVisualPublicWorlds(uint dataCenter)
+    {
+        return Svc.Data.GetExcelSheet<World>().Where(x => x.IsPublic() && (dataCenter == 0 || x.DataCenter.RowId == dataCenter)).ToArray(); // porting-note(api13): 7.20 World sheet has no visual-DC column (7.5 Unknown0); visual DC == DataCenter
+    }
+
     public static WorldDCGroupType[] GetDataCenters(Region? region = null, bool checkForPublicWorlds = false)
     {
         return Svc.Data.GetExcelSheet<WorldDCGroupType>().Where(x => (region == null || (Region)x.Region == region.Value) && (!checkForPublicWorlds || GetPublicWorlds(x.RowId).Length > 0)).ToArray();
+    }
+
+    public static WorldDCGroupType[] GetVisualDataCenters(Region? region = null, bool checkForPublicWorlds = false)
+    {
+        return Svc.Data.GetExcelSheet<WorldDCGroupType>().Where(x => (region == null || (Region)x.Region == region.Value) && (!checkForPublicWorlds || GetVisualPublicWorlds(x.RowId).Length > 0)).ToArray();
     }
 
     public static WorldDCGroupType[] GetDataCenters(System.Collections.Generic.IEnumerable<Region> regions, bool checkForPublicWorlds = false)
@@ -97,10 +123,16 @@ public static class ExcelWorldHelper
 
     [Obsolete("Please use GetName")]
     public static string GetWorldNameById(uint id) => GetName(id);
-    public static string GetName(int id) => GetName((uint)id);
-    public static string GetName(uint id)
+    [OverloadResolutionPriority(0)]
+    public static string GetName(int id) => GetName((uint)id, false);
+    [OverloadResolutionPriority(1)]
+    public static string GetName(uint id) => GetName((uint)id, false);
+    [OverloadResolutionPriority(0)]
+    public static string GetName(int id, bool includeId) => GetName((uint)id, includeId);
+    [OverloadResolutionPriority(1)]
+    public static string GetName(uint id, bool includeId)
     {
-        return Get(id)?.Name.ToString();
+        return Get(id)?.Name.ToString() + (includeId?$"#{id}":"");
     }
 
     [Obsolete("Please use Get")]

@@ -9,7 +9,6 @@ using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using TerraFX.Interop.Windows;
 
 namespace Artisan.RawInformation.Character
 {
@@ -43,7 +42,7 @@ namespace Artisan.RawInformation.Character
         // TODO(api13): IStatus is API15-only; TC_ok/_dalamud_api13's StatusList still yields Status.
         public static unsafe Dalamud.Game.ClientState.Statuses.Status? FCCraftsmanshipbuff;
 
-        public static unsafe int JobLevel(Job job) => PlayerState.Instance()->ClassJobLevels[Svc.Data.GetExcelSheet<ClassJob>()?.GetRow((uint)job).ExpArrayIndex ?? 0];
+        public static unsafe int JobLevel(Job job) => PlayerState.Instance()->ClassJobLevels[LuminaSheets.Sheet<ClassJob>()?.GetRow((uint)job).ExpArrayIndex ?? 0];
 
         internal static bool IsManipulationUnlocked(Job job) => job switch
         {
@@ -64,52 +63,6 @@ namespace Artisan.RawInformation.Character
         }
 
         public static bool MateriaExtractionUnlocked() => QuestUnlocked(66174);
-
-        internal static uint CraftLevel() => CharacterLevel switch
-        {
-            <= 50 => (uint)CharacterLevel,
-            51 => 120,
-            52 => 125,
-            53 => 130,
-            54 => 133,
-            55 => 136,
-            56 => 139,
-            57 => 142,
-            58 => 145,
-            59 => 148,
-            60 => 150,
-            61 => 260,
-            62 => 265,
-            63 => 270,
-            64 => 273,
-            65 => 276,
-            66 => 279,
-            67 => 282,
-            68 => 285,
-            69 => 288,
-            70 => 290,
-            71 => 390,
-            72 => 395,
-            73 => 400,
-            74 => 403,
-            75 => 406,
-            76 => 409,
-            77 => 412,
-            78 => 415,
-            79 => 418,
-            80 => 420,
-            81 => 517,
-            82 => 520,
-            83 => 525,
-            84 => 530,
-            85 => 535,
-            86 => 540,
-            87 => 545,
-            88 => 550,
-            89 => 555,
-            90 => 560,
-            _ => 0,
-        };
     }
 
     internal unsafe class RecipeInformation : IDisposable
@@ -148,7 +101,7 @@ namespace Artisan.RawInformation.Character
         }
 
         public static Dictionary<(Job Job, uint DivisionID), (int Completed, int Total)> CompletedRecipes = new();
-        public static Lumina.Excel.ExcelSheet<RecipeNotebookList> logSheet = Svc.Data.GetExcelSheet<RecipeNotebookList>();
+        public static Lumina.Excel.ExcelSheet<RecipeNotebookList> logSheet => LuminaSheets.Sheet<RecipeNotebookList>();
 
         public static void UpdateCompletedRecipes()
         {
@@ -166,7 +119,6 @@ namespace Artisan.RawInformation.Character
         {
             for (int i = (int)Job.CRP; i <= (int)Job.CUL; i++)
             {
-                var j = (Job)i;
                 for (uint l = 0; l <= 39; l++)
                 {
                     uint rowId = (uint)(((i - 8) * 40) + l);

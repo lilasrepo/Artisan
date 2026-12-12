@@ -50,10 +50,15 @@ public record class CraftState
     public Lumina.Excel.Sheets.Recipe Recipe;
     public Lumina.Excel.Sheets.RecipeLevelTable LevelTable;
 
+    /// <summary>
+    ///     How likely each condition is to come up next: the craft's own odds if it has them (the simulator window sets
+    ///     them), else the measured odds for its set of conditions. Crafts in the game don't carry odds of their own.
+    /// </summary>
+    public float[] ConditionOdds => CraftConditionProbabilities.Length > 0 ? CraftConditionProbabilities
+        : !CraftExpert ? NormalCraftConditionProbabilities(StatLevel)
+        : ExpertConditionOdds.TryGetValue((ushort)ConditionFlags, out var odds) ? odds : ExpertConditionOdds[0];
+
     public static float[] NormalCraftConditionProbabilities(int statLevel) => [1, statLevel >= 63 ? 0.25f : 0.2f, 0.04f];
-    public static float[] EWRelicT1CraftConditionProbabilities() => [1, 0.03f, 0, 0, 0.12f, 0.12f, 0.12f, 0, 0, 0.12f];
-    public static float[] EWRelicT2CraftConditionProbabilities() => [1, 0.04f, 0, 0, 0, 0.15f, 0.12f, 0.12f, 0.15f, 0.12f];
-    public static float[] EW5StarCraftConditionProbabilities() => [1, 0.04f, 0, 0, 0.12f, 0.12f, 0.10f, 0.10f, 0.12f, 0.12f];
 
     // these probabilities were gathered with at least 10,000 steps collected per condition set
     // todo handle the few recipes whose odds differ from the rest of the condition set

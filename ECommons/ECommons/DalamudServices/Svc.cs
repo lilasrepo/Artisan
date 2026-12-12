@@ -15,6 +15,8 @@ public class Svc
     [PluginService] public static IAddonEventManager AddonEventManager { get; private set; }
     [PluginService] public static IAddonLifecycle AddonLifecycle { get; private set; }
     [PluginService] public static IAetheryteList AetheryteList { get; private set; }
+    // porting-note(api13): IAgentLifecycle is API15-only; AgentLifecycle service dropped.
+    // [PluginService] public static IAgentLifecycle AgentLifecycle { get; private set; }
     [PluginService] public static IDalamudPluginInterface PluginInterface { get; private set; }
     [PluginService] public static IBuddyList Buddies { get; private set; }
     [PluginService] public static IChatGui Chat { get; private set; }
@@ -43,6 +45,7 @@ public class Svc
     [PluginService] public static IObjectTable Objects { get; private set; }
     [PluginService] public static IPartyFinderGui PfGui { get; private set; }
     [PluginService] public static IPartyList Party { get; private set; }
+    [PluginService] public static IPlayerState PlayerState { get; private set; }
     [PluginService] public static IPluginLog Log { get; private set; }
     [PluginService] public static ISeStringEvaluator SeStringEvaluator { get; private set; }
     [PluginService] public static ISigScanner SigScanner { get; private set; }
@@ -52,12 +55,8 @@ public class Svc
     [PluginService] public static ITextureReadbackProvider TextureReadback { get; private set; }
     [PluginService] public static ITitleScreenMenu TitleScreenMenu { get; private set; }
     [PluginService] public static IToastGui Toasts { get; private set; }
-
-    // porting-note(api13): Dalamud API13 has no IPlayerState service (ECommons HEAD's
-    // Svc.PlayerState is API15-only). Expose the FFXIVClientStructs singleton instead --
-    // same member surface, no Dalamud dependency. Carried forward from the API12 tree.
-    public static unsafe ref FFXIVClientStructs.FFXIV.Client.Game.UI.PlayerState PlayerState
-        => ref *FFXIVClientStructs.FFXIV.Client.Game.UI.PlayerState.Instance();
+    [PluginService] public static IUnlockState UnlockState { get; private set; }
+    [PluginService] public static IReliableFileStorage ReliableFileStorage { get; private set; }
 
     public static Legacy.IGameNetwork GameNetwork
     {
@@ -75,14 +74,7 @@ public class Svc
         {
             PluginLog.Debug("Services already initialized, skipping");
         }
+        pi.Create<Svc>();
         IsInitialized = true;
-        try
-        {
-            pi.Create<Svc>();
-        }
-        catch(Exception ex)
-        {
-            ex.Log();
-        }
     }
 }

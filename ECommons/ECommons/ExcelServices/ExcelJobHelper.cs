@@ -1,4 +1,6 @@
 ﻿using ECommons.DalamudServices;
+using ECommons.DalamudServices.Legacy;
+using ECommons.GameFunctions;
 using Lumina.Excel.Sheets;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -169,6 +171,7 @@ public static class ExcelJobHelper
         if(job == Job.SGE && cat.SGE) return true;
         if(job == Job.VPR && cat.VPR) return true;
         if(job == Job.PCT && cat.PCT) return true;
+        if(job == Job.BST && cat.Unknown0) return true;
         return false;
     }
 }

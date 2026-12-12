@@ -1,0 +1,333 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddOrEditExpertSolverProfiles" xml:space="preserve">
+    <value>添加或编辑专家求解器配置</value>
+  </data>
+  <data name="AllowBackloadX" xml:space="preserve">
+    <value>允许“{0}后置”</value>
+  </data>
+  <data name="AllowEnsure100Reliability" xml:space="preserve">
+    <value>允许“确保 100% 可靠性”</value>
+  </data>
+  <data name="AllowSHeartAndSoul" xml:space="preserve">
+    <value>允许 [s!HeartAndSoul]</value>
+  </data>
+  <data name="AllowSpecialistActionsWhenAvailable" xml:space="preserve">
+    <value>可用时允许使用专家技能</value>
+  </data>
+  <data name="AllowSQuickInnovation" xml:space="preserve">
+    <value>允许 [s!QuickInnovation]</value>
+  </data>
+  <data name="AnAlternativeSolutionWillBeUsedGenerated" xml:space="preserve">
+    <value>开始制作时将使用/生成替代方案。</value>
+  </data>
+  <data name="ApplyToAllValidCrafts" xml:space="preserve">
+    <value>应用到所有有效的制作</value>
+  </data>
+  <data name="AutomaticallyGenerateARaphaelMacroIfA" xml:space="preserve">
+    <value>如果尚未创建有效的宏，则自动生成 Raphael 宏</value>
+  </data>
+  <data name="AutomaticallyGenerateOnExpertRecipes" xml:space="preserve">
+    <value>在高难度配方上自动生成</value>
+  </data>
+  <data name="AutomaticallySwitchToTheRaphaelMacroOnce" xml:space="preserve">
+    <value>Raphael 宏创建后自动切换到该宏</value>
+  </data>
+  <data name="AutomaticUsage" xml:space="preserve">
+    <value>自动使用</value>
+  </data>
+  <data name="BackloadProgress" xml:space="preserve">
+    <value>进展后置</value>
+  </data>
+  <data name="ByDefaultTheRaphaelGeneratorUsesEverything" xml:space="preserve">
+    <value>默认情况下 Raphael 生成器会使用全部可用资源（设置 = 0），但在配置较低的机器上，你可能需要牺牲速度来减少 CPU 占用。</value>
+  </data>
+  <data name="ClearRaphaelMacroCacheCurrentlyXStored" xml:space="preserve">
+    <value>清除 Raphael 宏缓存（当前已存储 {0} 个）</value>
+  </data>
+  <data name="ClickToOpenInSimulator" xml:space="preserve">
+    <value>点击在模拟器中打开</value>
+  </data>
+  <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
+    <value>由于等级差设置，将不会使用消耗品。</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>禁用</value>
+  </data>
+  <data name="EnablesACheckboxOnTheCraftingLog" xml:space="preserve">
+    <value>在制作笔记的迷你菜单中启用一个复选框。此设置会尝试找到一个适用于每一步制作状态任意排列的方案。</value>
+  </data>
+  <data name="EnablesACheckboxOnTheCraftingLog2" xml:space="preserve">
+    <value>在制作笔记的迷你菜单中启用一个复选框。此设置可确保先完成{0}再开始{1}。适用于简单的高难度配方，否则大进展状态可能会导致提前完成。</value>
+  </data>
+  <data name="EnablesCheckboxesOnTheCraftingLogMini" xml:space="preserve">
+    <value>在制作笔记的迷你菜单中启用复选框，允许求解器使用 {0} 和 {1}。</value>
+  </data>
+  <data name="Ensure100Reliability" xml:space="preserve">
+    <value>确保 100% 可靠性</value>
+  </data>
+  <data name="Ensure100ReliabilityIsEnabledWhichIs" xml:space="preserve">
+    <value>已启用“确保 100% 可靠性”，这会大量占用 CPU 和内存。
+因此，如果你遇到问题，将不提供任何支持。</value>
+  </data>
+  <data name="EnsuringReliabilityMayNotAlwaysWorkAnd" xml:space="preserve">
+    <value>确保可靠性并不总是有效，并且会大量占用 CPU 和内存。建议至少有 16GB 以上的空闲内存。如果开启此项，将不提供任何支持</value>
+  </data>
+  <data name="ExpertPleaseRunThisRecipeInThe" xml:space="preserve">
+    <value>[高难度] 请在模拟器中运行此配方以查看结果。</value>
+  </data>
+  <data name="ExpertProfile" xml:space="preserve">
+    <value>专家配置：</value>
+  </data>
+  <data name="FallbackToAnotherSolverIfRaphaelIs" xml:space="preserve">
+    <value>Raphael 被锁定时回退到其他求解器。</value>
+  </data>
+  <data name="FindASolutionThatFinishesQualityBefore" xml:space="preserve">
+    <value>寻找在开始推进进展之前先完成品质的方案。适用于简单的高难度配方，否则大进展状态可能会导致提前完成。</value>
+  </data>
+  <data name="FoodUsage" xml:space="preserve">
+    <value>食物使用：</value>
+  </data>
+  <data name="Generating" xml:space="preserve">
+    <value>生成中...</value>
+  </data>
+  <data name="IfASolutionTakesLongerThanThis" xml:space="preserve">
+    <value>如果生成方案所需时间超过此分钟数，将取消宏的生成。</value>
+  </data>
+  <data name="ImportantNotesAnyRecipesOpenedWithArtisan" xml:space="preserve">
+    <value>重要说明：
+
+• 在更改此设置之前用 Artisan 打开过的配方仍会使用其当前的求解器。
+• 如果禁用此设置，已设为 Raphael 的配方将保持不变，直到手动更改。
+• 禁用此设置时，将使用标准求解器作为默认求解器。</value>
+  </data>
+  <data name="ItIsHighlyRecommendedToDoSo" xml:space="preserve">
+    <value>强烈建议这样做，因为这会让制作轻松很多。</value>
+  </data>
+  <data name="MacroGeneration" xml:space="preserve">
+    <value>宏生成</value>
+  </data>
+  <data name="MacroGenerationTimeoutMinutes" xml:space="preserve">
+    <value>宏生成超时（分钟）</value>
+  </data>
+  <data name="ManualUsage" xml:space="preserve">
+    <value>指南使用：</value>
+  </data>
+  <data name="MaterialMiracleWillGiveInconsistentSimulator" xml:space="preserve">
+    <value>奇迹素材会导致模拟器结果不一致。</value>
+  </data>
+  <data name="MaximumThreads0ForAll" xml:space="preserve">
+    <value>最大线程数（0 表示全部）</value>
+  </data>
+  <data name="MedicineUsage" xml:space="preserve">
+    <value>药品使用：</value>
+  </data>
+  <data name="NoRaphaelSolutionGenerated" xml:space="preserve">
+    <value>尚未生成 Raphael 方案</value>
+  </data>
+  <data name="OverwriteCraftsThatAlreadyHaveAMacro" xml:space="preserve">
+    <value>覆盖已分配宏的制作</value>
+  </data>
+  <data name="Performance" xml:space="preserve">
+    <value>性能</value>
+  </data>
+  <data name="RaphaelHasTimedOutOrCancelledBefore" xml:space="preserve">
+    <value>Raphael 在生成方案之前已超时或被取消。制作不会开始，请重新开始此次制作。</value>
+  </data>
+  <data name="RaphaelSettingsCanAffectYourPerformanceAnd" xml:space="preserve">
+    <value>生成宏时，Raphael 的设置会影响性能和系统内存占用。
+如果内存较少，请尽量不要更改这些设置。建议至少有 2GB 的空闲内存。</value>
+  </data>
+  <data name="RaphaelWasUnableToSolveThisRecipe" xml:space="preserve">
+    <value>Raphael 无法求解此配方。你尚未习得掌握。请先完成职业任务后再试。</value>
+  </data>
+  <data name="RaphaelWasUnableToSolveThisRecipe2" xml:space="preserve">
+    <value>Raphael 无法求解此配方，可能是属性不足。</value>
+  </data>
+  <data name="Solver" xml:space="preserve">
+    <value>求解器：</value>
+  </data>
+  <data name="SpecialistActionsAreEnabledThisCanSlow" xml:space="preserve">
+    <value>已启用专家技能。这可能会大幅拖慢求解器。</value>
+  </data>
+  <data name="SquadronManual" xml:space="preserve">
+    <value>军用指南：</value>
+  </data>
+  <data name="TheGeneratedMacroWillRequireOneCrafters" xml:space="preserve">
+    <value>生成的宏每次制作需要一张能工巧匠图纸。</value>
+  </data>
+  <data name="TheRaphaelSolverWillUseUPTO" xml:space="preserve">
+    <value>Raphael 求解器将根据配方难度“最多”使用这么多次。</value>
+  </data>
+  <data name="ThisSettingOnlyAppliesToCosmicExploration" xml:space="preserve">
+    <value>此设置仅适用于带有 [s!SteadyHand] 的任务中的宇宙探索配方。</value>
+  </data>
+  <data name="ThisWillPreventRaphaelFromBeingUsed" xml:space="preserve">
+    <value>如果 Raphael 当前被锁定，将阻止使用它，并自动改用其他求解器。</value>
+  </data>
+  <data name="TryToFindASolutionThatWorks" xml:space="preserve">
+    <value>尝试找到一个适用于每一步制作状态任意排列的方案。极其占用内存和 CPU，如果开启此项，将不提供任何支持</value>
+  </data>
+  <data name="UnableToGenerateASimulatorWithoutA" xml:space="preserve">
+    <value>尚未生成 Raphael 方案，无法生成模拟器。</value>
+  </data>
+  <data name="UnableToSelectAnExpertSolverProfile" xml:space="preserve">
+    <value>无法选择专家求解器配置。请从下拉菜单中选择。</value>
+  </data>
+  <data name="UnableToSelectDefaultSolverPleaseSelect" xml:space="preserve">
+    <value>无法选择默认求解器。请从下拉菜单中选择。</value>
+  </data>
+  <data name="UnableToUseXX" xml:space="preserve">
+    <value>无法使用 {0}：{1}</value>
+  </data>
+  <data name="UseRaphaelAsDefaultSolver" xml:space="preserve">
+    <value>将 Raphael 用作默认求解器</value>
+  </data>
+  <data name="XDefault" xml:space="preserve">
+    <value>{0}（默认）</value>
+  </data>
+  <data name="XIsUnsupportedX" xml:space="preserve">
+    <value>不支持 {0} - {1}</value>
+  </data>
+  <data name="XQtyX" xml:space="preserve">
+    <value>{0}（数量：{1}）</value>
+  </data>
+  <data name="XQtyX2" xml:space="preserve">
+    <value>{0}（数量：{1}）</value>
+  </data>
+  <data name="XRaphaelSolution" xml:space="preserve">
+    <value>{0}：Raphael 方案</value>
+  </data>
+  <data name="YouCanNowGoUnlockManipulationFor" xml:space="preserve">
+    <value>你现在可以去为该职业习得掌握了。</value>
+  </data>
+  <data name="YouDoNotHaveEnoughXFor" xml:space="preserve">
+    <value>你的 {0} 不足以使用此求解器（需要 {1} 个）。</value>
+  </data>
+  <data name="StandardRecipeSolver" xml:space="preserve">
+    <value>标准配方求解器</value>
+  </data>
+  <data name="ExpertRecipeSolver" xml:space="preserve">
+    <value>高难度配方求解器</value>
+  </data>
+  <data name="StandardSolverShort" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="RaphaelRecipeSolver" xml:space="preserve">
+    <value>Raphael 配方求解器</value>
+  </data>
+  <data name="ProgressOnlySolver" xml:space="preserve">
+    <value>仅进展求解器</value>
+  </data>
+  <data name="LookaheadComment" xml:space="preserve">
+    <value>已预先推演（规则：{0}）</value>
+  </data>
+  <data name="PlannedComment" xml:space="preserve">
+    <value>计划：第 {0} 步，共 {1} 步</value>
+  </data>
+  <data name="PlannedCommentHelp" xml:space="preserve">
+    <value>Artisan 已经预先算好了这次制作剩余的步骤：一共 {1} 个技能，现在是第 {0} 个。制定计划时，它会尝试许多可能的技能顺序，选出既能完成制作、又有望达到最高品质的那一种。
+
+计划假设状态一直保持“通常”。如果出现更好或更差的状态，或者制作的进展与计划预期不同，Artisan 会从当前这一步重新制定计划，因此步数可能会重新计算。
+
+可以在{3}设置中通过“{2}”关闭此功能。</value>
+  </data>
+  <data name="LookaheadCommentHelp" xml:space="preserve">
+    <value>按照平常的规则，这里本应使用{0}。Artisan 把两种选择下剩余的制作过程都推演了一遍，这个技能预计能得到更好的结果，因此改用它。
+
+可以在{2}设置中通过“{1}”关闭此功能。</value>
+  </data>
+  <data name="OpenerComment" xml:space="preserve">
+    <value>起手技能，之后按计划</value>
+  </data>
+  <data name="OpenerCommentHelp" xml:space="preserve">
+    <value>{0}是你在设置中选择的起手技能，所以制作总是从它开始。从下一步起，Artisan 会按照为剩余制作过程预先制定的计划进行。计划是通过尝试许多可能的技能顺序，选出既能完成制作、又有望达到最高品质的那一种。
+
+计划假设状态一直保持“通常”，一旦制作的进展与预期不同就会重新制定。
+
+可以在{2}设置中通过“{1}”关闭计划功能。</value>
+  </data>
+  <data name="ExpertOpenerCommentHelp" xml:space="preserve">
+    <value>{0}是高难度求解器设置中的起手技能，所以制作总是从它开始。从下一步起，每次行动前，Artisan 都会按这个配方的方式随机生成状态，把剩余的制作过程推演很多遍，并使用结果最好的技能。
+
+可以在{2}设置中通过“{1}”关闭此功能。</value>
+  </data>
+  <data name="ExpertPlannedComment" xml:space="preserve">
+    <value>计划：第 {0} 步，共约 {1} 步</value>
+  </data>
+  <data name="ExpertPlanHelp" xml:space="preserve">
+    <value>高难度配方的状态太过随机，无法照着一个固定的计划走，所以 Artisan 每一步都会重新制定计划。它会按这个配方的方式随机生成状态，对此时每个合理的技能各把剩余的制作过程推演 {0} 遍，然后选出结果最好的那个。步数是一次典型推演所需的步数，因此只是估计，会随着状态的出现而变化。</value>
+  </data>
+  <data name="ExpertPlanRulesSaid" xml:space="preserve">
+    <value>按照高难度规则，这里本应使用{0}，但这个技能的结果明显更好。</value>
+  </data>
+  <data name="ExpertPlanFootnote" xml:space="preserve">
+    <value>可以在{1}设置中通过“{0}”关闭此功能。</value>
+  </data>
+  <data name="DynamicOpenerComment" xml:space="preserve">
+    <value>动态起手</value>
+  </data>
+  <data name="DynamicOpenerCommentHelp" xml:space="preserve">
+    <value>“{2}”选择了以{0}开始这次制作。Artisan 在随机出现的状态下，按求解器实际选择技能的方式，把{0}之后和{1}之后剩余的制作过程各推演了很多遍，{0}更常达到你想要的品质。
+
+可以在{3}设置的“{4}”中更改。</value>
+  </data>
+</root>

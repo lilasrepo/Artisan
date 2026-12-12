@@ -1,5 +1,4 @@
-﻿using ECommons.DalamudServices;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Condition = Artisan.CraftingLogic.CraftData.Condition;
 using Skills = Artisan.RawInformation.Character.Skills;
@@ -8,19 +7,20 @@ namespace Artisan.CraftingLogic.Solvers
 {
     public class StandardSolverDefinition : ISolverDefinition
     {
-        public string MouseoverDescription { get; set; } = "This is the normal recipe solver.";
+        /// <summary>The name other plugins know this solver by over IPC, whatever language the UI is in.</summary>
+        public const string EnglishName = "Standard Recipe Solver";
 
         public IEnumerable<ISolverDefinition.Desc> Flavours(CraftState craft)
         {
             if (!craft.CraftExpert && (craft.CraftHQ || craft.CraftRequiredQuality > 0))
-                yield return new(this, 0, 0, "Standard Recipe Solver");
+                yield return new(this, 0, 0, SolversStrings.StandardRecipeSolver);
         }
 
         public Solver Create(CraftState craft, int flavour) => new StandardSolver();
 
         public IEnumerable<ISolverDefinition.Desc> Flavours()
         {
-            yield return new(this, 0, 0, "Standard Recipe Solver");
+            yield return new(this, 0, 0, SolversStrings.StandardRecipeSolver);
         }
     }
 
@@ -41,7 +41,28 @@ namespace Artisan.CraftingLogic.Solvers
             _fallback = new ExpertSolver();
         }
 
+        /// <summary>
+        ///     Whether this solver may look ahead before answering. A solver that only keeps up with a craft for
+        ///     someone else (the macro solver while its macro still has steps) turns this off, so it does not pay
+        ///     for a search whose answer is thrown away.
+        /// </summary>
+        public bool Lookahead { get; set; } = true;
+
         public override Recommendation Solve(CraftState craft, StepState step)
+        {
+            var rec = SolveByRules(craft, step);
+            if (Lookahead && P.Config.StandardOpener == StandardOpener.Dynamic)
+                rec = StandardSolverLookahead.ChooseOpener(this, craft, step, rec);
+            if (Lookahead && P.Config.StandardSolverLookahead)
+                rec = StandardSolverLookahead.Improve(this, craft, step, rec);
+            return rec;
+        }
+
+        /// <summary>
+        ///     The rule-based answer for <paramref name="step"/>, without looking ahead. This also brings the
+        ///     solver's memory of the craft up to date with the action that led here, so call it once per step.
+        /// </summary>
+        internal Recommendation SolveByRules(CraftState craft, StepState step)
         {
             var rec = GetRecommendation(craft, step);
 
@@ -89,6 +110,52 @@ namespace Artisan.CraftingLogic.Solvers
             return rec;
         }
 
+        // The plan the lookahead is following, if any: its actions, the state expected before each, and the next one due
+        private Skills[]? _plan;
+        private StepState[]? _planExpected;
+        private int _planNext;
+
+        internal void SetPlan(Skills[] plan, StepState[] expected)
+        {
+            _plan = plan;
+            _planExpected = expected;
+            _planNext = 1; // the first action is being handed out now
+        }
+
+        internal void ClearPlan() => _plan = null;
+
+        /// <summary>The plan's next action, if the craft is exactly where the plan expected it to be by now.</summary>
+        internal (Skills Action, int Index, int Length)? NextPlanned(StepState step)
+        {
+            if (_plan == null || _planExpected == null || _planNext >= _plan.Length || !SamePlace(step, _planExpected[_planNext]))
+                return null;
+            var index = _planNext++;
+            return (_plan[index], index, _plan.Length);
+        }
+
+        /// <summary>What's left of the plan being followed, whether or not the craft went as it expected; empty if there's none.</summary>
+        internal Skills[] PlanRemainder() => _plan != null && _planNext < _plan.Length ? _plan[_planNext..] : [];
+
+        /// <summary>
+        ///     Whether two steps are the same as far as the rest of the craft goes. The condition counts: anything
+        ///     but what the plan assumed is a reason to plan again.
+        /// </summary>
+        private static bool SamePlace(StepState a, StepState b)
+            => a.Progress == b.Progress && a.Quality == b.Quality && a.Durability == b.Durability && a.RemainingCP == b.RemainingCP
+            && a.Condition == b.Condition && a.IQStacks == b.IQStacks && a.WasteNotLeft == b.WasteNotLeft && a.ManipulationLeft == b.ManipulationLeft
+            && a.GreatStridesLeft == b.GreatStridesLeft && a.InnovationLeft == b.InnovationLeft && a.VenerationLeft == b.VenerationLeft
+            && a.MuscleMemoryLeft == b.MuscleMemoryLeft && a.FinalAppraisalLeft == b.FinalAppraisalLeft && a.PrevComboAction == b.PrevComboAction
+            && a.TrainedPerfectionAvailable == b.TrainedPerfectionAvailable && a.TrainedPerfectionActive == b.TrainedPerfectionActive
+            && a.HeartAndSoulActive == b.HeartAndSoulActive && a.ExpedienceLeft == b.ExpedienceLeft;
+
+        /// <summary>A copy that plays a craft out by its rules alone, for the lookahead to try moves on.</summary>
+        internal StandardSolver CloneForPlayout()
+        {
+            var copy = (StandardSolver)Clone();
+            copy.Lookahead = false;
+            return copy;
+        }
+
         private static bool InTouchRotation(CraftState craft, StepState step)
             => step.PrevComboAction == Skills.BasicTouch && craft.StatLevel >= Simulator.MinLevel(Skills.StandardTouch) || step.PrevComboAction == Skills.StandardTouch && craft.StatLevel >= Simulator.MinLevel(Skills.AdvancedTouch);
 
@@ -98,7 +165,6 @@ namespace Artisan.CraftingLogic.Solvers
             // Rapid(500/50, 0)?
             // Intensive(400, 6) > Groundwork(300, 18) > Focused(200, 5) > Prudent(180, 18) > Careful(150, 7) > Groundwork(150, 18) > Basic(120, 0)
 
-            var remainingProgress = craft.CraftProgress - step.Progress;
             if (CalculateNewProgress(craft, step, Skills.BasicSynthesis) >= craft.CraftProgress)
             {
                 return Skills.BasicSynthesis;
@@ -151,7 +217,9 @@ namespace Artisan.CraftingLogic.Solvers
 
         public Recommendation GetRecommendation(CraftState craft, StepState step)
         {
-            var fallbackRec = _fallback.Solve(craft, step);
+            // The expert solver only steps in under Material Miracle. It keeps nothing between steps, so it need
+            // not be asked on crafts that can't have a Material Miracle; that keeps lookahead playouts cheap.
+            var fallbackRec = craft.MissionHasMaterialMiracle ? _fallback!.Solve(craft, step) : default;
 
             _manipulationUsed |= step.PrevComboAction == Skills.Manipulation;
             _trainedEyeUsed |= step.PrevComboAction == Skills.TrainedEye;
@@ -194,7 +262,7 @@ namespace Artisan.CraftingLogic.Solvers
 
             if (goingForQuality)
             {
-                if (!P.Config.UseQualityStarter && craft.StatLevel >= Simulator.MinLevel(Skills.MuscleMemory))
+                if (P.Config.StandardOpener != StandardOpener.Reflect && craft.StatLevel >= Simulator.MinLevel(Skills.MuscleMemory))
                 {
                     if (Simulator.CanUseAction(craft, step, Skills.MuscleMemory) && !CanFinishCraft(craft, step, Skills.MuscleMemory)) return new(Skills.MuscleMemory);
 
@@ -209,7 +277,7 @@ namespace Artisan.CraftingLogic.Solvers
                     //    return new(act);
                 }
 
-                if (P.Config.UseQualityStarter)
+                if (P.Config.StandardOpener == StandardOpener.Reflect)
                 {
                     if (Simulator.CanUseAction(craft, step, Skills.Reflect)) return new(Skills.Reflect);
                 }
@@ -307,7 +375,7 @@ namespace Artisan.CraftingLogic.Solvers
             return result;
         }
 
-        private static bool GoingForQuality(CraftState craft, StepState step, out int maxQuality)
+        internal static bool GoingForQuality(CraftState craft, StepState step, out int maxQuality)
         {
             bool wantMoreQuality;
             if (craft.CraftQualityMin1 == 0)
@@ -332,23 +400,6 @@ namespace Artisan.CraftingLogic.Solvers
             return wantMoreQuality;
         }
 
-        private bool ShouldMend(CraftState craft, StepState step, bool goingForQuality)
-        {
-            var synthOption = BestSynthesis(craft, step);
-            var touchOption = HighestLevelTouch(craft, step);
-
-            if (goingForQuality && _qualityStarted)
-            {
-                if (WillActFail(craft, step, touchOption)) return true;
-            }
-            else
-            {
-                if (WillActFail(craft, step, synthOption)) return true;
-            }
-
-            return false;
-        }
-
         private static int GetComboDurability(CraftState craft, StepState step, params Skills[] comboskills)
         {
             int output = step.Durability;
@@ -363,42 +414,6 @@ namespace Artisan.CraftingLogic.Solvers
             }
 
             return output;
-        }
-        private static bool CanCompleteTouchCombo(CraftState craft, StepState step)
-        {
-            int wasteStacks = step.WasteNotLeft;
-            var innoStacks = step.InnovationLeft;
-
-            if (craft.StatLevel < Simulator.MinLevel(Skills.StandardTouch))
-            {
-                return step.Durability > Simulator.GetDurabilityCost(step, Skills.BasicTouch);
-            }
-            else if (craft.StatLevel < Simulator.MinLevel(Skills.AdvancedTouch))
-            {
-                if (step.PrevComboAction == Skills.BasicTouch) return true; //Assume started
-                if (step.RemainingCP < 36 || innoStacks < 2) return false;
-
-                var copyofDura = step.Durability;
-                for (int i = 1; i == 2; i++)
-                {
-                    copyofDura = wasteStacks > 0 ? copyofDura - 5 : copyofDura - 10;
-                    wasteStacks--;
-                }
-                return copyofDura > 0;
-            }
-            else
-            {
-                if (step.PrevComboAction is Skills.BasicTouch or Skills.StandardTouch) return true; //Assume started
-                if (step.RemainingCP < 54 || innoStacks < 3) return false;
-
-                var copyofDura = step.Durability;
-                for (int i = 1; i == 3; i++)
-                {
-                    copyofDura = wasteStacks > 0 ? copyofDura - 5 : copyofDura - 10;
-                    wasteStacks--;
-                }
-                return copyofDura > 0;
-            }
         }
 
         public static int CalculateNewProgress(CraftState craft, StepState step, Skills action) => step.FinalAppraisalLeft > 0 ? Math.Min(step.Progress + Simulator.CalculateProgress(craft, step, action), craft.CraftProgress - 1) : step.Progress + Simulator.CalculateProgress(craft, step, action);
@@ -419,7 +434,6 @@ namespace Artisan.CraftingLogic.Solvers
 
         public static Skills HighestLevelTouch(CraftState craft, StepState step)
         {
-            bool wasteNots = step.WasteNotLeft > 0;
 
             if (Simulator.CanUseAction(craft, step, Skills.AdvancedTouch) && step.PrevComboAction == Skills.Observe) return Skills.AdvancedTouch;
             if (Simulator.CanUseAction(craft, step, Skills.PreciseTouch) && Simulator.CanUseAction(craft, step, Skills.PreciseTouch)) return Skills.PreciseTouch;
@@ -431,17 +445,6 @@ namespace Artisan.CraftingLogic.Solvers
             if (Simulator.CanUseAction(craft, step, Skills.BasicTouch)) return Skills.BasicTouch;
             if (Simulator.CanUseAction(craft, step, Skills.DaringTouch)) return Skills.DaringTouch;
             if (Simulator.CanUseAction(craft, step, Skills.HastyTouch)) return Skills.HastyTouch;
-
-            return Skills.None;
-        }
-
-        public static Skills HighestLevelSynth(CraftState craft, StepState step)
-        {
-            if (Simulator.CanUseAction(craft, step, Skills.IntensiveSynthesis)) return Skills.IntensiveSynthesis;
-            if (Simulator.CanUseAction(craft, step, Skills.Groundwork) && step.Durability > 20) return Skills.Groundwork;
-            if (Simulator.CanUseAction(craft, step, Skills.PrudentSynthesis)) return Skills.PrudentSynthesis;
-            if (Simulator.CanUseAction(craft, step, Skills.CarefulSynthesis)) return Skills.CarefulSynthesis;
-            if (Simulator.CanUseAction(craft, step, Skills.BasicSynthesis)) return Skills.BasicSynthesis;
 
             return Skills.None;
         }

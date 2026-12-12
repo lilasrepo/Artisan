@@ -1,6 +1,4 @@
 ﻿using Artisan.CraftingLists;
-using ECommons.DalamudServices;
-using SharpDX.DirectWrite;
 using System.Collections.Generic;
 using System.Linq;
 using Condition = Artisan.CraftingLogic.CraftData.Condition;
@@ -10,7 +8,6 @@ namespace Artisan.CraftingLogic.Solvers;
 
 public class MacroSolverDefinition : ISolverDefinition
 {
-    public string MouseoverDescription { get; set; } = "This is the equivalent of an in-game macro, with less restrictions.";
 
     public IEnumerable<ISolverDefinition.Desc> Flavours(CraftState craft)
     {
@@ -56,6 +53,9 @@ public class MacroSolver : Solver, ICraftValidator
 
     public override Recommendation Solve(CraftState craft, StepState step)
     {
+        // While the macro has steps left the fallback's answer is rarely used, so don't let it pay for a lookahead
+        if (_fallback is StandardSolver standard)
+            standard.Lookahead = _nextStep >= _macro.Steps.Count;
         var fallback = _fallback?.Solve(craft, step); // note: we need to call it, even if we provide rec from macro, to ensure fallback solver's state is updated
 
         while (_nextStep < _macro.Steps.Count)

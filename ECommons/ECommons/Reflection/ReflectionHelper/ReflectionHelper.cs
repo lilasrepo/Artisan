@@ -1,4 +1,5 @@
 ﻿using ECommons.Logging;
+using System;
 using System.Linq;
 using System.Reflection;
 
@@ -19,6 +20,7 @@ public static partial class ReflectionHelper
     /// <returns>Value of a field/property</returns>
     public static object GetFoP(this object obj, string name)
     {
+        if(obj == null || name == null) return null;
         var type = obj.GetType();
         while(type != null)
         {
@@ -79,6 +81,15 @@ public static partial class ReflectionHelper
     /// <summary>
     /// Subject for future refactoring and changes!
     /// </summary>
+    public static object GetStaticFoP(this Type obj, string name)
+    {
+        return obj.GetField(name, StaticFlags)?.GetValue(null)
+            ?? obj.GetProperty(name, StaticFlags)?.GetValue(null);
+    }
+
+    /// <summary>
+    /// Subject for future refactoring and changes!
+    /// </summary>
     public static T GetStaticFoP<T>(this object obj, string type, string name)
     {
         return (T)GetStaticFoP(obj, type, name);
@@ -134,5 +145,13 @@ public static partial class ReflectionHelper
     public static T Call<T>(this object obj, string name, object[] @params, bool matchExactArgumentTypes = false)
     {
         return (T)Call(obj, name, @params, matchExactArgumentTypes);
+    }
+
+    public static MethodInfo? GetAccessibleSetMethod(PropertyInfo property)
+    {
+        var setMethod = property.GetSetMethod(true);
+        if(setMethod != null) return setMethod;
+        var declaringProperty = property.DeclaringType?.GetProperty(property.Name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+        return declaringProperty?.GetSetMethod(true);
     }
 }
