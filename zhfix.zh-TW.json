@@ -1,0 +1,20 @@
+{
+ "_comment": "TC-only wording fixes to upstream zh-TW (tcloc.py fix_tree)",
+ "fixes": [
+  {
+   "file": "Artisan/Resources/Common/CommonStrings.zh-Hant.resx",
+   "find": "若無法使用暗物質修理，將嘗試尋找附近的修理 NPC。</value>",
+   "replace": "若無法使用黑暗物質修理，將嘗試尋找附近的修理 NPC。</value>"
+  },
+  {
+   "file": "Artisan/Resources/Overview/OverviewStrings.zh-Hant.resx",
+   "find": "其他功能應該一目了然：重複製作模式還可以在兩次製作之間管理食物、藥品、指南的使用，以及修理與精製魔晶石。修理功能僅支援使用暗物質修理，不支援修理 NPC。</value>",
+   "replace": "其他功能應該一目了然：重複製作模式還可以在兩次製作之間管理食物、藥品、指南的使用，以及修理與精製魔晶石。修理功能僅支援使用黑暗物質修理，不支援修理 NPC。</value>"
+  },
+  {
+   "file": "Artisan/Resources/Solvers/SolversStrings.zh-Hant.resx",
+   "find": "計畫假設狀態一直保持「通常」。如果出現更好或更差的狀態，或者製作的進展與計畫預期不同，Artisan 會從當前這一步重新制定計畫，因此步數可能會重新計算。",
+   "replace": "計畫假設狀態一直保持「通常」。如果出現更好或更差的狀態，或者製作的進展與計畫預期不同，Artisan 會從目前這一步重新制定計畫，因此步數可能會重新計算。"
+  }
+ ]
+}

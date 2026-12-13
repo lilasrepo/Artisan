@@ -72,7 +72,7 @@
   <data name="ArtisanHasAModeTitledEnduranceMode" xml:space="preserve">
     <value>Artisan 有一個名為「重複製作模式」的模式，說穿了就是「自動重複模式」，它會不斷為你製作同一件物品。使用方式是在遊戲內的製作筆記中選擇配方並啟用該功能。之後你的角色會在材料足夠的情況下，盡可能多次製作該物品。 
 
-其他功能應該一目了然：重複製作模式還可以在兩次製作之間管理食物、藥品、指南的使用，以及修理與精製魔晶石。修理功能僅支援使用暗物質修理，不支援修理 NPC。</value>
+其他功能應該一目了然：重複製作模式還可以在兩次製作之間管理食物、藥品、指南的使用，以及修理與精製魔晶石。修理功能僅支援使用黑暗物質修理，不支援修理 NPC。</value>
   </data>
   <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
     <value>在開始使用 Artisan 之前，我們先來了解這個外掛的運作方式。只要理解幾個關鍵點，Artisan 用起來很簡單。</value>

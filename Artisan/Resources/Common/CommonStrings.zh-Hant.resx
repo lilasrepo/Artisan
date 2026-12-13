@@ -123,7 +123,7 @@
 
 目前裝備最低耐久度為 {0}%，在商人處修理的費用為 {1} 金幣。
 
-若無法使用暗物質修理，將嘗試尋找附近的修理 NPC。</value>
+若無法使用黑暗物質修理，將嘗試尋找附近的修理 NPC。</value>
   </data>
   <data name="Inventory" xml:space="preserve">
     <value>背包</value>
