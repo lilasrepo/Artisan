@@ -1,0 +1,16 @@
+{
+  "project": "Artisan",
+  "hook": {
+    "file": "Artisan/Artisan.cs",
+    "after": "public Artisan(IDalamudPluginInterface pluginInterface)\n    {",
+    "expr": "pluginInterface"
+  },
+  "Punchline": {
+    "en": "A 'simple' crafting plugin.",
+    "zh": "「簡單」的製作 plugin。"
+  },
+  "Description": {
+    "en": "The all-in-one crafting plugin.",
+    "zh": "功能齊全的製作 plugin。"
+  }
+}

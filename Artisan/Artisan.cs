@@ -51,7 +51,7 @@ public unsafe class Artisan : IDalamudPlugin
 
 
     public Artisan(IDalamudPluginInterface pluginInterface)
-    {
+    { TcMenu.Init(pluginInterface);
         ECommonsMain.Init(pluginInterface, this, Module.DalamudReflector);
         PunishLibMain.Init(pluginInterface, "Artisan", new AboutPlugin() { Sponsor = "https://ko-fi.com/taurenkey" });
         // KamiToolKitLibrary.InitializeAsync(pluginInterface); // TODO(api13): see NCA field comment above.
