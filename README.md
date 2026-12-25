@@ -1,54 +1,57 @@
-﻿# Artisan（繁中移植版 · TC13） / Traditional-Chinese Port
+# Artisan（繁中服移植版）
 
-> 一個「簡單」的製作插件。<br>
-> A "simple" crafting plugin.
+功能齊全的製作插件，可以自動計算並執行製作手法，也能依清單大量製作。
 
-**繁體中文**：這是 **[Artisan](https://github.com/PunishXIV/Artisan)** 的繁體中文客戶端移植版，對應 **FFXIV 7.20 / yanmucorp Dalamud API13（.NET 9）**。本專案僅做相容性移植，**非官方、非原作維護**；所有原始功能與設計著作權歸原作者 **Taurenkey (Puni.sh)**。
+這是 [PunishXIV/Artisan](https://github.com/PunishXIV/Artisan) 的非官方移植版，供繁體中文版 FFXIV 使用。所有插件的安裝方式和說明請看[插件總覽](https://github.com/lilasrepo/DalamudPlugins#readme)。
 
-**English**: A Traditional-Chinese-client port of **[Artisan](https://github.com/PunishXIV/Artisan)** targeting **FFXIV 7.20 / yanmucorp Dalamud API13 (.NET 9)**. Compatibility port only — **unofficial and not maintained by the original author**. All original work © **Taurenkey (Puni.sh)**.
+## 功能
+
+- 自動執行製作手法，或只提示下一步
+- 製作清單：連同半成品一起排好順序
+- 重複製作同一個配方
+- 可匯入並指定製作巨集
+
+## 安裝
+
+1. 在遊戲內輸入 `/xlsettings`，切到「實驗性功能」分頁。
+2. 在「自訂插件存放庫」貼上下面的網址，按 **+**，再儲存。
+
+   ```
+   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
+   ```
+
+3. 輸入 `/xlplugins`，搜尋 **Artisan** 並安裝。
+
+## 使用方式
+
+輸入 `/artisan` 開啟視窗，或打開製作筆記後使用旁邊出現的選項。
+
+| 指令 | 說明 |
+|---|---|
+| `/artisan` | 開啟主視窗 |
+| `/artisan lists` | 開啟製作清單 |
+| `/artisan lists <ID> start` | 開始執行指定的清單 |
+| `/artisan macros` | 開啟巨集 |
+| `/artisan repeat` | 開啟重複製作 |
+| `/artisan repeat stop` | 停止重複製作 |
+| `/artisan automode` | 切換自動執行模式 |
+| `/artisan settings` | 開啟設定 |
+
+## 繁中版差異
+
+- 國際版嵌在遊戲原生視窗裡的部分按鈕與高亮效果無法使用，請改從 Artisan 自己的視窗操作。
+
+## 問題回報
+
+請到 [DalamudPlugins 的 Issues](https://github.com/lilasrepo/DalamudPlugins/issues) 回報，**不要回報給原作者**。
+
+## 原作者與授權
+
+- 原作者：Taurenkey
+- 原始 repo：[PunishXIV/Artisan](https://github.com/PunishXIV/Artisan)
+- 授權依原始 repo 為準，著作權屬於原作者。
+- 使用第三方插件可能違反遊戲規範，請自行評估並承擔風險。
 
 ---
 
-## 這是什麼 / About
-
-全方位的製作輔助插件。可自動規劃並執行製作流程，支援製作清單與自動進階配方（sub-craft），協助大量量產與高難度配方。
-
-The all-in-one crafting plugin. Plans and runs crafting rotations for you, with crafting lists and sub-craft support for mass production and high-difficulty recipes.
-
-## 安裝 / Installation
-
-**繁體中文**
-1. 使用 **XIVTCLauncher** 啟動繁體中文客戶端。
-2. 遊戲內輸入 `/xlsettings` → 切到 **Experimental** 分頁 → **Custom Plugin Repositories（自訂插件庫）**。
-3. 貼上下列網址並按 **+** 儲存：
-   ```
-   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
-   ```
-4. 輸入 `/xlplugins`，搜尋 **Artisan (TC13)** → 安裝 → 啟用。
-
-**English**
-1. Launch the Traditional-Chinese client with **XIVTCLauncher**.
-2. In-game, type `/xlsettings` → **Experimental** tab → **Custom Plugin Repositories**.
-3. Add this URL and save with **+**:
-   ```
-   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
-   ```
-4. Type `/xlplugins`, search **Artisan (TC13)** → Install → Enable.
-
-## 對應版本 / Compatibility
-
-| 項目 / Item | 版本 / Version |
-|---|---|
-| 遊戲 / Game | FFXIV 7.20（繁中客戶端 / TC client） |
-| Dalamud | yanmucorp API13（.NET 9） |
-| 移植自上游 / Ported from upstream | v4.0.3.45 |
-
-## 原作與授權 / Credits & License
-
-本專案 fork 自 **[PunishXIV/Artisan](https://github.com/PunishXIV/Artisan)**，授權沿用上游；所有原始功能著作權歸 **Taurenkey (Puni.sh)**。<br>
-Forked from **[PunishXIV/Artisan](https://github.com/PunishXIV/Artisan)**. License follows upstream; all original work © **Taurenkey (Puni.sh)**.
-
-## 免責聲明 / Disclaimer
-
-第三方插件，使用風險自負。**移植相關問題請回報到本 repo 的 Issues，請勿打擾上游原作者。**<br>
-Third-party plugin — use at your own risk. **For port-specific issues please open an Issue here; do not contact the upstream author.**
+**English**: Unofficial port of [PunishXIV/Artisan](https://github.com/PunishXIV/Artisan) for the Traditional Chinese FFXIV client. All original work belongs to its authors. Please report problems with this port [here](https://github.com/lilasrepo/DalamudPlugins/issues), not to the original authors.
