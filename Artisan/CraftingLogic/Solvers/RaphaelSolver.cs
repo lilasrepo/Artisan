@@ -1,6 +1,6 @@
 ﻿using Artisan.GameInterop;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Artisan.UI;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Colors;
@@ -408,7 +408,7 @@ namespace Artisan.CraftingLogic.Solvers
                 if (!hasSolution)
                 {
                     if (solverIsRaph)
-                        ImGuiEx.TextCentered(Theme.Readable(ImGuiColors.DalamudRed), SolversStrings.NoRaphaelSolutionGenerated);
+                        RecipeConfig.CentredOrWrapped(Theme.Readable(ImGuiColors.DalamudRed), SolversStrings.NoRaphaelSolutionGenerated);
                     if (P.Config.RaphaelSolverConfig.AutoGenerate && CraftingProcessor.GetAvailableSolversForRecipe(craft, true).Any() && (!craft.CraftExpert || (craft.CraftExpert && P.Config.RaphaelSolverConfig.GenerateOnExperts)))
                     {
                         Build(craft, curConfig);
@@ -464,6 +464,7 @@ namespace Artisan.CraftingLogic.Solvers
 
                 if (craft.StatLevel >= 7) // can't run the raphael generator without Master's Mend
                 {
+                    using var widthless = Widgets.Widthless();
                     if (!inProgress)
                     {
                         string verb = hasSolution ? "Rebuild" : "Build";
@@ -494,12 +495,12 @@ namespace Artisan.CraftingLogic.Solvers
 
                 if (curConfig.UseHeartAndSoul || curConfig.UseQuickInno)
                 {
-                    ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudYellow), SolversStrings.SpecialistActionsAreEnabledThisCanSlow);
+                    RecipeConfig.CentredOrWrapped(Theme.Readable(ImGuiColors.DalamudYellow), SolversStrings.SpecialistActionsAreEnabledThisCanSlow);
                 }
 
                 if (inProgress)
                 {
-                    ImGuiEx.TextCentered(SolversStrings.Generating);
+                    RecipeConfig.CentredOrWrapped(null, SolversStrings.Generating);
                 }
 
                 ImGui.Dummy(new Vector2(0, 2f));

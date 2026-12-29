@@ -2,8 +2,8 @@
 using Artisan.CraftingLogic;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Components;

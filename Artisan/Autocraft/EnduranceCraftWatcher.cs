@@ -1,9 +1,7 @@
-﻿using Artisan.RawInformation;
+﻿using Artisan.GameData;
 using Artisan.CraftingLists;
 using Artisan.CraftingLogic;
 using Artisan.GameInterop;
-using Artisan.Sounds;
-using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text;
 using Dalamud.Game.Text.SeStringHandling;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
@@ -20,6 +18,7 @@ namespace Artisan.Autocraft
     {
         public static void Setup()
         {
+            Crafting.CraftStarted += OnCraftStarted;
             Crafting.CraftFinished += OnCraftFinished;
             Crafting.QuickSynthProgress += OnQuickSynthProgress;
             Svc.Chat.ChatMessage += ScanForHQItems;
@@ -33,6 +32,9 @@ namespace Artisan.Autocraft
             if (type == (XivChatType)2242 && Crafting.CurState == Crafting.State.WaitFinish)
             {
                 var item = message.Payloads.FirstOrDefault(x => x.Type == PayloadType.Item) as ItemPayload;
+                if (item is not null && item.IsHQ && Endurance.Enable)
+                    Endurance.CraftedHQ++;
+
                 if (item is not null && LuminaSheets.Sheet<Item>().GetRow(item.Item.RowId).CanBeHq &&
                     Endurance.Enable && P.Config.EnduranceStopNQ && !item.IsHQ)
                 {
@@ -52,20 +54,39 @@ namespace Artisan.Autocraft
 
         public static void Dispose()
         {
+            Crafting.CraftStarted -= OnCraftStarted;
             Crafting.CraftFinished -= OnCraftFinished;
             Crafting.QuickSynthProgress -= OnQuickSynthProgress;
             Svc.Chat.ChatMessage -= ScanForHQItems;
+        }
+
+        // The list whose craft is under way, so it still loses the craft if the list is stopped before the craft ends.
+        private static NewCraftingList? listOfCurrentCraft;
+
+        private static void OnCraftStarted(Lumina.Excel.Sheets.Recipe recipe, CraftState craft, StepState initialStep, bool trial)
+        {
+            listOfCurrentCraft = CraftingListUI.Processing && recipe.RowId == CraftingListUI.CurrentProcessedItem ? CraftingListUI.selectedList : null;
         }
 
         private static void OnCraftFinished(Lumina.Excel.Sheets.Recipe? recipe, CraftState craft, StepState finalStep, bool cancelled)
         {
             Svc.Log.Debug($"Craft Finished");
 
+            var listStoppedMidCraft = listOfCurrentCraft;
+            listOfCurrentCraft = null;
+            if (!CraftingListUI.Processing && listStoppedMidCraft != null && !cancelled && recipe != null && finalStep.Progress >= craft.CraftProgress)
+                CraftingListFunctions.RemoveCraftedItem(listStoppedMidCraft, recipe.Value.RowId);
+
             if (CraftingListUI.Processing)
             {
-                if (!cancelled)
+                // A craft made by hand while the list is paused isn't one of the list's, unless it's the very recipe the list is on.
+                var isListsCraft = recipe == null || recipe.Value.RowId == CraftingListUI.CurrentProcessedItem;
+                if (!cancelled && isListsCraft)
                 {
                     Svc.Log.Verbose("Advancing Crafting List");
+                    var isCompleted = finalStep.Progress >= craft.CraftProgress;
+                    if (isCompleted && recipe != null)
+                        CraftingListFunctions.RemoveCraftedItem(recipe.Value.RowId);
                     CraftingListFunctions.CurrentIndex++;
                 }
                 if (cancelled)
@@ -77,6 +98,11 @@ namespace Artisan.Autocraft
 
             if (Endurance.Enable)
             {
+                if (!cancelled && finalStep.Progress >= craft.CraftProgress)
+                    Endurance.Crafted++;
+                else if (!cancelled)
+                    Endurance.Failed++;
+
                 if (cancelled)
                 {
                     Endurance.ToggleEndurance(false);
@@ -93,16 +119,7 @@ namespace Artisan.Autocraft
                 {
                     P.Config.CraftX -= 1;
                     if (P.Config.CraftX == 0)
-                    {
-                        P.Config.CraftingX = false;
-                        Endurance.ToggleEndurance(false);
-                        if (P.Config.PlaySoundFinishEndurance)
-                            SoundPlayer.PlaySound();
-
-                        if (P.Config.ExitCraftStanceEndurance)
-                            PreCrafting.Tasks.Add((() => PreCrafting.TaskExitCraft(), default));
-
-                    }
+                        Endurance.FinishRun();
                 }
             }
         }
@@ -112,8 +129,14 @@ namespace Artisan.Autocraft
             if (cur == 0)
                 return;
 
-            CraftingListFunctions.CurrentIndex++;
-            if (P.Config.QuickSynthMode && Endurance.Enable && P.Config.CraftX > 0)
+            if (CraftingListUI.Processing)
+            {
+                CraftingListFunctions.RemoveCraftedItem(CraftingListUI.CurrentProcessedItem);
+                CraftingListFunctions.CurrentIndex++;
+            }
+            if (Endurance.Enable)
+                Endurance.Crafted++;
+            if (Endurance.Enable && P.Config.CraftingX && P.Config.CraftX > 0)
                 P.Config.CraftX--;
 
             if (cur == max)

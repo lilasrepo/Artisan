@@ -1,5 +1,5 @@
-﻿using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+﻿using Artisan.GameData;
+using Artisan.GameData.Character;
 using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;

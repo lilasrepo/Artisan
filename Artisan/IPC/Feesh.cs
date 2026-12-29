@@ -1,4 +1,4 @@
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Dalamud.Plugin.Ipc;
 using ECommons.DalamudServices;
 using ECommons.ImGuiMethods;
@@ -12,20 +12,22 @@ namespace Artisan.IPC
     {
         private const string Owner = "Artisan";
 
-        private static ICallGateSubscriber<string, bool, object>? _catchDone;
+        private static ICallGateSubscriber<string, bool, object>? _catchListDone;
 
         internal static void Init()
         {
-            _catchDone = Svc.PluginInterface.GetIpcSubscriber<string, bool, object>("WahTools.Feesh.CatchDone");
-            _catchDone.Subscribe(OnCatchDone);
+            _catchListDone = Svc.PluginInterface.GetIpcSubscriber<string, bool, object>("WahTools.Feesh.CatchListDone");
+            _catchListDone.Subscribe(OnCatchListDone);
         }
 
         internal static void Dispose()
         {
-            _catchDone?.Unsubscribe(OnCatchDone);
+            _catchListDone?.Unsubscribe(OnCatchListDone);
         }
 
-        internal static bool IsEnabled() => DalamudReflector.TryGetDalamudPlugin("WahTools", out _, false, true);
+        private static bool IsRunning() => DalamudReflector.TryGetDalamudPlugin("WahTools", out _, false, true);
+
+        internal static bool IsEnabled() => Integrations.Feesh.Enabled && IsRunning();
 
         private static HashSet<uint>? _spearfishItemIds;
         
@@ -47,7 +49,7 @@ namespace Artisan.IPC
 
             try
             {
-                return !string.IsNullOrEmpty(Svc.PluginInterface.GetIpcSubscriber<uint, string>("WahTools.Feesh.TaggedStand").InvokeFunc(itemId));
+                return Svc.PluginInterface.GetIpcSubscriber<uint, bool>("WahTools.Feesh.CanCatch").InvokeFunc(itemId);
             }
             catch
             {
@@ -55,11 +57,7 @@ namespace Artisan.IPC
             }
         }
         
-        internal static bool Catch(uint itemId, int count)
-        {
-            if (!IsEnabled()) return false;
-            return Svc.PluginInterface.GetIpcSubscriber<string, uint, int, bool, bool>("WahTools.Feesh.Catch").InvokeFunc(Owner, itemId, count, true);
-        }
+        internal static bool Catch(uint itemId, int count) => CatchList([(itemId, count)]);
 
         internal static bool CatchList((uint ItemId, int Count)[] items)
         {
@@ -70,13 +68,13 @@ namespace Artisan.IPC
 
         internal static bool CancelCatch()
         {
-            if (!IsEnabled()) return false;
+            if (!IsRunning()) return false;
             return Svc.PluginInterface.GetIpcSubscriber<string, bool>("WahTools.Feesh.CancelCatch").InvokeFunc(Owner);
         }
 
         internal static void ReleaseAll()
         {
-            if (!IsEnabled()) return;
+            if (!IsRunning()) return;
 
             try
             {
@@ -89,11 +87,11 @@ namespace Artisan.IPC
 
         internal static void Stop()
         {
-            if (!IsEnabled()) return;
+            if (!IsRunning()) return;
             Svc.PluginInterface.GetIpcSubscriber<bool>("WahTools.Feesh.Stop").InvokeFunc();
         }
 
-        private static void OnCatchDone(string owner, bool done)
+        private static void OnCatchListDone(string owner, bool done)
         {
             if (owner != Owner) return;
 

@@ -174,7 +174,7 @@
     <value>補充: {0}</value>
   </data>
   <data name="NativeInstallAllaganTools" xml:space="preserve">
-    <value>リテイナーからの補充機能を使用するには、Allagan Toolsをインストールして有効にしてください。</value>
+    <value>リテイナーからの補充機能を使用するには、Allagan ToolsまたはMogVaultをインストールして有効にしてください。</value>
   </data>
   <data name="NativeRestock" xml:space="preserve">
     <value>補充</value>
@@ -329,5 +329,8 @@ Raphaelソルバーでの使用を変更するには、設定 &gt; Raphaelソル
   </data>
   <data name="ExpectedCompletes" xml:space="preserve">
     <value>完成</value>
+  </data>
+  <data name="QuitSynthesis" xml:space="preserve">
+    <value>製作中止</value>
   </data>
 </root>

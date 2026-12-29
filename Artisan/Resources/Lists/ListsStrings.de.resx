@@ -360,10 +360,10 @@ Schritt 5. Gib deiner Liste einen Namen und klicke auf Importieren.</value>
     <value>Bitte füge deiner Liste Gegenstände hinzu, um den Zutaten-Tab zu befüllen.</value>
   </data>
   <data name="PleaseEnableAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>Bitte aktiviere Allagan Tools für die Gehilfen-Funktionen.</value>
+    <value>Bitte aktiviere Allagan Tools oder MogVault für die Gehilfen-Funktionen.</value>
   </data>
   <data name="PleaseInstallAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>Bitte installiere Allagan Tools für die Gehilfen-Funktionen.</value>
+    <value>Bitte installiere Allagan Tools oder MogVault für die Gehilfen-Funktionen.</value>
   </data>
   <data name="PleaseRunThisRecipeInTheSimulator" xml:space="preserve">
     <value>Bitte führe dieses Rezept im Simulator aus, um Ergebnisse zu erhalten.</value>
@@ -562,7 +562,7 @@ Dadurch werden auch die Spalte "Verbleibend" der Zutatentabelle und die Farbvali
   </data>
   <data name="YouCanExtendTheFunctionalityOfThe" xml:space="preserve">
     <value>Du kannst den Funktionsumfang der Tabelle erweitern, indem du folgende Plugins installierst:
-- Allagan Tools (aktiviert alle Gehilfen-Funktionen)
+- Allagan Tools oder MogVault (aktiviert alle Gehilfen-Funktionen)
 - Item Vendor Lookup
 - Gatherbuddy
 - Gather &amp; Chill (Gegenstände sammeln oder zu dessen Sammelliste hinzufügen)
@@ -573,8 +573,8 @@ Dadurch werden auch die Spalte "Verbleibend" der Zutatentabelle und die Farbvali
   <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
     <value>Du hast Verbrauchsgegenstände für Eilsynthesen nicht aktiviert. Jetzt einschalten?</value>
   </data>
-  <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
-    <value>Du hast die Allagan-Tools-Integration deaktiviert.</value>
+  <data name="YouHaveTurnedOffXIntegration" xml:space="preserve">
+    <value>Du hast die Integration von {0} deaktiviert.</value>
   </data>
   <data name="NewList" xml:space="preserve">
     <value>Neue Liste</value>
@@ -868,7 +868,7 @@ Dadurch werden auch die Spalte "Verbleibend" der Zutatentabelle und die Farbvali
     <value>Erbeutet von</value>
   </data>
   <data name="LoadingMonsterLocations" xml:space="preserve">
-    <value>Monsterfundorte werden geladen …</value>
+    <value>Monsterfundorte werden geladen ...</value>
   </data>
   <data name="OpenInMonsterLootHunter" xml:space="preserve">
     <value>In Monster Loot Hunter öffnen</value>
@@ -994,7 +994,7 @@ Dadurch werden auch die Spalte "Verbleibend" der Zutatentabelle und die Farbvali
     <value>Knightshopper konnte die Importvorschau nicht öffnen: {0}</value>
   </data>
   <data name="SendTo" xml:space="preserve">
-    <value>Senden an …</value>
+    <value>Senden an ...</value>
   </data>
   <data name="AddAllToKnightshopperList" xml:space="preserve">
     <value>Alle zur Knightshopper-Liste hinzufügen</value>
@@ -1003,9 +1003,63 @@ Dadurch werden auch die Spalte "Verbleibend" der Zutatentabelle und die Farbvali
     <value>Öffnet eine Importvorschau in Knightshopper mit allem unter dieser Überschrift, was noch benötigt wird und bei Händlern erhältlich ist. Es wird nichts gekauft, bis du die Liste dort speicherst und startest.</value>
   </data>
   <data name="ExportMenu" xml:space="preserve">
-    <value>Exportieren …</value>
+    <value>Exportieren ...</value>
   </data>
   <data name="AddEverythingToKnightshopperListHelp" xml:space="preserve">
     <value>Öffnet eine Importvorschau in Knightshopper mit allem, was du noch brauchst und Händler verkaufen, aus allen Kategorien. Was diese Liste selbst herstellt, wird ausgelassen. Es wird nichts gekauft, bis du die Liste dort speicherst und startest.</value>
+  </data>
+  <data name="SendToNotInstalled" xml:space="preserve">
+    <value>{0} ist nicht installiert.</value>
+  </data>
+  <data name="SendToTurnedOff" xml:space="preserve">
+    <value>{0} ist in Artisan ausgeschaltet. Schalte es in den Einstellungen unter {1} wieder ein.</value>
+  </data>
+  <data name="SendToNotRunning" xml:space="preserve">
+    <value>{0} ist installiert, aber nicht aktiviert. Aktiviere es im Plugin-Installer.</value>
+  </data>
+  <data name="SendToNeedsUpdate" xml:space="preserve">
+    <value>Deine Version von {0} ist dafür zu alt. Aktualisiere es, um dies zu nutzen.</value>
+  </data>
+  <data name="SendToNothingFromVendors" xml:space="preserve">
+    <value>Nichts, was du hier noch brauchst, wird von einem Händler verkauft.</value>
+  </data>
+  <data name="SettingsProgress" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="RemoveCraftedFromList" xml:space="preserve">
+    <value>Gefertigte Gegenstände aus der Liste entfernen</value>
+  </data>
+  <data name="RemoveCraftedFromListHelp" xml:space="preserve">
+    <value>Jede abgeschlossene Herstellung senkt die Anzahl des Rezepts um eins; ein Rezept wird entfernt, wenn es null erreicht. Übersprungene, fehlgeschlagene oder abgebrochene Herstellungen bleiben auf der Liste.</value>
+  </data>
+  <data name="KeepListSettingsQuestion" xml:space="preserve">
+    <value>„{0}“ hat eigene Einstellungen. Beibehalten oder deine Standard-Listeneinstellungen verwenden?</value>
+  </data>
+  <data name="KeepListSettings" xml:space="preserve">
+    <value>Einstellungen beibehalten</value>
+  </data>
+  <data name="UseDefaultListSettings" xml:space="preserve">
+    <value>Meine Standards verwenden</value>
+  </data>
+  <data name="StopAfterThisCraft" xml:space="preserve">
+    <value>Nach diesem Gegenstand stoppen</value>
+  </data>
+  <data name="StoppingAfterThisCraft" xml:space="preserve">
+    <value>Wird nach diesem Gegenstand gestoppt...</value>
+  </data>
+  <data name="DeleteListWhenEmpty" xml:space="preserve">
+    <value>Liste löschen, sobald sie leer ist</value>
+  </data>
+  <data name="DeleteListWhenEmptyHelp" xml:space="preserve">
+    <value>Wenn der letzte Gegenstand hergestellt und von der Liste genommen wurde, wird die Liste gelöscht. Benötigt das Entfernen hergestellter Gegenstände.</value>
+  </data>
+  <data name="BellPromptTextNearestAnywhere" xml:space="preserve">
+    <value>Du stehst nicht nah genug an einer Krämerklingel, um aufzufüllen. Mit MappingTheRealm zur nächsten reisen und auffüllen?</value>
+  </data>
+  <data name="HeadingToNearestBell" xml:space="preserve">
+    <value>Reise zur nächsten Krämerklingel...</value>
+  </data>
+  <data name="GoThere" xml:space="preserve">
+    <value>Hinreisen</value>
   </data>
 </root>

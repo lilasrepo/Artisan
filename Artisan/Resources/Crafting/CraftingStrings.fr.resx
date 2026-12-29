@@ -174,7 +174,7 @@
     <value>Réappro. : {0}</value>
   </data>
   <data name="NativeInstallAllaganTools" xml:space="preserve">
-    <value>Veuillez installer et activer Allagan Tools pour les fonctions de réapprovisionnement via les servants.</value>
+    <value>Veuillez installer et activer Allagan Tools ou MogVault pour les fonctions de réapprovisionnement via les servants.</value>
   </data>
   <data name="NativeRestock" xml:space="preserve">
     <value>Réapprovisionner</value>
@@ -329,5 +329,8 @@ Pour modifier l'utilisation par le solveur Raphael, allez dans Paramètres &gt; 
   </data>
   <data name="ExpectedCompletes" xml:space="preserve">
     <value>Réussite</value>
+  </data>
+  <data name="QuitSynthesis" xml:space="preserve">
+    <value>Arrêter la synthèse</value>
   </data>
 </root>

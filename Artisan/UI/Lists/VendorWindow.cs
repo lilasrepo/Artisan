@@ -1,5 +1,5 @@
 using Artisan.IPC;
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
@@ -56,7 +56,7 @@ namespace Artisan.UI
             instance.itemId = itemId;
             instance.listings = BuildListings(itemId);
             instance.languageSeen = Localization.Revision;
-            instance.itemVendorLocation = DalamudReflector.TryGetDalamudPlugin("ItemVendorLocation", out _, false, true);
+            instance.itemVendorLocation = Integrations.ItemVendorLocation.Enabled && DalamudReflector.TryGetDalamudPlugin("ItemVendorLocation", out _, false, true);
             instance.Position = BellPromptWindow.NearMouse(new Vector2(Theme.Px(520f), Theme.Px(420f)));
             instance.PositionCondition = ImGuiCond.Appearing;
             instance.IsOpen = true;

@@ -275,5 +275,176 @@ namespace Artisan.Resources.Endurance {
                 return ResourceManager.GetString("YouveCancelledACraftDisablingEndurance", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When to stop.
+        /// </summary>
+        internal static string WhenToStop {
+            get {
+                return ResourceManager.GetString("WhenToStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When finished.
+        /// </summary>
+        internal static string WhenFinished {
+            get {
+                return ResourceManager.GetString("WhenFinished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop once I own enough of the item.
+        /// </summary>
+        internal static string StopAtOwned {
+            get {
+                return ResourceManager.GetString("StopAtOwned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Counts the crafted item in your inventory, NQ and HQ together. Quick synthesis batches are sized so they don't overshoot..
+        /// </summary>
+        internal static string StopAtOwnedHelp {
+            get {
+                return ResourceManager.GetString("StopAtOwnedHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Amount:.
+        /// </summary>
+        internal static string Amount {
+            get {
+                return ResourceManager.GetString("Amount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop after a time limit.
+        /// </summary>
+        internal static string StopAfterTimeLimit {
+            get {
+                return ResourceManager.GetString("StopAfterTimeLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minutes:.
+        /// </summary>
+        internal static string Minutes {
+            get {
+                return ResourceManager.GetString("Minutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run a command when finished.
+        /// </summary>
+        internal static string RunCommandWhenFinished {
+            get {
+                return ResourceManager.GetString("RunCommandWhenFinished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runs when Repeat Crafting finishes by itself: the count is reached, materials run out or a stop condition is met. It doesn't run when you stop it yourself or it stops because of an error. Any game or plugin command works, and it must start with /..
+        /// </summary>
+        internal static string RunCommandWhenFinishedHelp {
+            get {
+                return ResourceManager.GetString("RunCommandWhenFinishedHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The command must start with /, so this won't run..
+        /// </summary>
+        internal static string CommandMustStartWithSlash {
+            get {
+                return ResourceManager.GetString("CommandMustStartWithSlash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Progress.
+        /// </summary>
+        internal static string Progress {
+            get {
+                return ResourceManager.GetString("Progress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Owned.
+        /// </summary>
+        internal static string Owned {
+            get {
+                return ResourceManager.GetString("Owned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} crafted.
+        /// </summary>
+        internal static string BadgeCrafted {
+            get {
+                return ResourceManager.GetString("BadgeCrafted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} HQ.
+        /// </summary>
+        internal static string BadgeHQ {
+            get {
+                return ResourceManager.GetString("BadgeHQ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} failed.
+        /// </summary>
+        internal static string BadgeFailed {
+            get {
+                return ResourceManager.GetString("BadgeFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} elapsed.
+        /// </summary>
+        internal static string BadgeElapsed {
+            get {
+                return ResourceManager.GetString("BadgeElapsed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to about {0} left.
+        /// </summary>
+        internal static string BadgeTimeLeft {
+            get {
+                return ResourceManager.GetString("BadgeTimeLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repeat Crafting stopped: you now own {0} {1}..
+        /// </summary>
+        internal static string StoppedOwnedTarget {
+            get {
+                return ResourceManager.GetString("StoppedOwnedTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repeat Crafting stopped: the {0}-minute time limit was reached..
+        /// </summary>
+        internal static string StoppedTimeLimit {
+            get {
+                return ResourceManager.GetString("StoppedTimeLimit", resourceCulture);
+            }
+        }
     }
 }

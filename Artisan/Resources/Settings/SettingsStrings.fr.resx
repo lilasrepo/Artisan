@@ -109,9 +109,6 @@
   <data name="DelayBetweenListCraftsSeconds" xml:space="preserve">
     <value>Délai entre les fabrications de liste (secondes)</value>
   </data>
-  <data name="DisableAllaganToolsIntegrationWithCrafting" xml:space="preserve">
-    <value>Désactiver l'intégration d'Allagan Tools aux listes de fabrication</value>
-  </data>
   <data name="DisableAutoEquippingRequiredItemsForSpecial" xml:space="preserve">
     <value>Désactiver l'équipement automatique des objets requis pour les recettes spéciales</value>
   </data>
@@ -258,9 +255,6 @@
   </data>
   <data name="OnlyFetchPricesWhenRequested" xml:space="preserve">
     <value>Ne récupérer les prix que sur demande</value>
-  </data>
-  <data name="OtherPlugins" xml:space="preserve">
-    <value>Autres plugins</value>
   </data>
   <data name="PauseListsIfUnableToRepair" xml:space="preserve">
     <value>Mettre les listes en pause si la réparation est impossible</value>
@@ -535,5 +529,125 @@
   </data>
   <data name="GameLanguageHelp" xml:space="preserve">
     <value>Change la langue de tout ce qu'Artisan affiche directement depuis le jeu, comme les noms d'objets, d'actions et de recettes. Le mode automatique utilise la même langue qu'Artisan, ou celle de votre client de jeu si le jeu ne propose pas cette langue. Quelques noms suivent toujours votre client de jeu.</value>
+  </data>
+  <data name="PluginIntegrations" xml:space="preserve">
+    <value>Intégration des plugins</value>
+  </data>
+  <data name="PluginIntegrationsHelp" xml:space="preserve">
+    <value>Les autres plugins avec lesquels Artisan peut fonctionner. Désactivez-en un pour qu'Artisan l'ignore, même s'il est installé.</value>
+  </data>
+  <data name="IntegrationsRetainers" xml:space="preserve">
+    <value>Servants</value>
+  </data>
+  <data name="IntegrationsGathering" xml:space="preserve">
+    <value>Récolte et chasse</value>
+  </data>
+  <data name="IntegrationsShopping" xml:space="preserve">
+    <value>Achats</value>
+  </data>
+  <data name="IntegrationReady" xml:space="preserve">
+    <value>Prêt</value>
+  </data>
+  <data name="IntegrationStandby" xml:space="preserve">
+    <value>En réserve</value>
+  </data>
+  <data name="IntegrationTurnedOff" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="IntegrationNotRunning" xml:space="preserve">
+    <value>Non activé</value>
+  </data>
+  <data name="IntegrationNotInstalled" xml:space="preserve">
+    <value>Non installé</value>
+  </data>
+  <data name="IntegrationRetainerItems" xml:space="preserve">
+    <value>Indique à Artisan ce que détiennent vos servants, pour leurs quantités et le réapprovisionnement. Si vous avez à la fois MogVault et Allagan Tools, MogVault est utilisé.</value>
+  </data>
+  <data name="IntegrationAutoRetainer" xml:space="preserve">
+    <value>Évite qu'AutoRetainer n'interfère pendant qu'Artisan se réapprovisionne via vos servants.</value>
+  </data>
+  <data name="IntegrationYesAlready" xml:space="preserve">
+    <value>Met Yes Already en pause pendant qu'Artisan utilise une sonnette, afin qu'il ne réponde pas aux fenêtres destinées à Artisan.</value>
+  </data>
+  <data name="IntegrationMappingTheRealm" xml:space="preserve">
+    <value>Vous conduit jusqu'à une sonnette en vue lorsque vous vous réapprovisionnez via vos servants. Utilisé avant vnavmesh si les deux sont installés.</value>
+  </data>
+  <data name="IntegrationVNavmesh" xml:space="preserve">
+    <value>Vous conduit jusqu'à une sonnette en vue lorsque vous vous réapprovisionnez via vos servants.</value>
+  </data>
+  <data name="IntegrationGatherChill" xml:space="preserve">
+    <value>Récolte des ingrédients pour vous ou les ajoute à sa liste de récolte.</value>
+  </data>
+  <data name="IntegrationGatherbuddy" xml:space="preserve">
+    <value>Vous emmène là où un ingrédient se récolte ou se pêche, depuis son menu contextuel.</value>
+  </data>
+  <data name="IntegrationFeesh" xml:space="preserve">
+    <value>Pêche les poissons dont votre liste a besoin.</value>
+  </data>
+  <data name="IntegrationMonsterLootHunter" xml:space="preserve">
+    <value>Recherche les monstres qui donnent un ingrédient. Artisan a aussi sa propre liste.</value>
+  </data>
+  <data name="IntegrationKnightshopper" xml:space="preserve">
+    <value>Achète des ingrédients auprès de marchands ou les ajoute à l'une de ses listes d'achats.</value>
+  </data>
+  <data name="IntegrationItemVendorLocation" xml:space="preserve">
+    <value>Montre où des marchands vendent un ingrédient. Artisan a aussi sa propre liste.</value>
+  </data>
+  <data name="IntegrationMarketBoard" xml:space="preserve">
+    <value>Recherche les prix d'un ingrédient sur le tableau des ventes.</value>
+  </data>
+  <data name="IntegrationLifestream" xml:space="preserve">
+    <value>Vous emmène au tableau des ventes du Monde où un ingrédient est le moins cher. Nécessite que « {0} » soit activé.</value>
+  </data>
+  <data name="IntegrationChatTwo" xml:space="preserve">
+    <value>Ajoute les options d'Artisan au menu contextuel des objets liés dans Chat 2.</value>
+  </data>
+  <data name="IntegrationSimpleTweaks" xml:space="preserve">
+    <value>Vous avertit si son option « Auto Focus Recipe Search » est activée, car elle entre en conflit avec Artisan.</value>
+  </data>
+  <data name="HideSynthesisWindow" xml:space="preserve">
+    <value>Masquer les fenêtres d'artisanat du jeu</value>
+  </data>
+  <data name="HideSynthesisWindowHelp" xml:space="preserve">
+    <value>Masque les fenêtres de synthèse et de synthèse rapide du jeu pendant l'artisanat. Les fenêtres d'Artisan affichent déjà les mêmes informations.</value>
+  </data>
+  <data name="SoundChime" xml:space="preserve">
+    <value>Carillon d'Artisan</value>
+  </data>
+  <data name="SoundGameEffect" xml:space="preserve">
+    <value>Effet sonore du jeu</value>
+  </data>
+  <data name="SoundAudioFile" xml:space="preserve">
+    <value>Fichier audio</value>
+  </data>
+  <data name="PlaySound" xml:space="preserve">
+    <value>Écouter</value>
+  </data>
+  <data name="ChooseAudioFile" xml:space="preserve">
+    <value>Choisir un fichier audio</value>
+  </data>
+  <data name="AudioFileNotFound" xml:space="preserve">
+    <value>Ce fichier est introuvable, rien ne sera joué.</value>
+  </data>
+  <data name="SoundVolumeHelp" xml:space="preserve">
+    <value>Règle le volume du carillon d'Artisan et des fichiers audio, sans changer le volume du jeu. Les effets sonores du jeu suivent plutôt vos réglages de volume en jeu.</value>
+  </data>
+  <data name="SoundFadeIn" xml:space="preserve">
+    <value>Fondu d'entrée</value>
+  </data>
+  <data name="SoundFadeOut" xml:space="preserve">
+    <value>Fondu de sortie</value>
+  </data>
+  <data name="SoundFadeHelp" xml:space="preserve">
+    <value>Le carillon et les fichiers audio sont joués 5 secondes au maximum. Ces réglages fixent la durée du fondu au début et à la fin ; 0 désactive le fondu.</value>
+  </data>
+  <data name="SoundGameEffectHelp" xml:space="preserve">
+    <value>Les effets sonores du jeu passent par le son du jeu lui-même : ils sont inaudibles si le Volume général ou les Sons système sont coupés ou à 0.</value>
+  </data>
+  <data name="QuickSynthProgressOnlyRecipes" xml:space="preserve">
+    <value>Synthèse rapide pour les recettes adaptées uniquement au solveur de progression</value>
+  </data>
+  <data name="QuickSynthProgressOnlyRecipesHelp" xml:space="preserve">
+    <value>Les recettes pour lesquelles la qualité ne peut pas compter (pas de HQ ni de qualité requise), où ni le {1} ni le {2} ne peuvent être utilisés et seul le {3} convient, sont faites en synthèse rapide dans les listes de fabrication et en {0}, même si elles ne sont pas réglées sur la synthèse rapide. Une recette jamais fabriquée est d’abord fabriquée normalement une fois.</value>
   </data>
 </root>

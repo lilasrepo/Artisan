@@ -130,4 +130,61 @@
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>Du hast eine Herstellung abgebrochen. Serienherstellung wird deaktiviert.</value>
   </data>
+  <data name="WhenToStop" xml:space="preserve">
+    <value>Wann aufhören</value>
+  </data>
+  <data name="WhenFinished" xml:space="preserve">
+    <value>Nach Abschluss</value>
+  </data>
+  <data name="StopAtOwned" xml:space="preserve">
+    <value>Aufhören, sobald ich genug von dem Gegenstand besitze</value>
+  </data>
+  <data name="StopAtOwnedHelp" xml:space="preserve">
+    <value>Zählt den hergestellten Gegenstand in deinem Inventar, NQ und HQ zusammen. Schnellsynthesen werden so bemessen, dass sie nicht darüber hinausgehen.</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Menge:</value>
+  </data>
+  <data name="StopAfterTimeLimit" xml:space="preserve">
+    <value>Nach einem Zeitlimit aufhören</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>Minuten:</value>
+  </data>
+  <data name="RunCommandWhenFinished" xml:space="preserve">
+    <value>Nach Abschluss einen Befehl ausführen</value>
+  </data>
+  <data name="RunCommandWhenFinishedHelp" xml:space="preserve">
+    <value>Wird ausgeführt, wenn die Serienherstellung von selbst endet: die Anzahl ist erreicht, die Materialien sind aufgebraucht oder eine Abbruchbedingung ist erfüllt. Nicht, wenn du sie selbst stoppst oder sie wegen eines Fehlers endet. Jeder Spiel- oder Plugin-Befehl funktioniert; er muss mit / beginnen.</value>
+  </data>
+  <data name="CommandMustStartWithSlash" xml:space="preserve">
+    <value>Der Befehl muss mit / beginnen, daher wird er nicht ausgeführt.</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>Im Besitz</value>
+  </data>
+  <data name="BadgeCrafted" xml:space="preserve">
+    <value>{0} hergestellt</value>
+  </data>
+  <data name="BadgeHQ" xml:space="preserve">
+    <value>{0} HQ</value>
+  </data>
+  <data name="BadgeFailed" xml:space="preserve">
+    <value>{0} fehlgeschlagen</value>
+  </data>
+  <data name="BadgeElapsed" xml:space="preserve">
+    <value>{0} vergangen</value>
+  </data>
+  <data name="BadgeTimeLeft" xml:space="preserve">
+    <value>noch etwa {0}</value>
+  </data>
+  <data name="StoppedOwnedTarget" xml:space="preserve">
+    <value>Serienherstellung beendet: Du besitzt jetzt {0}× {1}.</value>
+  </data>
+  <data name="StoppedTimeLimit" xml:space="preserve">
+    <value>Serienherstellung beendet: Das Zeitlimit von {0} Minuten ist erreicht.</value>
+  </data>
 </root>

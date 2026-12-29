@@ -3,8 +3,8 @@ using Artisan.CraftingLists;
 using Artisan.CraftingLogic;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Dalamud.Interface;
 using Dalamud.Interface.Textures.TextureWraps;
 using Dalamud.Interface.Utility.Raii;
@@ -82,8 +82,8 @@ namespace Artisan.UI
         ///     crafted normally the first time, so a run can start with one solved craft before the quick ones.
         /// </summary>
         private static bool EnduranceQuickSynth =>
-            Endurance.Enable && P.Config.QuickSynthMode
-            && LuminaSheets.RecipeSheet!.TryGetValue(Endurance.RecipeID, out var recipe) && recipe.CanQuickSynth;
+            Endurance.Enable && LuminaSheets.RecipeSheet!.TryGetValue(Endurance.RecipeID, out var recipe)
+            && CraftingProcessor.WantsQuickSynth(recipe, P.Config.QuickSynthMode) && recipe.CanQuickSynth;
 
         /// <summary>The quick synthesis batch under way, if there is one.</summary>
         private static bool InQuickBatch(out int cur, out int max)
@@ -181,8 +181,10 @@ namespace Artisan.UI
         public int _delay;
         private int _doNextCounter;
         private int _doNextTotal;
+        private bool _quitQueued;
+        private System.Action? _replayRecommendation;
 
-        /// <summary>Wide enough for the solver's name and its note on the step, in every language, before "…" is needed.</summary>
+        /// <summary>Wide enough for the solver's name and its note on the step, in every language, before "..." is needed.</summary>
         private const float WindowWidth = 340f;
 
         public CraftingWindow() : base("Artisan Crafting Window###MainCraftWindow", ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoScrollbar)
@@ -218,6 +220,8 @@ namespace Artisan.UI
             _doNextCounter = 0;
             // Nothing queued for this craft can still go off, and a delay left after its last action shouldn't hold up the next
             P.CTM.Abort();
+            _quitQueued = false;
+            _replayRecommendation = null;
             // A cancelled craft says nothing about how long the game takes between crafts
             _finishedAt = cancelled ? 0 : Environment.TickCount64;
             if (!cancelled)
@@ -296,14 +300,18 @@ namespace Artisan.UI
                 if (!compact)
                     DrawStatusCard();
 
+                // Held through the gaps between quick synth batches too, so the window doesn't change size between them
+                var quickSynthing = Crafting.CurState == Crafting.State.QuickCraft || OnlyQuickSynthLeft
+                    || EnduranceQuickSynth && P.ri.HasRecipeCrafted(Endurance.RecipeID);
+
                 bool autoMode = P.Config.AutoMode;
-                if (Widgets.ToggleSwitchLabeled(CommonStrings.AutoActionMode, ref autoMode, true))
+                if (!quickSynthing && Widgets.ToggleSwitchLabeled(CommonStrings.AutoActionMode, ref autoMode, true))
                 {
                     P.Config.AutoMode = autoMode;
                     P.Config.Save();
                 }
 
-                if (autoMode && !P.Config.ReplicateMacroDelay)
+                if (!quickSynthing && autoMode && !P.Config.ReplicateMacroDelay)
                 {
                     // Compact drops the label and shows the value on the slider itself
                     if (!compact)
@@ -336,7 +344,28 @@ namespace Artisan.UI
                     }
                 }
 
-                if (!P.Config.AutoMode)
+                // The game's own Quit button is out of sight while its windows are hidden
+                if (P.Config.HideSynthesisWindow)
+                {
+                    if (Crafting.CurState == Crafting.State.QuickCraft)
+                    {
+                        using (ImRaii.Disabled(!Crafting.CanCancelQS))
+                        {
+                            if (DangerButton(CraftingStrings.QuitSynthesis))
+                                Operations.CloseQuickSynthWindow();
+                        }
+                    }
+                    else if (Crafting.CurState is Crafting.State.InProgress or Crafting.State.WaitAction)
+                    {
+                        using (ImRaii.Disabled(_quitQueued))
+                        {
+                            if (DangerButton(CraftingStrings.QuitSynthesis))
+                                QueueQuit();
+                        }
+                    }
+                }
+
+                if (!quickSynthing && !P.Config.AutoMode)
                 {
                     if (!compact)
                         Widgets.GroupLabel(CraftingStrings.SemiManualMode);
@@ -588,12 +617,12 @@ namespace Artisan.UI
         }
 
         /// <summary>
-        ///     Text on one line that ends in "…" when it doesn't fit, so its height never changes; the whole of it
+        ///     Text on one line that ends in "..." when it doesn't fit, so its height never changes; the whole of it
         ///     shows on hover.
         /// </summary>
         private static void FittedLine(string text, Vector4 colour)
         {
-            const string ellipsis = "…";
+            const string ellipsis = "...";
             var room = ImGui.GetContentRegionAvail().X;
             var shown = text;
             if (ImGui.CalcTextSize(text).X > room)
@@ -813,7 +842,7 @@ namespace Artisan.UI
         }
 
         /// <summary>A muted label at the left, a value at the right, and a slim bar underneath.</summary>
-        private static void LabelledBar(string label, string numbers, float fraction, Vector4? colour, float? ahead = null)
+        internal static void LabelledBar(string label, string numbers, float fraction, Vector4? colour, float? ahead = null)
         {
             using var tight = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(ImGui.GetStyle().ItemSpacing.X, Theme.Px(3f)));
             var pos = ImGui.GetCursorScreenPos();
@@ -990,8 +1019,29 @@ namespace Artisan.UI
             ++_craftGeneration; // estimates still being worked out are for a craft that's over
         }
 
+        /// <summary>
+        ///     Quits before Artisan uses another action: straight away if the craft is waiting for one, or as soon as
+        ///     the action going off finishes. If the craft hasn't ended a few seconds later, Artisan carries on.
+        /// </summary>
+        private void QueueQuit()
+        {
+            _quitQueued = true;
+            P.CTM.Abort();
+            P.CTM.Enqueue(() => Crafting.CurState == Crafting.State.InProgress && Operations.QuitSynthesis(), "QuitSynthesis");
+            P.CTM.Enqueue(() => Crafting.CurState is not (Crafting.State.InProgress or Crafting.State.WaitAction), "WaitForQuit", new(timeLimitMS: 5000, timeoutSilently: true));
+            P.CTM.Enqueue(() =>
+            {
+                _quitQueued = false;
+                _replayRecommendation?.Invoke();
+            }, "ResumeAfterQuit");
+        }
+
         private void OnRecommendationReady(Lumina.Excel.Sheets.Recipe? recipe, SolverRef solver, CraftState craft, StepState step, Solver.Recommendation recommendation)
         {
+            _replayRecommendation = () => OnRecommendationReady(recipe, solver, craft, step, recommendation);
+            if (_quitQueued)
+                return;
+
             if (!Simulator.CanUseAction(craft, step, recommendation.Action))
             {
                 return;
@@ -1009,9 +1059,9 @@ namespace Artisan.UI
                 var forStep = step;
                 var action = recommendation.Action;
                 if (!P.Config.ReplicateMacroDelay)
-                    P.CTM.DelayNext(P.Config.AutoDelay);
+                    P.CTM.EnqueueDelay(P.Config.AutoDelay);
                 // Steps are records, so this is by reference: the next craft's first step can equal this one in every value
-                P.CTM.Enqueue(() => !ReferenceEquals(Crafting.CurStep, forStep) || Crafting.CurState == Crafting.State.InProgress, 3000, true, "WaitForStateToUseAction");
+                P.CTM.Enqueue(() => !ReferenceEquals(Crafting.CurStep, forStep) || Crafting.CurState == Crafting.State.InProgress, "WaitForStateToUseAction", new(timeLimitMS: 3000, abortOnTimeout: true));
                 P.CTM.Enqueue(() =>
                 {
                     // Out of date, or the player has since turned off whatever was pressing actions for them
@@ -1020,7 +1070,7 @@ namespace Artisan.UI
                     return Crafting.CurState == Crafting.State.InProgress && ActionManagerEx.UseSkill(action);
                 }, "UseRecommendedAction");
                 if (P.Config.ReplicateMacroDelay)
-                    P.CTM.DelayNext(Calculations.ActionIsLengthyAnimation(action) ? 3000 : 2000);
+                    P.CTM.EnqueueDelay(Calculations.ActionIsLengthyAnimation(action) ? 3000 : 2000);
             }
         }
     }

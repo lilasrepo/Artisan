@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Condition = Artisan.CraftingLogic.CraftData.Condition;
-using Skills = Artisan.RawInformation.Character.Skills;
+using Skills = Artisan.GameData.Character.Skills;
 
 namespace Artisan.CraftingLogic.Solvers;
 

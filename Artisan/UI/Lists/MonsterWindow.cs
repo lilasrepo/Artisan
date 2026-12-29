@@ -1,4 +1,4 @@
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
 using Dalamud.Interface.Utility.Raii;
@@ -58,7 +58,7 @@ namespace Artisan.UI
 
             instance.itemId = itemId;
             instance.listings = null;
-            instance.monsterLootHunter = DalamudReflector.TryGetDalamudPlugin("MonsterLootHunter", out _, false, true);
+            instance.monsterLootHunter = IPC.Integrations.MonsterLootHunter.Enabled && DalamudReflector.TryGetDalamudPlugin("MonsterLootHunter", out _, false, true);
             instance.Position = BellPromptWindow.NearMouse(new Vector2(Theme.Px(480f), Theme.Px(400f)));
             instance.PositionCondition = ImGuiCond.Appearing;
             instance.IsOpen = true;

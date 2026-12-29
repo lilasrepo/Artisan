@@ -1,6 +1,6 @@
 using Artisan.CraftingLogic;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using ECommons;
 using ECommons.ImGuiMethods;
 using System;

@@ -2,7 +2,7 @@
 using System;
 using System.Numerics;
 
-namespace Artisan.UI.Tables
+namespace Artisan.UI
 {
     public partial class Interface
     {

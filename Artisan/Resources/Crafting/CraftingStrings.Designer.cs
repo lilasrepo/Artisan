@@ -512,7 +512,7 @@ namespace Artisan.Resources.Crafting {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please install and enable Allagan Tools for retainer restock features..
+        ///   Looks up a localized string similar to Please install and enable Allagan Tools or MogVault for retainer restock features..
         /// </summary>
         internal static string NativeInstallAllaganTools {
             get {
@@ -618,6 +618,15 @@ namespace Artisan.Resources.Crafting {
         internal static string QuestHelperClickToTargetAndEmote {
             get {
                 return ResourceManager.GetString("QuestHelperClickToTargetAndEmote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quit Synthesis.
+        /// </summary>
+        internal static string QuitSynthesis {
+            get {
+                return ResourceManager.GetString("QuitSynthesis", resourceCulture);
             }
         }
         

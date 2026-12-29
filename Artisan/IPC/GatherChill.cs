@@ -22,7 +22,7 @@ namespace Artisan.IPC
             return 0;
         }
 
-        internal static bool IsEnabled() => ApiVersion() >= 4;
+        internal static bool IsEnabled() => Integrations.GatherChill.Enabled && ApiVersion() >= 4;
 
         internal static bool IsBusy()
         {

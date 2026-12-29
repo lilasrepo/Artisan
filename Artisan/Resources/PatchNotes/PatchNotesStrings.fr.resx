@@ -226,4 +226,46 @@
   <data name="V503SendTo" xml:space="preserve">
     <value>Dans l'onglet {0} d'une liste, les boutons qui envoient des ingrédients à d'autres plugins sont maintenant réunis dans des menus « {1} » : un par catégorie et un pour toute la liste. Les deux boutons d'exportation forment désormais un seul menu « {2} ».</value>
   </data>
+  <data name="V504MogVault" xml:space="preserve">
+    <value>Artisan peut désormais savoir ce que détiennent vos servants grâce à MogVault au lieu d'Allagan Tools : toutes les fonctions liées aux servants marchent avec l'un ou l'autre. Si vous avez les deux, MogVault est utilisé, sauf si vous le désactivez dans {0} &gt; {1}.</value>
+  </data>
+  <data name="V504ResetRecipeConfigs" xml:space="preserve">
+    <value>Un nouveau bouton « {2} » se trouve dans {0} &gt; {1}. Il supprime le solveur, les consommables et les réglages experts enregistrés pour toutes les recettes, ce qui peut aussi réduire fortement la taille du fichier de configuration d'Artisan. Cette action est irréversible.</value>
+  </data>
+  <data name="V504FeeshDisabled" xml:space="preserve">
+    <value>L'intégration de {0} a été effacée d'un claquement de doigts pour le moment. WahTools a changé la façon dont les autres plugins communiquent avec lui, mais pas d'inquiétude : elle reviendra dans Avengers : Doomsday (ou dès que WahTools rétablira les fonctionnalités dont Artisan a besoin, selon ce qui arrive en premier).</value>
+  </data>
+  <data name="V505FeeshRestored" xml:space="preserve">
+    <value>L'intégration de {0} a été ramenée d'un claquement de doigts. Elle fonctionne de nouveau avec la version actuelle de WahTools.</value>
+  </data>
+  <data name="V505ListIpc" xml:space="preserve">
+    <value>De nouveaux appels IPC permettent aux autres plugins de créer et gérer des listes de fabrication : Artisan.CreateList, Artisan.ImportList (accepte une chaîne d'exportation de liste), Artisan.OpenList et Artisan.DeleteList.</value>
+  </data>
+  <data name="V505RemoveCraftedItems" xml:space="preserve">
+    <value>Nouveau paramètre de liste « {0} » : chaque fabrication terminée est retirée de la liste, qui n'affiche plus que ce qu'il reste à fabriquer. Activez aussi « {1} » pour que la liste soit supprimée une fois tout fabriqué. Les interrupteurs ci-dessous ne définissent que la valeur par défaut des nouvelles listes. Vos listes existantes gardent leurs propres paramètres, modifiables dans les paramètres de chaque liste.</value>
+  </data>
+  <data name="V505HideCraftingWindows" xml:space="preserve">
+    <value>Nouveau paramètre « {0} » dans {1} &gt; {2} : masque les fenêtres de synthèse et de synthèse rapide du jeu pendant l'artisanat, puisque les fenêtres d'Artisan affichent déjà les mêmes informations.</value>
+  </data>
+  <data name="V505MappingTheRealm" xml:space="preserve">
+    <value>{0} est désormais intégré pour les sonnettes : lorsque vous vous réapprovisionnez via vos servants, il peut vous conduire jusqu'à une sonnette en vue. Si vous avez aussi {1}, {0} est utilisé en priorité. Veuillez passer de {1} à {0} avant la sortie d'Evercold.</value>
+  </data>
+  <data name="V506RepeatStatus" xml:space="preserve">
+    <value>Pendant que la {0} tourne, sa page affiche désormais sa progression, combien d'objets sont HQ ou ratés, depuis combien de temps elle tourne et le temps restant estimé.</value>
+  </data>
+  <data name="V506RepeatStopConditions" xml:space="preserve">
+    <value>De nouvelles façons d'arrêter la {0} : une fois que vous possédez assez de l'objet, ou après une limite de temps. Elles se trouvent dans {0} &gt; {1}.</value>
+  </data>
+  <data name="V506RepeatFinishCommand" xml:space="preserve">
+    <value>La {0} peut exécuter une commande une fois terminée, comme un /echo ou la commande d'un autre plugin. Elle se trouve dans {0} &gt; {1}.</value>
+  </data>
+  <data name="V506RepeatSettingsTogether" xml:space="preserve">
+    <value>Les paramètres qui concernent la {0} (le son de fin, l'arrêt quand la réparation échoue et l'arrêt pour l'Outil de mission) sont désormais aussi sur sa page, pour tout avoir au même endroit. Ils restent aussi dans {1}.</value>
+  </data>
+  <data name="V506Sounds" xml:space="preserve">
+    <value>Les sons ont été retravaillés. Ils ne baissent plus le volume du jeu pendant leur lecture. Chacun (fin de la {0}, fin d'une liste, erreurs) peut désormais être le carillon d'Artisan, un effet sonore du jeu ou votre propre fichier audio, et un bouton de lecture permet de l'écouter pendant le réglage. Le carillon et les fichiers audio sont joués 5 secondes au maximum, avec des durées de fondu d'entrée et de sortie réglables. Ils se trouvent dans {1} &gt; {2} &gt; {3}.</value>
+  </data>
+  <data name="V506QuickSynthProgressOnly" xml:space="preserve">
+    <value>Nouveau réglage « {3} » dans {0} &gt; {1} &gt; {2} : les recettes pour lesquelles la qualité ne peut pas compter, et auxquelles seul le solveur de progression convient, sont faites en synthèse rapide dans les listes de fabrication et en {4}, même si elles ne sont pas réglées sur la synthèse rapide.</value>
+  </data>
 </root>

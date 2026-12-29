@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using Direction = FFXIVClientStructs.FFXIV.Component.GUI.AtkCursorNavigationDirection;
 
-namespace Artisan.UI.KTK
+namespace Artisan.UI
 {
     /// <summary>
     ///     Joins our native nodes into a game window's controller navigation.

@@ -1,6 +1,6 @@
 ﻿using Artisan.CraftingLists;
 using Artisan.GameInterop;
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
@@ -30,7 +30,15 @@ namespace Artisan.UI
             };
         }
 
-        public override bool DrawConditions() => CraftingListUI.Processing;
+        private static bool IsCraftUnderway => Crafting.CurState is Crafting.State.WaitStart or Crafting.State.InProgress
+            or Crafting.State.WaitAction or Crafting.State.WaitFinish or Crafting.State.QuickCraft;
+
+        public override bool DrawConditions()
+        {
+            if (CraftingListUI.IsStoppingAfterCraft && !IsCraftUnderway)
+                CraftingListUI.IsStoppingAfterCraft = false;
+            return CraftingListUI.Processing || CraftingListUI.IsStoppingAfterCraft;
+        }
 
         public override void PreDraw() => Theme.PushForWindow();
 
@@ -42,7 +50,11 @@ namespace Artisan.UI
             try
             {
                 if (!CraftingListUI.Processing)
+                {
+                    if (CraftingListUI.IsStoppingAfterCraft)
+                        DrawStoppingAfterCraft();
                     return;
+                }
 
                 CraftingListFunctions.ProcessList(CraftingListUI.selectedList);
 
@@ -68,6 +80,18 @@ namespace Artisan.UI
                 DrawButtons(paused);
             }
             catch { }
+        }
+
+        /// <summary>Shown once the list is stopped while its last craft finishes; nothing to press.</summary>
+        private static void DrawStoppingAfterCraft()
+        {
+            Theme.TitleBarAccent();
+            DrawHeader(CraftingListUI.selectedList.Name ?? string.Empty, true);
+            if (CraftingListUI.CurrentProcessedItem != 0)
+                DrawCurrentItem();
+            ImGui.Spacing();
+            using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+                ImGui.TextUnformatted(ListsStrings.StoppingAfterThisCraft);
         }
 
         /// <summary>A caption and the list's name, with a pause mark at the right while paused.</summary>
@@ -222,8 +246,10 @@ namespace Artisan.UI
             }
 
             ImGui.SameLine(0, spacing);
-            if (DangerButton(ListsStrings.Cancel, size))
+            // A craft already under way finishes (and still counts); the list stops there
+            if (DangerButton(ListsStrings.StopAfterThisCraft, size))
             {
+                CraftingListUI.IsStoppingAfterCraft = IsCraftUnderway;
                 CraftingListUI.Processing = false;
                 CraftingListFunctions.Paused = false;
                 P.TM.Abort();

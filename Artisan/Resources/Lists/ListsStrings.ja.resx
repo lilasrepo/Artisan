@@ -360,10 +360,10 @@
     <value>素材タブに内容を表示するには、リストにアイテムを追加してください。</value>
   </data>
   <data name="PleaseEnableAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>リテイナー機能を使用するには、Allagan Toolsを有効にしてください。</value>
+    <value>リテイナー機能を使用するには、Allagan ToolsまたはMogVaultを有効にしてください。</value>
   </data>
   <data name="PleaseInstallAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>リテイナー機能を使用するには、Allagan Toolsをインストールしてください。</value>
+    <value>リテイナー機能を使用するには、Allagan ToolsまたはMogVaultをインストールしてください。</value>
   </data>
   <data name="PleaseRunThisRecipeInTheSimulator" xml:space="preserve">
     <value>結果を確認するには、このレシピをシミュレーターで実行してください。</value>
@@ -562,7 +562,7 @@
   </data>
   <data name="YouCanExtendTheFunctionalityOfThe" xml:space="preserve">
     <value>次のプラグインをインストールすると、テーブルの機能を拡張できます:
-- Allagan Tools (リテイナー機能をすべて有効化)
+- Allagan ToolsまたはMogVault (リテイナー機能をすべて有効化)
 - Item Vendor Lookup
 - Gatherbuddy
 - Gather &amp; Chill (アイテムを採集、またはその採集リストに追加)
@@ -573,8 +573,8 @@
   <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
     <value>簡易製作での消耗品の使用が有効になっていません。有効にしますか？</value>
   </data>
-  <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
-    <value>Allagan Toolsとの連携をオフにしています。</value>
+  <data name="YouHaveTurnedOffXIntegration" xml:space="preserve">
+    <value>{0}との連携をオフにしています。</value>
   </data>
   <data name="NewList" xml:space="preserve">
     <value>新規リスト</value>
@@ -868,7 +868,7 @@
     <value>ドロップするモンスター</value>
   </data>
   <data name="LoadingMonsterLocations" xml:space="preserve">
-    <value>モンスターの出現場所を読み込み中…</value>
+    <value>モンスターの出現場所を読み込み中...</value>
   </data>
   <data name="OpenInMonsterLootHunter" xml:space="preserve">
     <value>Monster Loot Hunterで開く</value>
@@ -1007,5 +1007,59 @@
   </data>
   <data name="AddEverythingToKnightshopperListHelp" xml:space="preserve">
     <value>すべてのカテゴリから、まだ必要でショップで販売されているものをすべて含む、Knightshopper のインポートプレビューを開きます。このリストで製作するものは含まれません。Knightshopper でリストを保存して開始するまで、何も購入されません。</value>
+  </data>
+  <data name="SendToNotInstalled" xml:space="preserve">
+    <value>{0} がインストールされていません。</value>
+  </data>
+  <data name="SendToTurnedOff" xml:space="preserve">
+    <value>{0} は Artisan でオフになっています。設定の「{1}」でオンに戻せます。</value>
+  </data>
+  <data name="SendToNotRunning" xml:space="preserve">
+    <value>{0} はインストールされていますが、有効になっていません。プラグインインストーラーで有効にしてください。</value>
+  </data>
+  <data name="SendToNeedsUpdate" xml:space="preserve">
+    <value>お使いの {0} のバージョンが古いため使用できません。アップデートしてください。</value>
+  </data>
+  <data name="SendToNothingFromVendors" xml:space="preserve">
+    <value>ここでまだ必要なアイテムで、商人が販売しているものはありません。</value>
+  </data>
+  <data name="SettingsProgress" xml:space="preserve">
+    <value>進行</value>
+  </data>
+  <data name="RemoveCraftedFromList" xml:space="preserve">
+    <value>製作したアイテムをリストから削除する</value>
+  </data>
+  <data name="RemoveCraftedFromListHelp" xml:space="preserve">
+    <value>製作が完了するたびにそのレシピの数が1つ減り、0になるとリストから削除されます。スキップ、失敗、キャンセルした製作はリストに残ります。</value>
+  </data>
+  <data name="KeepListSettingsQuestion" xml:space="preserve">
+    <value>「{0}」には独自の設定があります。そのまま使いますか、それともリストの既定設定を使いますか？</value>
+  </data>
+  <data name="KeepListSettings" xml:space="preserve">
+    <value>設定をそのまま使う</value>
+  </data>
+  <data name="UseDefaultListSettings" xml:space="preserve">
+    <value>既定設定を使う</value>
+  </data>
+  <data name="StopAfterThisCraft" xml:space="preserve">
+    <value>この製作後に停止</value>
+  </data>
+  <data name="StoppingAfterThisCraft" xml:space="preserve">
+    <value>この製作が終わったら停止します...</value>
+  </data>
+  <data name="DeleteListWhenEmpty" xml:space="preserve">
+    <value>空になったらリストを削除</value>
+  </data>
+  <data name="DeleteListWhenEmptyHelp" xml:space="preserve">
+    <value>最後のアイテムが製作されてリストから外れると、リストが削除されます。製作済みアイテムの削除が必要です。</value>
+  </data>
+  <data name="BellPromptTextNearestAnywhere" xml:space="preserve">
+    <value>補充するにはリテイナーベルから離れすぎています。MappingTheRealm で最寄りのベルへ移動して補充しますか？</value>
+  </data>
+  <data name="HeadingToNearestBell" xml:space="preserve">
+    <value>最寄りのリテイナーベルへ移動中...</value>
+  </data>
+  <data name="GoThere" xml:space="preserve">
+    <value>移動する</value>
   </data>
 </root>

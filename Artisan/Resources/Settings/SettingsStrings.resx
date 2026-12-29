@@ -109,9 +109,6 @@
   <data name="DelayBetweenListCraftsSeconds" xml:space="preserve">
     <value>Delay between list crafts (seconds)</value>
   </data>
-  <data name="DisableAllaganToolsIntegrationWithCrafting" xml:space="preserve">
-    <value>Disable Allagan Tools integration with crafting lists</value>
-  </data>
   <data name="DisableAutoEquippingRequiredItemsForSpecial" xml:space="preserve">
     <value>Disable auto-equipping required items for special recipes</value>
   </data>
@@ -258,9 +255,6 @@
   </data>
   <data name="OnlyFetchPricesWhenRequested" xml:space="preserve">
     <value>Only fetch prices when requested</value>
-  </data>
-  <data name="OtherPlugins" xml:space="preserve">
-    <value>Other Plugins</value>
   </data>
   <data name="PauseListsIfUnableToRepair" xml:space="preserve">
     <value>Pause lists if unable to repair</value>
@@ -535,5 +529,125 @@
   </data>
   <data name="GameLanguageHelp" xml:space="preserve">
     <value>Changes the language of anything Artisan shows straight from the game, such as the names of items, actions and recipes. Automatic uses the same language as Artisan, or your game client's if the game doesn't include that language. A few names always follow your game client.</value>
+  </data>
+  <data name="PluginIntegrations" xml:space="preserve">
+    <value>Plugin Integrations</value>
+  </data>
+  <data name="PluginIntegrationsHelp" xml:space="preserve">
+    <value>The other plugins Artisan can work with. Turn one off to have Artisan ignore it, even when it's installed.</value>
+  </data>
+  <data name="IntegrationsRetainers" xml:space="preserve">
+    <value>Retainers</value>
+  </data>
+  <data name="IntegrationsGathering" xml:space="preserve">
+    <value>Gathering and hunting</value>
+  </data>
+  <data name="IntegrationsShopping" xml:space="preserve">
+    <value>Shopping</value>
+  </data>
+  <data name="IntegrationReady" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="IntegrationStandby" xml:space="preserve">
+    <value>Standby</value>
+  </data>
+  <data name="IntegrationTurnedOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="IntegrationNotRunning" xml:space="preserve">
+    <value>Not enabled</value>
+  </data>
+  <data name="IntegrationNotInstalled" xml:space="preserve">
+    <value>Not installed</value>
+  </data>
+  <data name="IntegrationRetainerItems" xml:space="preserve">
+    <value>Tells Artisan what your retainers hold, for retainer counts and restocking. If you have both MogVault and Allagan Tools, MogVault is used.</value>
+  </data>
+  <data name="IntegrationAutoRetainer" xml:space="preserve">
+    <value>Keeps AutoRetainer from getting in the way while Artisan restocks from your retainers.</value>
+  </data>
+  <data name="IntegrationYesAlready" xml:space="preserve">
+    <value>Pauses Yes Already while Artisan is at a summoning bell, so it doesn't answer prompts meant for Artisan.</value>
+  </data>
+  <data name="IntegrationMappingTheRealm" xml:space="preserve">
+    <value>Walks you to a summoning bell in sight when you restock from retainers. Used ahead of vnavmesh when both are installed.</value>
+  </data>
+  <data name="IntegrationVNavmesh" xml:space="preserve">
+    <value>Walks you to a summoning bell in sight when you restock from retainers.</value>
+  </data>
+  <data name="IntegrationGatherChill" xml:space="preserve">
+    <value>Gathers ingredients for you, or adds them to its gather list.</value>
+  </data>
+  <data name="IntegrationGatherbuddy" xml:space="preserve">
+    <value>Takes you to where an ingredient is gathered or caught, from its right-click menu.</value>
+  </data>
+  <data name="IntegrationFeesh" xml:space="preserve">
+    <value>Catches the fish your list needs.</value>
+  </data>
+  <data name="IntegrationMonsterLootHunter" xml:space="preserve">
+    <value>Looks up which monsters drop an ingredient. Artisan has its own list of them too.</value>
+  </data>
+  <data name="IntegrationKnightshopper" xml:space="preserve">
+    <value>Buys ingredients from vendors, or adds them to one of its shopping lists.</value>
+  </data>
+  <data name="IntegrationItemVendorLocation" xml:space="preserve">
+    <value>Shows where vendors sell an ingredient. Artisan has its own list of them too.</value>
+  </data>
+  <data name="IntegrationMarketBoard" xml:space="preserve">
+    <value>Looks up an ingredient's market board prices.</value>
+  </data>
+  <data name="IntegrationLifestream" xml:space="preserve">
+    <value>Takes you to the market board on the world where an ingredient is cheapest. Needs "{0}" to be on.</value>
+  </data>
+  <data name="IntegrationChatTwo" xml:space="preserve">
+    <value>Adds Artisan's options to the right-click menu of items linked in Chat 2.</value>
+  </data>
+  <data name="IntegrationSimpleTweaks" xml:space="preserve">
+    <value>Warns you if its "Auto Focus Recipe Search" tweak is on, as it clashes with Artisan.</value>
+  </data>
+  <data name="HideSynthesisWindow" xml:space="preserve">
+    <value>Hide the game's crafting windows</value>
+  </data>
+  <data name="HideSynthesisWindowHelp" xml:space="preserve">
+    <value>Hides the game's own synthesis and quick synthesis windows while you craft. Artisan's windows already show the same information.</value>
+  </data>
+  <data name="SoundChime" xml:space="preserve">
+    <value>Artisan chime</value>
+  </data>
+  <data name="SoundGameEffect" xml:space="preserve">
+    <value>Game sound effect</value>
+  </data>
+  <data name="SoundAudioFile" xml:space="preserve">
+    <value>Audio file</value>
+  </data>
+  <data name="PlaySound" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="ChooseAudioFile" xml:space="preserve">
+    <value>Choose an audio file</value>
+  </data>
+  <data name="AudioFileNotFound" xml:space="preserve">
+    <value>That file can't be found, so nothing will play.</value>
+  </data>
+  <data name="SoundVolumeHelp" xml:space="preserve">
+    <value>Sets the volume of the Artisan chime and audio files, without changing the game's own volume. Game sound effects follow your in-game volume settings instead.</value>
+  </data>
+  <data name="SoundFadeIn" xml:space="preserve">
+    <value>Fade in</value>
+  </data>
+  <data name="SoundFadeOut" xml:space="preserve">
+    <value>Fade out</value>
+  </data>
+  <data name="SoundFadeHelp" xml:space="preserve">
+    <value>The chime and audio files play for at most 5 seconds. These set how long they take to fade in at the start and out at the end; 0 turns a fade off.</value>
+  </data>
+  <data name="SoundGameEffectHelp" xml:space="preserve">
+    <value>Game sound effects play through the game's own audio, so they can't be heard while Master Volume or System Sounds is muted or at 0.</value>
+  </data>
+  <data name="QuickSynthProgressOnlyRecipes" xml:space="preserve">
+    <value>Quick synth recipes that only suit Progress Only</value>
+  </data>
+  <data name="QuickSynthProgressOnlyRecipesHelp" xml:space="preserve">
+    <value>Recipes where quality can't matter (no HQ and no quality needed), so neither the {1} nor the {2} can be used and only the {3} fits, are quick synthesised in crafting lists and {0}, even when they aren't set to quick synth. A recipe that has never been crafted is crafted normally once first.</value>
   </data>
 </root>

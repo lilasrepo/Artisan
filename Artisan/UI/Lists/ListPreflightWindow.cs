@@ -1,7 +1,8 @@
+using Artisan.Retainers;
 using Artisan.Autocraft;
 using Artisan.CraftingLists;
 using Artisan.IPC;
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
@@ -51,6 +52,9 @@ namespace Artisan.UI
 
         private static bool Start(NewCraftingList list, bool preview)
         {
+            if (!preview && CraftingListUI.IsStoppingAfterCraft)
+                return false;
+
             StopWatchingRestock();
 
             // A list with nothing to craft would start and finish in the same breath
@@ -78,7 +82,7 @@ namespace Artisan.UI
             instance.onRetainers.Clear();
             instance.shortAfterRestock.Clear();
             instance.restockHelps = instance.restockFixes = false;
-            if (RetainerInfo.ATools)
+            if (RetainerInfo.Available)
             {
                 foreach (var gap in gaps)
                 {

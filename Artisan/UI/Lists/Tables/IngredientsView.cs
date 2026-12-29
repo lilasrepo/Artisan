@@ -1,7 +1,8 @@
+using Artisan.Retainers;
 using Artisan.Autocraft;
 using Artisan.CraftingLists;
 using Artisan.IPC;
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
@@ -19,7 +20,7 @@ using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Artisan.UI.Tables
+namespace Artisan.UI
 {
     /// <summary>
     ///     The list editor's Ingredients tab. Answers "what do I still need, and where do I get it?": a
@@ -308,7 +309,7 @@ namespace Artisan.UI.Tables
             var first = true;
             foreach (var cover in new[] { Cover.Missing, Cover.Inventory, Cover.Retainers, Cover.Craftable })
             {
-                if (cover == Cover.Retainers && !RetainerInfo.ATools)
+                if (cover == Cover.Retainers && !RetainerInfo.Available)
                     continue;
 
                 var count = rows.Count(r => r.Cover == cover);
@@ -336,10 +337,7 @@ namespace Artisan.UI.Tables
         private void DrawToolbar(ref bool hqOnly)
         {
             var gap = ImGui.GetStyle().ItemSpacing.X;
-            var sends = SendActions(null);
-            var buttons = ImGuiHelpers.GetButtonSize(ListsStrings.ExportMenu).X + gap;
-            if (sends.Count > 0)
-                buttons += ImGuiHelpers.GetButtonSize(ListsStrings.SendTo).X + gap;
+            var buttons = ImGuiHelpers.GetButtonSize(ListsStrings.ExportMenu).X + ImGuiHelpers.GetButtonSize(ListsStrings.SendTo).X + gap * 2f;
             var avail = ImGui.GetContentRegionAvail().X;
             var inline = avail - buttons >= Theme.Px(160f);
 
@@ -347,14 +345,11 @@ namespace Artisan.UI.Tables
             if (inline) ImGui.SameLine(0, gap);
 
             DrawActionMenu(ListsStrings.ExportMenu, "export", ExportActions());
-            if (sends.Count > 0)
-            {
-                ImGui.SameLine(0, gap);
-                DrawActionMenu(ListsStrings.SendTo, "sendAll", sends);
-            }
+            ImGui.SameLine(0, gap);
+            DrawActionMenu(ListsStrings.SendTo, "sendAll", SendActions(null));
 
             Widgets.ToggleSwitchLabeled(ListsStrings.OnlyShowHQCrafts, ref hqOnly);
-            ImGuiComponents.HelpMarker(RetainerInfo.ATools ? ListsStrings.HQCountsInventoryAndRetainerHelp : ListsStrings.HQCountsInventoryOnlyHelp);
+            ImGuiComponents.HelpMarker(RetainerInfo.Available ? ListsStrings.HQCountsInventoryAndRetainerHelp : ListsStrings.HQCountsInventoryOnlyHelp);
             ImGui.SameLine(0, Theme.Px(Theme.Space.Lg));
             if (Widgets.ToggleSwitchLabeled(ListsStrings.TableView, ref P.Config.IngredientsTableView))
                 P.Config.Save();
@@ -384,7 +379,10 @@ namespace Artisan.UI.Tables
             Notify.Success(done);
         }
 
-        private static void DrawActionMenu(string label, string id, List<(string Label, string Help, Action Run)> actions)
+        /// <param name="Disabled">Why the action can't be used right now, or null when it can. Only asked while the menu is open.</param>
+        private record struct MenuAction(string Label, string Help, Action Run, Func<string?>? Disabled = null);
+
+        private static void DrawActionMenu(string label, string id, List<MenuAction> actions)
         {
             var popupId = $"###{id}Menu";
             if (ImGui.Button($"{label}###{id}"))
@@ -396,34 +394,83 @@ namespace Artisan.UI.Tables
 
             foreach (var action in actions)
             {
-                if (ImGui.Selectable(action.Label))
+                var reason = action.Disabled?.Invoke();
+                var disabled = reason is not null;
+                if (disabled)
+                    ImGui.BeginDisabled();
+                var clicked = ImGui.Selectable(action.Label);
+                if (disabled)
+                    ImGui.EndDisabled();
+                if (clicked && !disabled)
                     action.Run();
-                if (action.Help.Length > 0 && ImGui.IsItemHovered())
-                    ImGuiEx.Tooltip(action.Help);
+                var tooltip = reason ?? action.Help;
+                if (tooltip.Length > 0 && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                    ImGuiEx.SetTooltip(tooltip);
             }
         }
 
-        private List<(string Label, string Help, Action Run)> ExportActions() =>
+        private List<MenuAction> ExportActions() =>
         [
-            (ListsStrings.ExportRemainingIngredientsAsPlainText, string.Empty, () => Export(ListItems.Where(x => x.Remaining > 0).Select(x => (x.Remaining, x)),
+            new(ListsStrings.ExportRemainingIngredientsAsPlainText, string.Empty, () => Export(ListItems.Where(x => x.Remaining > 0).Select(x => (x.Remaining, x)),
                 ListsStrings.RemainingItemsCopiedToClipboard, ListsStrings.NoItemsRemainingToBeCopied)),
-            (ListsStrings.ExportRequiredIngredientsAsPlainText, string.Empty, () => Export(ListItems.Where(x => x.Required > 0).Select(x => (x.Required, x)),
+            new(ListsStrings.ExportRequiredIngredientsAsPlainText, string.Empty, () => Export(ListItems.Where(x => x.Required > 0).Select(x => (x.Required, x)),
                 ListsStrings.RequiredItemsCopiedToClipboard, ListsStrings.NoItemsRequiredToBeCopied)),
         ];
 
-        /// <param name="section">Null for the whole list.</param>
-        private List<(string Label, string Help, Action Run)> SendActions(Section? section)
+        /// <summary>Why a plugin can't be sent to, or null when it can.</summary>
+        private static string? Unavailable(Integrations.Integration plugin, bool ready)
         {
-            var actions = new List<(string Label, string Help, Action Run)>(2);
-            if (section is (null or Section.Gathered) && GatherChill.IsEnabled())
-                actions.Add((ListsStrings.SendRemainingToGatherChill, ListsStrings.ReplacesGatherChillsGatherListWithAll, SendToGatherChill));
-            if (section is (null or Section.Fishing) && Feesh.IsEnabled())
-                actions.Add((ListsStrings.SendRemainingToFeesh, ListsStrings.HasFeeshCatchAllRemainingFishThey, SendToFeesh));
-            if (Knightshopper.CanImport && KnightshopperItems(section).Any())
-                actions.Add((ListsStrings.AddAllToKnightshopperList, section is null ? ListsStrings.AddEverythingToKnightshopperListHelp : ListsStrings.AddAllToKnightshopperListHelp,
-                    () => Knightshopper.OpenImportPreview(list.Name ?? string.Empty, KnightshopperItems(section).ToArray())));
+            if (plugin.State == Integrations.PluginState.NotInstalled)
+                return string.Format(ListsStrings.SendToNotInstalled, plugin.Name);
+            if (!plugin.Enabled)
+                return string.Format(ListsStrings.SendToTurnedOff, plugin.Name, SettingsStrings.PluginIntegrations);
+            if (plugin.State == Integrations.PluginState.NotRunning)
+                return string.Format(ListsStrings.SendToNotRunning, plugin.Name);
+            return ready ? null : string.Format(ListsStrings.SendToNeedsUpdate, plugin.Name);
+        }
+
+        /// <param name="section">Null for the whole list.</param>
+        private List<MenuAction> SendActions(Section? section)
+        {
+            var actions = new List<MenuAction>(3);
+            if (section is null or Section.Gathered)
+                actions.Add(new(ListsStrings.SendRemainingToGatherChill, ListsStrings.ReplacesGatherChillsGatherListWithAll, SendToGatherChill,
+                    () => Unavailable(Integrations.GatherChill, GatherChill.IsEnabled())
+                        ?? (Cached(ref gatherChillCache, GatherChillItems).Length > 0 ? null : ListsStrings.NoRemainingItemsThatGatherChillCan)));
+            if (section is null or Section.Fishing)
+                actions.Add(new(ListsStrings.SendRemainingToFeesh, ListsStrings.HasFeeshCatchAllRemainingFishThey, SendToFeesh,
+                    () => Unavailable(Integrations.Feesh, Feesh.IsEnabled())
+                        ?? (Cached(ref feeshCache, FeeshItems).Length > 0 ? null : ListsStrings.NoRemainingFishThatFeeshCanCatch)));
+
+            // Other sections only offer it when vendors sell something in them, so it isn't on every header
+            var hasVendorItems = KnightshopperItems(section).Any();
+            if (section is null or Section.Gathered or Section.Fishing || hasVendorItems)
+                actions.Add(new(ListsStrings.AddAllToKnightshopperList, section is null ? ListsStrings.AddEverythingToKnightshopperListHelp : ListsStrings.AddAllToKnightshopperListHelp,
+                    () => Knightshopper.OpenImportPreview(list.Name ?? string.Empty, KnightshopperItems(section).ToArray()),
+                    () => Unavailable(Integrations.Knightshopper, Knightshopper.CanImport) ?? (hasVendorItems ? null : ListsStrings.SendToNothingFromVendors)));
             return actions;
         }
+
+        private (long At, (uint ItemId, int Amount)[] Items) gatherChillCache = (long.MinValue / 2, []), feeshCache = (long.MinValue / 2, []);
+
+        // Each item is a call into the other plugin, so the menu doesn't ask every frame
+        private static (uint ItemId, int Amount)[] Cached(ref (long At, (uint ItemId, int Amount)[] Items) cache, Func<(uint ItemId, int Amount)[]> get)
+        {
+            var now = Environment.TickCount64;
+            if (now - cache.At >= 1000)
+                cache = (now, get());
+            return cache.Items;
+        }
+
+        private (uint ItemId, int Amount)[] GatherChillItems() => ListItems
+            .Where(x => x.Remaining > 0 && !x.Sources.Contains(1) && !Feesh.IsFish(x.Data.RowId) && GatherChill.CanGather(x.Data.RowId))
+            .Select(x => (x.Data.RowId, x.Remaining))
+            .ToArray();
+
+        private (uint ItemId, int Amount)[] FeeshItems() => ListItems
+            .Where(x => x.Remaining > 0 && !x.Sources.Contains(1) && Feesh.CanFish(x.Data.RowId))
+            .Select(x => (x.Data.RowId, x.Remaining))
+            .ToArray();
 
         // Whole list leaves out crafted items, as their ingredients are already included
         private IEnumerable<(uint ItemId, uint Amount)> KnightshopperItems(Section? section)
@@ -618,11 +665,7 @@ namespace Artisan.UI.Tables
 
         private void SendToGatherChill()
         {
-            var items = ListItems
-                .Where(x => x.Remaining > 0 && !x.Sources.Contains(1) && !Feesh.IsFish(x.Data.RowId) && GatherChill.CanGather(x.Data.RowId))
-                .Select(x => (x.Data.RowId, x.Remaining))
-                .ToArray();
-
+            var items = GatherChillItems();
             if (items.Length == 0)
             {
                 Notify.Error(ListsStrings.NoRemainingItemsThatGatherChillCan);
@@ -637,11 +680,7 @@ namespace Artisan.UI.Tables
 
         private void SendToFeesh()
         {
-            var items = ListItems
-                .Where(x => x.Remaining > 0 && !x.Sources.Contains(1) && Feesh.CanFish(x.Data.RowId))
-                .Select(x => (x.Data.RowId, x.Remaining))
-                .ToArray();
-
+            var items = FeeshItems();
             if (items.Length == 0)
                 Notify.Error(ListsStrings.NoRemainingFishThatFeeshCanCatch);
             else if (Feesh.CatchList(items))
@@ -749,7 +788,7 @@ namespace Artisan.UI.Tables
                 extrasRight -= Theme.Px(Theme.Space.Md);
             }
             Extra(FontAwesomeIcon.Hammer, row.Craftable, Theme.Info);
-            if (RetainerInfo.ATools)
+            if (RetainerInfo.Available)
                 Extra(FontAwesomeIcon.ConciergeBell, row.Retainer, Theme.Warning);
 
             // Bottom-right, left of the bar: the best world to buy on
@@ -873,7 +912,7 @@ namespace Artisan.UI.Tables
 
             ImGui.TextUnformatted($"{ListsStrings.Required}: {item.Required}");
             ImGui.TextUnformatted($"{CommonStrings.Inventory}: {row.Have}");
-            if (RetainerInfo.ATools)
+            if (RetainerInfo.Available)
                 ImGui.TextUnformatted($"{CommonStrings.Retainers}: {row.Retainer}");
             if (item.CanBeCrafted)
                 ImGui.TextUnformatted($"{ListsStrings.NumberCraftable}: {row.Craftable}");
@@ -946,15 +985,15 @@ namespace Artisan.UI.Tables
 
         // ---------------------------------------------------------------- menu
 
-        private static bool GatherBuddy => DalamudReflector.TryGetDalamudPlugin("GatherBuddy", out var _, false, true);
+        private static bool GatherBuddy => Integrations.GatherBuddy.Enabled && DalamudReflector.TryGetDalamudPlugin("GatherBuddy", out var _, false, true);
 
-        private static bool ItemVendor => DalamudReflector.TryGetDalamudPlugin("ItemVendorLocation", out var _, false, true);
+        private static bool ItemVendor => Integrations.ItemVendorLocation.Enabled && DalamudReflector.TryGetDalamudPlugin("ItemVendorLocation", out var _, false, true);
 
-        private static bool MonsterLookup => DalamudReflector.TryGetDalamudPlugin("MonsterLootHunter", out var _, false, true);
+        private static bool MonsterLookup => Integrations.MonsterLootHunter.Enabled && DalamudReflector.TryGetDalamudPlugin("MonsterLootHunter", out var _, false, true);
 
-        private static bool Marketboard => DalamudReflector.TryGetDalamudPlugin("MarketBoardPlugin", out var _, false, true);
+        private static bool Marketboard => Integrations.MarketBoard.Enabled && DalamudReflector.TryGetDalamudPlugin("MarketBoardPlugin", out var _, false, true);
 
-        private static bool Lifestream => DalamudReflector.TryGetDalamudPlugin("Lifestream", out var _, false, true);
+        private static bool Lifestream => Integrations.Lifestream.Enabled && DalamudReflector.TryGetDalamudPlugin("Lifestream", out var _, false, true);
 
         private static unsafe void SearchItem(uint item) => ItemFinderModule.Instance()->SearchForItem(item);
 
@@ -1241,7 +1280,7 @@ namespace Artisan.UI.Tables
                     e.Log();
                 }
             }
-            else
+            else if (Integrations.GatherBuddy.Enabled)
             {
                 ImGui.TextDisabled(ListsStrings.GatherWithGatherbuddyPleaseInstallGatherbuddy);
             }

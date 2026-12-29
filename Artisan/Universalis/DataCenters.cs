@@ -1,4 +1,4 @@
-﻿using Artisan.RawInformation;
+﻿using Artisan.GameData;
 using ECommons;
 using System;
 using System.Collections.Generic;

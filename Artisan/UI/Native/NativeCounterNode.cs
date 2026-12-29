@@ -1,7 +1,7 @@
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Nodes;
 
-namespace Artisan.UI.KTK
+namespace Artisan.UI
 {
     /// <summary>
     ///     A numeric input that behaves under the controller cursor the way the game's own do.

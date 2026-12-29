@@ -360,10 +360,10 @@
     <value>请向清单添加物品以填充材料选项卡。</value>
   </data>
   <data name="PleaseEnableAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>请启用 Allagan Tools 以使用雇员功能。</value>
+    <value>请启用 Allagan Tools 或 MogVault 以使用雇员功能。</value>
   </data>
   <data name="PleaseInstallAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>请安装 Allagan Tools 以使用雇员功能。</value>
+    <value>请安装 Allagan Tools 或 MogVault 以使用雇员功能。</value>
   </data>
   <data name="PleaseRunThisRecipeInTheSimulator" xml:space="preserve">
     <value>请在模拟器中运行此配方以查看结果。</value>
@@ -562,7 +562,7 @@
   </data>
   <data name="YouCanExtendTheFunctionalityOfThe" xml:space="preserve">
     <value>安装以下插件可以扩展表格的功能：
-- Allagan Tools（启用所有雇员功能）
+- Allagan Tools 或 MogVault（启用所有雇员功能）
 - Item Vendor Lookup
 - Gatherbuddy
 - Gather &amp; Chill（采集物品或将其添加到它的采集清单）
@@ -573,8 +573,8 @@
   <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
     <value>你尚未启用简易制作时使用消耗品。要开启吗？</value>
   </data>
-  <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
-    <value>你已关闭 Allagan Tools 集成。</value>
+  <data name="YouHaveTurnedOffXIntegration" xml:space="preserve">
+    <value>你已关闭 {0} 集成。</value>
   </data>
   <data name="NewList" xml:space="preserve">
     <value>新建清单</value>
@@ -868,7 +868,7 @@
     <value>掉落来源</value>
   </data>
   <data name="LoadingMonsterLocations" xml:space="preserve">
-    <value>正在加载怪物位置…</value>
+    <value>正在加载怪物位置...</value>
   </data>
   <data name="OpenInMonsterLootHunter" xml:space="preserve">
     <value>在 Monster Loot Hunter 中打开</value>
@@ -994,7 +994,7 @@
     <value>Knightshopper 无法打开导入预览：{0}</value>
   </data>
   <data name="SendTo" xml:space="preserve">
-    <value>发送到…</value>
+    <value>发送到...</value>
   </data>
   <data name="AddAllToKnightshopperList" xml:space="preserve">
     <value>全部添加到 Knightshopper 清单</value>
@@ -1003,9 +1003,63 @@
     <value>打开 Knightshopper 的导入预览，其中包含此分类下仍需要且商店有售的所有材料。在 Knightshopper 中保存并启动清单之前，不会购买任何物品。</value>
   </data>
   <data name="ExportMenu" xml:space="preserve">
-    <value>导出…</value>
+    <value>导出...</value>
   </data>
   <data name="AddEverythingToKnightshopperListHelp" xml:space="preserve">
     <value>打开 Knightshopper 的导入预览，其中包含所有分类下仍需要且商店有售的材料。此清单自行制作的物品不包含在内。在 Knightshopper 中保存并启动清单之前，不会购买任何物品。</value>
+  </data>
+  <data name="SendToNotInstalled" xml:space="preserve">
+    <value>未安装 {0}。</value>
+  </data>
+  <data name="SendToTurnedOff" xml:space="preserve">
+    <value>{0} 已在 Artisan 中关闭。可在设置的“{1}”中重新开启。</value>
+  </data>
+  <data name="SendToNotRunning" xml:space="preserve">
+    <value>{0} 已安装但未启用。请在插件安装器中启用它。</value>
+  </data>
+  <data name="SendToNeedsUpdate" xml:space="preserve">
+    <value>你的 {0} 版本过旧，无法使用此功能。请更新后再试。</value>
+  </data>
+  <data name="SendToNothingFromVendors" xml:space="preserve">
+    <value>这里仍需要的物品中没有商人出售的。</value>
+  </data>
+  <data name="SettingsProgress" xml:space="preserve">
+    <value>进度</value>
+  </data>
+  <data name="RemoveCraftedFromList" xml:space="preserve">
+    <value>制作完成后从清单中移除</value>
+  </data>
+  <data name="RemoveCraftedFromListHelp" xml:space="preserve">
+    <value>每完成一次制作，该配方的数量减一，数量为零时从清单中移除。跳过、失败或取消的制作会保留在清单中。</value>
+  </data>
+  <data name="KeepListSettingsQuestion" xml:space="preserve">
+    <value>“{0}”有自己的设置。保留这些设置，还是使用你的默认清单设置？</value>
+  </data>
+  <data name="KeepListSettings" xml:space="preserve">
+    <value>保留其设置</value>
+  </data>
+  <data name="UseDefaultListSettings" xml:space="preserve">
+    <value>使用我的默认设置</value>
+  </data>
+  <data name="StopAfterThisCraft" xml:space="preserve">
+    <value>本次制作后停止</value>
+  </data>
+  <data name="StoppingAfterThisCraft" xml:space="preserve">
+    <value>本次制作完成后停止...</value>
+  </data>
+  <data name="DeleteListWhenEmpty" xml:space="preserve">
+    <value>清单清空后删除</value>
+  </data>
+  <data name="DeleteListWhenEmptyHelp" xml:space="preserve">
+    <value>最后一个物品制作完成并从清单移除后，删除该清单。需要开启移除已制作物品。</value>
+  </data>
+  <data name="BellPromptTextNearestAnywhere" xml:space="preserve">
+    <value>你离传唤铃太远，无法补充。要用 MappingTheRealm 前往最近的传唤铃并补充吗？</value>
+  </data>
+  <data name="HeadingToNearestBell" xml:space="preserve">
+    <value>正在前往最近的传唤铃...</value>
+  </data>
+  <data name="GoThere" xml:space="preserve">
+    <value>前往</value>
   </data>
 </root>

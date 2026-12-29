@@ -109,9 +109,6 @@
   <data name="DelayBetweenListCraftsSeconds" xml:space="preserve">
     <value>リスト製作間のディレイ (秒)</value>
   </data>
-  <data name="DisableAllaganToolsIntegrationWithCrafting" xml:space="preserve">
-    <value>製作リストとAllagan Toolsの連携を無効にする</value>
-  </data>
   <data name="DisableAutoEquippingRequiredItemsForSpecial" xml:space="preserve">
     <value>特殊レシピで必要なアイテムの自動装備を無効にする</value>
   </data>
@@ -258,9 +255,6 @@
   </data>
   <data name="OnlyFetchPricesWhenRequested" xml:space="preserve">
     <value>要求したときのみ価格を取得する</value>
-  </data>
-  <data name="OtherPlugins" xml:space="preserve">
-    <value>他のプラグイン</value>
   </data>
   <data name="PauseListsIfUnableToRepair" xml:space="preserve">
     <value>修理できない場合はリストを一時停止する</value>
@@ -535,5 +529,125 @@
   </data>
   <data name="GameLanguageHelp" xml:space="preserve">
     <value>アイテム、アクション、レシピの名前など、Artisanがゲームから直接取得して表示するテキストの言語を変更します。自動ではArtisanと同じ言語を使用し、ゲームにその言語がない場合はゲームクライアントの言語を使用します。一部の名前は常にゲームクライアントの言語に従います。</value>
+  </data>
+  <data name="PluginIntegrations" xml:space="preserve">
+    <value>プラグイン連携</value>
+  </data>
+  <data name="PluginIntegrationsHelp" xml:space="preserve">
+    <value>Artisanと連携できる他のプラグインです。オフにすると、インストールされていてもArtisanはそのプラグインを使いません。</value>
+  </data>
+  <data name="IntegrationsRetainers" xml:space="preserve">
+    <value>リテイナー</value>
+  </data>
+  <data name="IntegrationsGathering" xml:space="preserve">
+    <value>採集と狩り</value>
+  </data>
+  <data name="IntegrationsShopping" xml:space="preserve">
+    <value>買い物</value>
+  </data>
+  <data name="IntegrationReady" xml:space="preserve">
+    <value>使用可能</value>
+  </data>
+  <data name="IntegrationStandby" xml:space="preserve">
+    <value>待機中</value>
+  </data>
+  <data name="IntegrationTurnedOff" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="IntegrationNotRunning" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="IntegrationNotInstalled" xml:space="preserve">
+    <value>未インストール</value>
+  </data>
+  <data name="IntegrationRetainerItems" xml:space="preserve">
+    <value>リテイナーの所持数の表示や補充のため、リテイナーの所持品をArtisanに伝えます。MogVaultとAllagan Toolsの両方がある場合は、MogVaultを使用します。</value>
+  </data>
+  <data name="IntegrationAutoRetainer" xml:space="preserve">
+    <value>Artisanがリテイナーから補充している間、AutoRetainerが干渉しないようにします。</value>
+  </data>
+  <data name="IntegrationYesAlready" xml:space="preserve">
+    <value>Artisanが呼び鈴を使っている間、Artisan用の確認画面にYes Alreadyが応答しないよう一時停止します。</value>
+  </data>
+  <data name="IntegrationMappingTheRealm" xml:space="preserve">
+    <value>リテイナーから補充するとき、見える範囲の呼び鈴まで移動します。両方が導入されている場合はvnavmeshより優先されます。</value>
+  </data>
+  <data name="IntegrationVNavmesh" xml:space="preserve">
+    <value>リテイナーから補充するとき、見える範囲の呼び鈴まで移動します。</value>
+  </data>
+  <data name="IntegrationGatherChill" xml:space="preserve">
+    <value>素材を代わりに採集するか、採集リストに追加します。</value>
+  </data>
+  <data name="IntegrationGatherbuddy" xml:space="preserve">
+    <value>素材の右クリックメニューから、採集場所や釣り場に移動します。</value>
+  </data>
+  <data name="IntegrationFeesh" xml:space="preserve">
+    <value>リストに必要な魚を釣ります。</value>
+  </data>
+  <data name="IntegrationMonsterLootHunter" xml:space="preserve">
+    <value>素材を落とすモンスターを調べます。Artisan独自の一覧もあります。</value>
+  </data>
+  <data name="IntegrationKnightshopper" xml:space="preserve">
+    <value>ショップで素材を購入するか、買い物リストに追加します。</value>
+  </data>
+  <data name="IntegrationItemVendorLocation" xml:space="preserve">
+    <value>素材を販売しているショップの場所を表示します。Artisan独自の一覧もあります。</value>
+  </data>
+  <data name="IntegrationMarketBoard" xml:space="preserve">
+    <value>素材のマーケットボードの価格を調べます。</value>
+  </data>
+  <data name="IntegrationLifestream" xml:space="preserve">
+    <value>素材が最も安いワールドのマーケットボードに移動します。「{0}」をオンにする必要があります。</value>
+  </data>
+  <data name="IntegrationChatTwo" xml:space="preserve">
+    <value>Chat 2でリンクされたアイテムの右クリックメニューに、Artisanの項目を追加します。</value>
+  </data>
+  <data name="IntegrationSimpleTweaks" xml:space="preserve">
+    <value>Artisanと競合する「Auto Focus Recipe Search」が有効になっている場合に警告します。</value>
+  </data>
+  <data name="HideSynthesisWindow" xml:space="preserve">
+    <value>ゲームの製作ウィンドウを隠す</value>
+  </data>
+  <data name="HideSynthesisWindowHelp" xml:space="preserve">
+    <value>製作中にゲームの製作ウィンドウとまとめて製作ウィンドウを非表示にします。同じ情報はArtisanのウィンドウに表示されます。</value>
+  </data>
+  <data name="SoundChime" xml:space="preserve">
+    <value>Artisanのチャイム</value>
+  </data>
+  <data name="SoundGameEffect" xml:space="preserve">
+    <value>ゲームの効果音</value>
+  </data>
+  <data name="SoundAudioFile" xml:space="preserve">
+    <value>音声ファイル</value>
+  </data>
+  <data name="PlaySound" xml:space="preserve">
+    <value>再生</value>
+  </data>
+  <data name="ChooseAudioFile" xml:space="preserve">
+    <value>音声ファイルを選択</value>
+  </data>
+  <data name="AudioFileNotFound" xml:space="preserve">
+    <value>ファイルが見つからないため、何も再生されません。</value>
+  </data>
+  <data name="SoundVolumeHelp" xml:space="preserve">
+    <value>Artisanのチャイムと音声ファイルの音量を設定します。ゲーム自体の音量は変わりません。ゲームの効果音はゲーム内の音量設定に従います。</value>
+  </data>
+  <data name="SoundFadeIn" xml:space="preserve">
+    <value>フェードイン</value>
+  </data>
+  <data name="SoundFadeOut" xml:space="preserve">
+    <value>フェードアウト</value>
+  </data>
+  <data name="SoundFadeHelp" xml:space="preserve">
+    <value>Artisanのチャイムと音声ファイルは最大5秒間再生されます。ここでは開始時のフェードインと終了時のフェードアウトの長さを設定します。0にするとフェードしません。</value>
+  </data>
+  <data name="SoundGameEffectHelp" xml:space="preserve">
+    <value>ゲームの効果音はゲーム自体の音声で再生されるため、マスターボリュームまたはシステム音がミュートか0のときは聞こえません。</value>
+  </data>
+  <data name="QuickSynthProgressOnlyRecipes" xml:space="preserve">
+    <value>工数のみソルバーしか使えないレシピを簡易製作</value>
+  </data>
+  <data name="QuickSynthProgressOnlyRecipesHelp" xml:space="preserve">
+    <value>品質が意味を持たない（HQなし・品質の要求なし）ため、{1}も{2}も使えず{3}しか合わないレシピを、簡易製作に設定していなくても製作リストと{0}で簡易製作します。一度も製作していないレシピは、まず一度通常製作します。</value>
   </data>
 </root>

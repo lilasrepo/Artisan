@@ -1,7 +1,7 @@
 ﻿using Artisan.CraftingLogic.CraftData;
 using Artisan.CraftingLogic.Solvers;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Colors;
@@ -17,7 +17,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Text.RegularExpressions;
 using static Artisan.CraftingLogic.Solvers.ExpertSolverSettings;
-using static Artisan.RawInformation.AddonExtensions;
+using static Artisan.GameData.AddonExtensions;
 
 namespace Artisan.UI;
 

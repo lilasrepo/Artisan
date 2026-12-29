@@ -1,9 +1,11 @@
-﻿using Artisan.Autocraft;
+﻿using Artisan.Retainers;
+using Artisan.Autocraft;
 using Artisan.CraftingLists;
+using Artisan.IPC;
 using Artisan.CraftingLogic;
-using Artisan.FCWorkshops;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
+using Artisan.GameInterop;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
@@ -485,6 +487,14 @@ namespace Artisan.UI
             return changed;
         }
 
+        /// <summary>Quick synth for recipes only Progress Only fits, shared by its settings card and the patch notes. True when it changed.</summary>
+        internal static bool DrawQuickSynthProgressOnlyRecipes(string id)
+        {
+            var changed = Widgets.ToggleSwitchLabeled($"{SettingsStrings.QuickSynthProgressOnlyRecipes}###{id}QuickSynthProgressOnly", ref P.Config.QuickSynthProgressOnlyRecipes);
+            ImGuiComponents.HelpMarker(string.Format(SettingsStrings.QuickSynthProgressOnlyRecipesHelp, CommonStrings.Endurance, SolversStrings.StandardRecipeSolver, SolversStrings.ExpertRecipeSolver, SolversStrings.ProgressOnlySolver));
+            return changed;
+        }
+
         /// <summary>The language choices, shared by their settings card and the patch notes. True when one changed.</summary>
         internal static bool DrawLanguages(string id)
         {
@@ -800,16 +810,9 @@ namespace Artisan.UI
                 Widgets.GroupLabel(SettingsStrings.Sounds);
                 ImGui.Indent();
 
-                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.PlaySoundAfterFinishingEndurance, ref P.Config.PlaySoundFinishEndurance);
-                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.PlaySoundAfterFinishingAList, ref P.Config.PlaySoundFinishList);
-                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.PlaySoundOnErrors, ref P.Config.PlaySoundError);
-
                 if (P.Config.PlaySoundFinishEndurance || P.Config.PlaySoundFinishList || P.Config.PlaySoundError)
-                {
-                    ImGui.PushItemWidth(250);
                     SettingsSearch.Row(SettingsStrings.Volume);
-                    changed |= ImGui.SliderFloat(SettingsStrings.Volume, ref P.Config.SoundVolume, 0f, 1f, "%.2f");
-                }
+                SoundPlayer.DrawSoundSettings("settings");
 
                 ImGui.Unindent();
                 Widgets.GroupLabel(SettingsStrings.Misc);
@@ -818,6 +821,8 @@ namespace Artisan.UI
                 // Lists and Repeat Crafting both quick synth, so it lives here rather than with either
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ProgressOnlyToUnlockQuickSynth, ref P.Config.ProgressOnlyToUnlockQuickSynth);
                 ImGuiComponents.HelpMarker(string.Format(SettingsStrings.ProgressOnlyToUnlockQuickSynthHelp, CommonStrings.Endurance, EnduranceStrings.UseQuickSynthesisWherePossible));
+
+                changed |= DrawQuickSynthProgressOnlyRecipes("settings");
 
                 ImGui.PushItemWidth(250);
                 changed |= DrawLanguages("settingsLanguage");
@@ -994,6 +999,9 @@ namespace Artisan.UI
                 Widgets.GroupLabel(CommonStrings.General);
                 ImGui.Indent();
 
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.HideSynthesisWindow, ref P.Config.HideSynthesisWindow);
+                ImGuiComponents.HelpMarker(SettingsStrings.HideSynthesisWindowHelp);
+
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableHighlightingBox, ref P.Config.DisableHighlightedAction);
                 ImGuiComponents.HelpMarker(SettingsStrings.ThisIsTheBoxThatHighlightsThe);
 
@@ -1148,12 +1156,6 @@ namespace Artisan.UI
                 }
 
                 ImGui.Unindent();
-                Widgets.GroupLabel(SettingsStrings.OtherPlugins);
-                ImGui.Indent();
-
-                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableAllaganToolsIntegrationWithCrafting, ref P.Config.DisableAllaganTools);
-
-                ImGui.Unindent();
                 Widgets.GroupLabel(SettingsStrings.SimulatorUI);
                 ImGuiComponents.HelpMarker(SettingsStrings.TheseSettingsApplyToArtisansSimulatorTab);
                 ImGui.Indent();
@@ -1187,6 +1189,9 @@ namespace Artisan.UI
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.SkipCraftingItemsYouAlreadyHaveEnough, ref P.Config.DefaultListSkip);
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.SetNewItemsAddedToListAs2, ref P.Config.DefaultListQuickSynth);
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.AutomaticallyAdjustAllSubCraftsAfterChanging, ref P.Config.DefaultAdjustQuantities);
+                changed |= Widgets.ToggleSwitchLabeled(ListsStrings.RemoveCraftedFromList, ref P.Config.DefaultListRemoveCrafted);
+                using (ImRaii.Disabled(!P.Config.DefaultListRemoveCrafted))
+                    changed |= Widgets.ToggleSwitchLabeled(ListsStrings.DeleteListWhenEmpty, ref P.Config.DefaultListDeleteWhenEmpty);
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ResetNumberOfTimesToAddAfter, ref P.Config.ResetTimesToAdd);
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ListProgressBarsFinishedOnly, ref P.Config.ListProgressBarsFinishedOnly);
 
@@ -1241,6 +1246,11 @@ namespace Artisan.UI
                 ImGui.Dummy(new Vector2(0, 10f));
             }
 
+            if (SettingsSearch.Section("settingsIntegrations", SettingsStrings.PluginIntegrations))
+            using (var settingsIntegrations = Widgets.CollapsibleCard("settingsIntegrations", FontAwesomeIcon.PuzzlePiece, SettingsStrings.PluginIntegrations, forceOpen: SettingsSearch.ForceOpen))
+            if (settingsIntegrations.Open)
+                changed |= DrawIntegrations();
+
             if (SettingsSearch.Section("settingsReset", SettingsStrings.ResetData))
             using (var settingsReset = Widgets.CollapsibleCard("settingsReset", FontAwesomeIcon.Undo, SettingsStrings.ResetData, forceOpen: SettingsSearch.ForceOpen))
             if (settingsReset.Open)
@@ -1250,6 +1260,87 @@ namespace Artisan.UI
             {
                 P.Config.Save();
             }
+        }
+
+        /// <summary>Every plugin Artisan works with: what it's for, whether it's there to be used, and a switch. True when one was flipped.</summary>
+        private static bool DrawIntegrations()
+        {
+            var changed = false;
+
+            ImGui.Dummy(new Vector2(0, 2f));
+            using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+                ImGui.TextWrapped(SettingsStrings.PluginIntegrationsHelp);
+
+            ImGui.Indent();
+            foreach (var (heading, plugins) in Integrations.Groups)
+            {
+                Widgets.GroupLabel(heading());
+                ImGui.Indent();
+                foreach (var plugin in plugins)
+                    changed |= DrawIntegration(plugin);
+                ImGui.Unindent();
+            }
+            ImGui.Unindent();
+            ImGui.Dummy(new Vector2(0, 10f));
+            return changed;
+        }
+
+        private static bool DrawIntegration(Integrations.Integration plugin)
+        {
+            var description = plugin.Description();
+            SettingsSearch.Row($"{plugin.Name} {description}");
+
+            var rowY = ImGui.GetCursorPosY();
+            var enabled = plugin.Enabled;
+            var changed = Widgets.ToggleSwitch($"###integration{plugin.Id}", ref enabled);
+            var indent = ImGui.GetItemRectSize().X + Theme.Px(Theme.Space.Sm);
+
+            ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+            ImGui.SetCursorPosY(rowY);
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextUnformatted(plugin.Name);
+            if (ImGui.IsItemClicked())
+            {
+                enabled = !enabled;
+                changed = true;
+            }
+            if (ImGui.IsItemHovered())
+                ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+
+            var (status, colour) = IntegrationStatus(plugin);
+            ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+            ImGui.SetCursorPosY(rowY + (ImGui.GetFrameHeight() - ImGui.GetTextLineHeight() - Theme.Px(4f)) / 2f);
+            Widgets.Badge(status, colour);
+
+            ImGui.SetCursorPosY(rowY + ImGui.GetFrameHeightWithSpacing());
+            ImGui.Indent(indent);
+            using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+                ImGui.TextWrapped(description);
+            ImGui.Unindent(indent);
+            ImGui.Spacing();
+
+            if (changed)
+                plugin.Enabled = enabled;
+            return changed;
+        }
+
+        private static (string Text, Vector4 Colour) IntegrationStatus(Integrations.Integration plugin)
+        {
+            if (plugin.State == Integrations.PluginState.NotInstalled)
+                return (SettingsStrings.IntegrationNotInstalled, Theme.TextMuted);
+            if (!plugin.Enabled)
+                return (SettingsStrings.IntegrationTurnedOff, Theme.TextMuted);
+            if (plugin.State == Integrations.PluginState.NotRunning)
+                return (SettingsStrings.IntegrationNotRunning, Theme.Warning);
+
+            // Only one of these two is used at a time
+            var other = plugin == Integrations.MogVault ? RetainerInfo.Provider.AllaganTools
+                : plugin == Integrations.AllaganTools ? RetainerInfo.Provider.MogVault
+                : RetainerInfo.Provider.None;
+            if (other != RetainerInfo.Provider.None && RetainerInfo.CurrentProvider == other)
+                return (SettingsStrings.IntegrationStandby, Theme.Info);
+
+            return (SettingsStrings.IntegrationReady, Theme.Success);
         }
 
         /// <summary>

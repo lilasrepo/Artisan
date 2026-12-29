@@ -174,7 +174,7 @@
     <value>補貨：{0}</value>
   </data>
   <data name="NativeInstallAllaganTools" xml:space="preserve">
-    <value>請安裝並啟用 Allagan Tools 以使用僱員補貨功能。</value>
+    <value>請安裝並啟用 Allagan Tools 或 MogVault 以使用僱員補貨功能。</value>
   </data>
   <data name="NativeRestock" xml:space="preserve">
     <value>補貨</value>
@@ -329,5 +329,8 @@
   </data>
   <data name="ExpectedCompletes" xml:space="preserve">
     <value>完成</value>
+  </data>
+  <data name="QuitSynthesis" xml:space="preserve">
+    <value>中止製作</value>
   </data>
 </root>

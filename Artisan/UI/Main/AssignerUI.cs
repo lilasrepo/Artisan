@@ -1,8 +1,8 @@
 ﻿using Artisan.CraftingLogic;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.ExcelServices;
@@ -145,7 +145,7 @@ namespace Artisan.UI
                     if (Notification)
                     {
                         P.TM.Enqueue(() => Notify.Success(string.Format(AssignerStrings.AssignedXX, rec.CraftType.Localized().Name, rec.ItemResult.Localized().Name)));
-                        P.TM.DelayNext(75);
+                        P.TM.EnqueueDelay(75);
                     }
                 }
                 P.Config.Save();

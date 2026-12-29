@@ -2,10 +2,11 @@
 using Artisan.CraftingLists;
 using Artisan.CraftingLogic;
 using Artisan.GameInterop.CSExt;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Dalamud.Game.ClientState.Conditions;
-using Dalamud.Hooking;
+using Dalamud.Game.Addon.Lifecycle;
+using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using ECommons;
 using ECommons.Automation;
 using ECommons.DalamudServices;
@@ -32,88 +33,78 @@ public unsafe static class PreCrafting
     public static int equipGearsetLoops = 0;
     public static int timeWasteLoops = 0;
 
-    private delegate void ClickSynthesisButton(void* thisPtr, AtkEventType eventType, int eventParam, AtkEvent* atkEvent, AtkEventData* atkEventData);
-    private static Hook<ClickSynthesisButton>? _clickButton;
+    private const int SynthesizeButton = 14;
+    private const int QuickSynthesisButton = 15;
+    private const int TrialSynthesisButton = 16;
+    private const int CosmicSynthesizeButton = 0;
 
-    private static Hook<AtkUnitBase.Delegates.FireCallback>? _gearsetCallback;
-
-    delegate nint AddonWKSRecipeNote_ReceiveEventDelegate(nint a1, ushort a2, uint a3, nint a4, nint a5);
-    private static Hook<AddonWKSRecipeNote_ReceiveEventDelegate>? _cosmicCallback;
+    // The addon ignores an event type with no meaning, which stops the game acting on a click Artisan has taken over.
+    private const AtkEventType IgnoredEventType = 0;
 
     public enum TaskResult { Done, Retry, Abort }
     public static List<(Func<TaskResult> task, TimeSpan retryDelay)> Tasks = new();
     private static DateTime _nextRetry;
 
-    private static bool ReloadedShitItself = false;
+    private static bool watchingGearsetPrompt;
 
     static PreCrafting()
     {
-        if (!ReloadedShitItself && Svc.ClientState.IsLoggedIn)
-        {
-            try
-            {
-                _clickButton ??= Svc.Hook.HookFromSignature<ClickSynthesisButton>("40 55 53 56 57 41 56 48 8D 6C 24 D1 48 81 EC C0 00 00 00", ClickSynthButtons);
-                _clickButton?.Enable();
-
-                _gearsetCallback ??= Svc.Hook.HookFromAddress<AtkUnitBase.Delegates.FireCallback>(AtkUnitBase.MemberFunctionPointers.FireCallback, CallbackDetour);
-
-                _cosmicCallback ??= Svc.Hook.HookFromSignature<AddonWKSRecipeNote_ReceiveEventDelegate>("4C 8B DC 49 89 6B 20 41 56 48 83 EC 60", ClickCosmicButton);
-                _cosmicCallback?.Enable();
-
-            }
-            catch (Exception)
-            {
-                ReloadedShitItself = true;
-                Svc.Framework.RunOnTick(() => DuoLog.Error(CraftingStrings.ArtisanHasFailedToInitialiseAMemory), TimeSpan.FromSeconds(3));
-            }
-        }
-    }
-
-    private static nint ClickCosmicButton(nint a1, ushort a2, uint a3, nint a4, nint a5)
-    {
         try
         {
-            if (a2 == 25 && a3 == 0)
-            {
-                StartCraftingFromSynth(14);
-                return 0;
-            }
+            Svc.AddonLifecycle.RegisterListener(AddonEvent.PreReceiveEvent, "RecipeNote", OnRecipeNoteEvent);
+            Svc.AddonLifecycle.RegisterListener(AddonEvent.PreReceiveEvent, "WKSRecipeNotebook", OnCosmicRecipeNoteEvent);
+            Svc.AddonLifecycle.RegisterListener(AddonEvent.PreReceiveEvent, "SelectYesno", OnSelectYesnoEvent);
         }
         catch (Exception ex)
         {
             ex.Log();
+            Svc.Framework.RunOnTick(() => DuoLog.Error(CraftingStrings.ArtisanHasFailedToInitialiseAMemory), TimeSpan.FromSeconds(3));
         }
-        return _cosmicCallback.Original(a1, a2, a3, a4, a5);
     }
 
-    private static bool CallbackDetour(AtkUnitBase* atkUnitBase, uint valueCount, AtkValue* atkValues, bool updateVisibility)
+    private static void OnRecipeNoteEvent(AddonEvent type, AddonArgs args)
     {
-        var name = atkUnitBase->NameString.TrimEnd();
-        if (name.Length >= 11 && name.Substring(0, 11) == "SelectYesno")
+        var click = (AddonReceiveEventArgs)args;
+        if ((AtkEventType)click.AtkEventType == AtkEventType.ButtonClick && click.EventParam is SynthesizeButton or QuickSynthesisButton or TrialSynthesisButton)
         {
-            var result = atkValues[0];
-            if (result.Int == 1)
-            {
-                Svc.Log.Debug($"Select no, clearing tasks");
-                Endurance.ToggleEndurance(false);
-                if (CraftingListUI.Processing)
-                {
-                    CraftingListFunctions.Paused = true;
-                }
-                Tasks.Clear();
-            }
-
-            _gearsetCallback.Disable();
-
+            click.AtkEventType = (byte)IgnoredEventType;
+            StartCraftingFromSynth(click.EventParam);
         }
-        return _gearsetCallback.Original(atkUnitBase, valueCount, atkValues, updateVisibility);
+    }
+
+    private static void OnCosmicRecipeNoteEvent(AddonEvent type, AddonArgs args)
+    {
+        var click = (AddonReceiveEventArgs)args;
+        if ((AtkEventType)click.AtkEventType == AtkEventType.ButtonClick && click.EventParam == CosmicSynthesizeButton)
+        {
+            click.AtkEventType = (byte)IgnoredEventType;
+            StartCraftingFromSynth(SynthesizeButton);
+        }
+    }
+
+    private static void OnSelectYesnoEvent(AddonEvent type, AddonArgs args)
+    {
+        var click = (AddonReceiveEventArgs)args;
+        if (!watchingGearsetPrompt || (AtkEventType)click.AtkEventType != AtkEventType.ButtonClick)
+            return;
+
+        watchingGearsetPrompt = false;
+        var noButtonEvent = (AtkEvent*)((AddonSelectYesno*)args.Addon.Address)->NoButton->AtkComponentBase.OwnerNode->AtkResNode.AtkEventManager.Event;
+        if (noButtonEvent != null && click.EventParam == noButtonEvent->Param)
+        {
+            Svc.Log.Debug($"Select no, clearing tasks");
+            Endurance.ToggleEndurance(false);
+            if (CraftingListUI.Processing)
+            {
+                CraftingListFunctions.Paused = true;
+            }
+            Tasks.Clear();
+        }
     }
 
     public static void Dispose()
     {
-        _clickButton?.Dispose();
-        _gearsetCallback?.Dispose();
-        _cosmicCallback?.Dispose();
+        Svc.AddonLifecycle.UnregisterListener(OnRecipeNoteEvent, OnCosmicRecipeNoteEvent, OnSelectYesnoEvent);
     }
 
     public static void Update()
@@ -397,7 +388,7 @@ public unsafe static class PreCrafting
                     else
                     {
                         equipGearsetLoops++;
-                        _gearsetCallback?.Enable();
+                        watchingGearsetPrompt = true;
                         var r = gearsets->EquipGearset(gs.Id);
                         return r < 0 ? TaskResult.Abort : TaskResult.Retry;
                     }
@@ -622,25 +613,12 @@ public unsafe static class PreCrafting
            || Svc.Condition[ConditionFlag.OccupiedSummoningBell];
     }
 
-    private static void ClickSynthButtons(void* thisPtr, AtkEventType eventType, int eventParam, AtkEvent* atkEvent, AtkEventData* atkEventData)
-    {
-        if (eventType == AtkEventType.ButtonClick && eventParam is 14 or 15 or 16)
-        {
-            StartCraftingFromSynth(eventParam);
-        }
-        else
-        {
-            _clickButton?.OriginalDisposeSafe(thisPtr, eventType, eventParam, atkEvent, atkEventData);
-        }
-
-    }
-
     private static void StartCraftingFromSynth(int eventParam)
     {
         var re = Operations.GetSelectedRecipeEntry();
         var recipe = re != null ? LuminaSheets.Sheet<Recipe>()?.GetRow(re->RecipeId) : null;
         if (recipe != null)
-            StartCrafting(recipe.Value, eventParam is 14 ? CraftType.Normal : eventParam is 15 ? CraftType.Quick : CraftType.Trial);
+            StartCrafting(recipe.Value, eventParam is SynthesizeButton ? CraftType.Normal : eventParam is QuickSynthesisButton ? CraftType.Quick : CraftType.Trial);
         else
             DuoLog.Error(CraftingStrings.SomehowRecipeIsNullPleaseReportThis);
     }

@@ -1,4 +1,4 @@
-﻿using Artisan.RawInformation.Character;
+﻿using Artisan.GameData.Character;
 using ECommons.DalamudServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI;

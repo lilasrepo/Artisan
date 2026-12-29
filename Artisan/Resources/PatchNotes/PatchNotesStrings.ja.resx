@@ -226,4 +226,46 @@
   <data name="V503SendTo" xml:space="preserve">
     <value>リストの{0}タブで、素材を他のプラグインに送るボタンを「{1}」メニューにまとめました。各見出しに1つと、リスト全体用に1つあります。2つのエクスポートボタンも、1つの「{2}」メニューになりました。</value>
   </data>
+  <data name="V504MogVault" xml:space="preserve">
+    <value>リテイナーの所持品を、Allagan Toolsの代わりにMogVaultからも取得できるようになりました。リテイナー機能はすべて、どちらのプラグインでも使えます。両方ある場合は、{0} &gt; {1}でMogVaultをオフにしない限り、MogVaultを使用します。</value>
+  </data>
+  <data name="V504ResetRecipeConfigs" xml:space="preserve">
+    <value>{0} &gt; {1}に「{2}」ボタンを追加しました。すべてのレシピに保存されたソルバー、消耗品、高難度設定を削除します。Artisanの設定ファイルが大幅に小さくなることもあります。元に戻すことはできません。</value>
+  </data>
+  <data name="V504FeeshDisabled" xml:space="preserve">
+    <value>{0}との連携は、指パッチンでひとまず消えてしまいました。WahToolsで他のプラグインとの連携方法が変わったためですが、ご安心ください。『アベンジャーズ/ドゥームズデイ』で帰ってきます（もしくは、Artisanに必要な機能がWahToolsに再び追加されしだい。早いほうで）。</value>
+  </data>
+  <data name="V505FeeshRestored" xml:space="preserve">
+    <value>{0}との連携が、指パッチンで戻ってきました。最新のWahToolsで再び使えます。</value>
+  </data>
+  <data name="V505ListIpc" xml:space="preserve">
+    <value>新しいIPCにより、他のプラグインから製作リストを作成・管理できるようになりました：Artisan.CreateList、Artisan.ImportList（リストのエクスポート文字列を受け取ります）、Artisan.OpenList、Artisan.DeleteList。</value>
+  </data>
+  <data name="V505RemoveCraftedItems" xml:space="preserve">
+    <value>新しいリスト設定「{0}」：完了した製作がリストから外れ、残りの製作だけが表示されます。「{1}」もオンにすると、すべて製作し終えた時点でリストが削除されます。下のスイッチは新しいリストの初期設定のみを変更します。既存のリストはそれぞれの設定を保持し、各リストの設定で変更できます。</value>
+  </data>
+  <data name="V505HideCraftingWindows" xml:space="preserve">
+    <value>{1} &gt; {2}に新しい設定「{0}」を追加しました。製作中にゲームの製作ウィンドウとまとめて製作ウィンドウを非表示にします。同じ情報はArtisanのウィンドウに表示されます。</value>
+  </data>
+  <data name="V505MappingTheRealm" xml:space="preserve">
+    <value>{0}が呼び鈴に対応しました。リテイナーから補充するとき、見える範囲の呼び鈴まで移動できます。{1}も導入している場合は{0}が優先されます。「白銀のワンダラー」の開始までに、{1}から{0}へ切り替えてください。</value>
+  </data>
+  <data name="V506RepeatStatus" xml:space="preserve">
+    <value>「{0}」の実行中、そのページに進捗、HQや失敗の数、経過時間、残りのおおよその時間が表示されるようになりました。</value>
+  </data>
+  <data name="V506RepeatStopConditions" xml:space="preserve">
+    <value>「{0}」に新しい停止条件が加わりました。アイテムを指定数所持したとき、または制限時間が来たときに停止できます。{0} &gt; {1} にあります。</value>
+  </data>
+  <data name="V506RepeatFinishCommand" xml:space="preserve">
+    <value>「{0}」が完了時にコマンドを実行できるようになりました（/echo や他のプラグインのコマンドなど）。{0} &gt; {1} にあります。</value>
+  </data>
+  <data name="V506RepeatSettingsTogether" xml:space="preserve">
+    <value>「{0}」に関わる設定（完了時の効果音、修理できないときの停止、コンテンツファインダーでの停止）が、そのページにもまとめて表示されるようになりました。{1}にも引き続きあります。</value>
+  </data>
+  <data name="V506Sounds" xml:space="preserve">
+    <value>サウンドを作り直しました。再生中にゲーム自体の音量が下がらなくなりました。それぞれのサウンド（{0}の完了、リストの完了、エラー）に、Artisanのチャイム、ゲームの効果音、自分の音声ファイルを選べるようになり、設定中に再生ボタンで試聴できます。チャイムと音声ファイルは最大5秒間再生され、フェードインとフェードアウトの長さを設定できます。{1} &gt; {2} &gt; {3} にあります。</value>
+  </data>
+  <data name="V506QuickSynthProgressOnly" xml:space="preserve">
+    <value>{0} &gt; {1} &gt; {2}に新しい設定「{3}」を追加：品質が意味を持たず工数のみソルバーしか合わないレシピを、簡易製作に設定していなくても製作リストと{4}で簡易製作します。</value>
+  </data>
 </root>

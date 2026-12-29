@@ -1,8 +1,8 @@
 ﻿using Artisan.Autocraft;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Artisan.UI;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
@@ -183,10 +183,11 @@ public class RecipeConfig
             Widgets.GroupLabel(text);
     }
 
-    /// <summary>A line of text across the window: centred as it is, or wrapped to the window's width in compact mode so it can't widen it.</summary>
-    private static void CentredOrWrapped(Vector4? colour, string text)
+    /// <summary>Text across the window, never widening it: centred, or wrapped if it's too long or in compact mode.</summary>
+    internal static void CentredOrWrapped(Vector4? colour, string text)
     {
-        if (compact)
+        using var widthless = Widgets.Widthless();
+        if (compact || ImGui.CalcTextSize(text).X > ImGui.GetContentRegionAvail().X)
         {
             if (colour is { } c) ImGui.PushStyleColor(ImGuiCol.Text, c);
             ImGui.TextWrapped(text);
@@ -578,7 +579,7 @@ public class RecipeConfig
         }
 
         if (ConsumableChecker.SkippingConsumablesByConfig(craft.Recipe))
-            ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudRed), SolversStrings.ConsumablesWillNotBeUsedDueTo);
+            CentredOrWrapped(Theme.Readable(ImGuiColors.DalamudRed), SolversStrings.ConsumablesWillNotBeUsedDueTo);
     }
 
     public unsafe void DrawSimulator(CraftState craft)

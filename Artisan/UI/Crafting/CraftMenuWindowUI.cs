@@ -4,8 +4,8 @@ using Artisan.CraftingLogic;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
 using Artisan.IPC;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
@@ -142,7 +142,8 @@ namespace Artisan.UI
 
                 if (!CraftingListFunctions.HasItemsForRecipe(Endurance.RecipeID) && !Endurance.Enable)
                 {
-                    ImGuiEx.Text(Theme.Warning, string.Format(CraftingStrings.MissingIngredientsList, string.Join("\r\n- ", PreCrafting.MissingIngredients(recipe))));
+                    using (Widgets.Widthless())
+                        ImGuiEx.TextWrapped(Theme.Warning, string.Format(CraftingStrings.MissingIngredientsList, string.Join("\r\n- ", PreCrafting.MissingIngredients(recipe))));
                 }
 
                 ExpertProfile profile = CraftingProcessor.GetExpertProfileForRecipe(config);
@@ -160,7 +161,8 @@ namespace Artisan.UI
 
                     if (expCfg.OverrideCosmicRecipeSettings && SolverIs(config, "expert"))
                     {
-                        ImGui.TextWrapped(CraftingStrings.TheseSettingsAreOverriddenByYourCurrent);
+                        using (Widgets.Widthless())
+                            ImGui.TextWrapped(CraftingStrings.TheseSettingsAreOverriddenByYourCurrent);
                         ImGui.BeginDisabled();
                     }
 
@@ -253,7 +255,8 @@ namespace Artisan.UI
                         ImGui.PushItemWidth(100);
                         if (expCfg.OverrideCosmicRecipeSettings && SolverIs(config, "expert"))
                         {
-                            ImGui.TextWrapped(CraftingStrings.ThisSettingIsOverriddenByYourCurrent);
+                            using (Widgets.Widthless())
+                                ImGui.TextWrapped(CraftingStrings.ThisSettingIsOverriddenByYourCurrent);
                             ImGui.BeginDisabled();
                         }
                         if (ExpertSettingsUI.SliderIntWithIcons("MaxSteadyUses", ref maxSteady, 0, 2, CraftingStrings.ExMaxSSteadyHandUses))
@@ -270,7 +273,8 @@ namespace Artisan.UI
                     }
                     else if (config.SolverIsRaph || config.SolverIsStandard)
                     {
-                        ImGui.TextWrapped(string.Format(CraftingStrings.ThisMissionSupportsXToConfigureIts, Skills.SteadyHand.NameOfAction()));
+                        using (Widgets.Widthless())
+                            ImGui.TextWrapped(string.Format(CraftingStrings.ThisMissionSupportsXToConfigureIts, Skills.SteadyHand.NameOfAction()));
                     }
                 }
 
@@ -278,7 +282,8 @@ namespace Artisan.UI
 
                 if (SimpleTweaks.IsFocusTweakEnabled())
                 {
-                    ImGuiEx.TextWrapped(Theme.Danger, string.Format(CraftingStrings.WarningYouHaveTheAutoFocusRecipe));
+                    using (Widgets.Widthless())
+                        ImGuiEx.TextWrapped(Theme.Danger, string.Format(CraftingStrings.WarningYouHaveTheAutoFocusRecipe));
                 }
 
                 if (Endurance.RecipeID == 0)

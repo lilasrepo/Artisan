@@ -1,7 +1,7 @@
 using Artisan.CraftingLists;
 using Artisan.GameInterop;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Artisan.UI;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons;

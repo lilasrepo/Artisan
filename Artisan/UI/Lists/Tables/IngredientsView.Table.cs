@@ -1,6 +1,7 @@
+using Artisan.Retainers;
 using Artisan.CraftingLists;
 using Artisan.IPC;
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
@@ -17,7 +18,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace Artisan.UI.Tables
+namespace Artisan.UI
 {
     /// <summary>
     ///     The classic ingredients table: one row per ingredient, with sortable, hideable, reorderable
@@ -120,7 +121,7 @@ namespace Artisan.UI.Tables
                 },
             };
 
-            if (RetainerInfo.ATools)
+            if (RetainerInfo.Available)
             {
                 columns.Add(new()
                 {
@@ -639,7 +640,7 @@ namespace Artisan.UI.Tables
 
             Inline(ToggleWidth(ListsStrings.OnlyShowHQCrafts) + ImGui.GetFrameHeight());
             Widgets.ToggleSwitchLabeled(ListsStrings.OnlyShowHQCrafts, ref hqOnly);
-            ImGuiComponents.HelpMarker(RetainerInfo.ATools ? ListsStrings.HQCountsInventoryAndRetainerHelp : ListsStrings.HQCountsInventoryOnlyHelp);
+            ImGuiComponents.HelpMarker(RetainerInfo.Available ? ListsStrings.HQCountsInventoryAndRetainerHelp : ListsStrings.HQCountsInventoryOnlyHelp);
 
             Inline(ToggleWidth(ListsStrings.EnableColourValidation));
             if (Widgets.ToggleSwitchLabeled(ListsStrings.EnableColourValidation, ref P.Config.DefaultColourValidation))
@@ -651,12 +652,8 @@ namespace Artisan.UI.Tables
             // Rows aren't otherwise refreshed in table view
             if (Knightshopper.CanImport)
                 RefreshRows(hqOnly);
-            var sends = SendActions(null);
-            if (sends.Count > 0)
-            {
-                Inline(ImGuiHelpers.GetButtonSize(ListsStrings.SendTo).X);
-                DrawActionMenu(ListsStrings.SendTo, "sendAll", sends);
-            }
+            Inline(ImGuiHelpers.GetButtonSize(ListsStrings.SendTo).X);
+            DrawActionMenu(ListsStrings.SendTo, "sendAll", SendActions(null));
 
             Inline(ImGuiHelpers.GetButtonSize(ListsStrings.NeedHelp).X);
             if (ImGui.Button(ListsStrings.NeedHelp))
@@ -667,7 +664,7 @@ namespace Artisan.UI.Tables
                 return;
 
             LegendRow(CoverColour(Cover.Inventory), list.SkipIfEnough && list.SkipLiteral ? ListsStrings.LegendInventoryHasAllRequiredItems : ListsStrings.LegendInventoryHasAllOrNotRequired);
-            if (RetainerInfo.ATools)
+            if (RetainerInfo.Available)
                 LegendRow(CoverColour(Cover.Retainers), ListsStrings.CombinationOfRetainerInventoryHasAllRequired);
             LegendRow(CoverColour(Cover.Craftable), ListsStrings.CombinationOfInventoryCraftableHasAllRequired);
         }

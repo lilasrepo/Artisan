@@ -1,5 +1,5 @@
 using Artisan.Autocraft;
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Dalamud.Game;
 using ECommons.DalamudServices;
 using System;

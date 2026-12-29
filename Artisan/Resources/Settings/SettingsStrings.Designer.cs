@@ -232,15 +232,6 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Disable Allagan Tools integration with crafting lists.
-        /// </summary>
-        internal static string DisableAllaganToolsIntegrationWithCrafting {
-            get {
-                return ResourceManager.GetString("DisableAllaganToolsIntegrationWithCrafting", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Disable auto-equipping required items for special recipes.
         /// </summary>
         internal static string DisableAutoEquippingRequiredItemsForSpecial {
@@ -520,6 +511,24 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hide the game&apos;s crafting windows.
+        /// </summary>
+        internal static string HideSynthesisWindow {
+            get {
+                return ResourceManager.GetString("HideSynthesisWindow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hides the game&apos;s own synthesis and quick synthesis windows while you craft. Artisan&apos;s windows already show the same information..
+        /// </summary>
+        internal static string HideSynthesisWindowHelp {
+            get {
+                return ResourceManager.GetString("HideSynthesisWindowHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Highlight animation intensity.
         /// </summary>
         internal static string HighlightIntensity {
@@ -588,6 +597,213 @@ namespace Artisan.Resources.Settings {
         internal static string InOrderToUseArtisansManualRecommendation {
             get {
                 return ResourceManager.GetString("InOrderToUseArtisansManualRecommendation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keeps AutoRetainer from getting in the way while Artisan restocks from your retainers..
+        /// </summary>
+        internal static string IntegrationAutoRetainer {
+            get {
+                return ResourceManager.GetString("IntegrationAutoRetainer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adds Artisan&apos;s options to the right-click menu of items linked in Chat 2..
+        /// </summary>
+        internal static string IntegrationChatTwo {
+            get {
+                return ResourceManager.GetString("IntegrationChatTwo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Catches the fish your list needs..
+        /// </summary>
+        internal static string IntegrationFeesh {
+            get {
+                return ResourceManager.GetString("IntegrationFeesh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Takes you to where an ingredient is gathered or caught, from its right-click menu..
+        /// </summary>
+        internal static string IntegrationGatherbuddy {
+            get {
+                return ResourceManager.GetString("IntegrationGatherbuddy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gathers ingredients for you, or adds them to its gather list..
+        /// </summary>
+        internal static string IntegrationGatherChill {
+            get {
+                return ResourceManager.GetString("IntegrationGatherChill", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows where vendors sell an ingredient. Artisan has its own list of them too..
+        /// </summary>
+        internal static string IntegrationItemVendorLocation {
+            get {
+                return ResourceManager.GetString("IntegrationItemVendorLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Buys ingredients from vendors, or adds them to one of its shopping lists..
+        /// </summary>
+        internal static string IntegrationKnightshopper {
+            get {
+                return ResourceManager.GetString("IntegrationKnightshopper", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Takes you to the market board on the world where an ingredient is cheapest. Needs &quot;{0}&quot; to be on..
+        /// </summary>
+        internal static string IntegrationLifestream {
+            get {
+                return ResourceManager.GetString("IntegrationLifestream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Looks up an ingredient&apos;s market board prices..
+        /// </summary>
+        internal static string IntegrationMarketBoard {
+            get {
+                return ResourceManager.GetString("IntegrationMarketBoard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Looks up which monsters drop an ingredient. Artisan has its own list of them too..
+        /// </summary>
+        internal static string IntegrationMonsterLootHunter {
+            get {
+                return ResourceManager.GetString("IntegrationMonsterLootHunter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not installed.
+        /// </summary>
+        internal static string IntegrationNotInstalled {
+            get {
+                return ResourceManager.GetString("IntegrationNotInstalled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not enabled.
+        /// </summary>
+        internal static string IntegrationNotRunning {
+            get {
+                return ResourceManager.GetString("IntegrationNotRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ready.
+        /// </summary>
+        internal static string IntegrationReady {
+            get {
+                return ResourceManager.GetString("IntegrationReady", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tells Artisan what your retainers hold, for retainer counts and restocking. If you have both MogVault and Allagan Tools, MogVault is used..
+        /// </summary>
+        internal static string IntegrationRetainerItems {
+            get {
+                return ResourceManager.GetString("IntegrationRetainerItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gathering and hunting.
+        /// </summary>
+        internal static string IntegrationsGathering {
+            get {
+                return ResourceManager.GetString("IntegrationsGathering", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warns you if its &quot;Auto Focus Recipe Search&quot; tweak is on, as it clashes with Artisan..
+        /// </summary>
+        internal static string IntegrationSimpleTweaks {
+            get {
+                return ResourceManager.GetString("IntegrationSimpleTweaks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retainers.
+        /// </summary>
+        internal static string IntegrationsRetainers {
+            get {
+                return ResourceManager.GetString("IntegrationsRetainers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shopping.
+        /// </summary>
+        internal static string IntegrationsShopping {
+            get {
+                return ResourceManager.GetString("IntegrationsShopping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standby.
+        /// </summary>
+        internal static string IntegrationStandby {
+            get {
+                return ResourceManager.GetString("IntegrationStandby", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Off.
+        /// </summary>
+        internal static string IntegrationTurnedOff {
+            get {
+                return ResourceManager.GetString("IntegrationTurnedOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Walks you to a summoning bell in sight when you restock from retainers. Used ahead of vnavmesh when both are installed..
+        /// </summary>
+        internal static string IntegrationMappingTheRealm {
+            get {
+                return ResourceManager.GetString("IntegrationMappingTheRealm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Walks you to a summoning bell in sight when you restock from retainers..
+        /// </summary>
+        internal static string IntegrationVNavmesh {
+            get {
+                return ResourceManager.GetString("IntegrationVNavmesh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pauses Yes Already while Artisan is at a summoning bell, so it doesn&apos;t answer prompts meant for Artisan..
+        /// </summary>
+        internal static string IntegrationYesAlready {
+            get {
+                return ResourceManager.GetString("IntegrationYesAlready", resourceCulture);
             }
         }
         
@@ -772,15 +988,6 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Other Plugins.
-        /// </summary>
-        internal static string OtherPlugins {
-            get {
-                return ResourceManager.GetString("OtherPlugins", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Pause lists if unable to repair.
         /// </summary>
         internal static string PauseListsIfUnableToRepair {
@@ -813,6 +1020,24 @@ namespace Artisan.Resources.Settings {
         internal static string PlaySoundOnErrors {
             get {
                 return ResourceManager.GetString("PlaySoundOnErrors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plugin Integrations.
+        /// </summary>
+        internal static string PluginIntegrations {
+            get {
+                return ResourceManager.GetString("PluginIntegrations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The other plugins Artisan can work with. Turn one off to have Artisan ignore it, even when it&apos;s installed..
+        /// </summary>
+        internal static string PluginIntegrationsHelp {
+            get {
+                return ResourceManager.GetString("PluginIntegrationsHelp", resourceCulture);
             }
         }
         
@@ -1489,6 +1714,123 @@ namespace Artisan.Resources.Settings {
         internal static string XBreakpointForCollectables {
             get {
                 return ResourceManager.GetString("XBreakpointForCollectables", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Artisan chime.
+        /// </summary>
+        internal static string SoundChime {
+            get {
+                return ResourceManager.GetString("SoundChime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game sound effect.
+        /// </summary>
+        internal static string SoundGameEffect {
+            get {
+                return ResourceManager.GetString("SoundGameEffect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Audio file.
+        /// </summary>
+        internal static string SoundAudioFile {
+            get {
+                return ResourceManager.GetString("SoundAudioFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play.
+        /// </summary>
+        internal static string PlaySound {
+            get {
+                return ResourceManager.GetString("PlaySound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose an audio file.
+        /// </summary>
+        internal static string ChooseAudioFile {
+            get {
+                return ResourceManager.GetString("ChooseAudioFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That file can't be found, so nothing will play..
+        /// </summary>
+        internal static string AudioFileNotFound {
+            get {
+                return ResourceManager.GetString("AudioFileNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sets the volume of the Artisan chime and audio files, without changing the game's own volume. Game sound effects follow your in-game volume settings instead..
+        /// </summary>
+        internal static string SoundVolumeHelp {
+            get {
+                return ResourceManager.GetString("SoundVolumeHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fade in.
+        /// </summary>
+        internal static string SoundFadeIn {
+            get {
+                return ResourceManager.GetString("SoundFadeIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fade out.
+        /// </summary>
+        internal static string SoundFadeOut {
+            get {
+                return ResourceManager.GetString("SoundFadeOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The chime and audio files play for at most 5 seconds. These set how long they take to fade in at the start and out at the end; 0 turns a fade off..
+        /// </summary>
+        internal static string SoundFadeHelp {
+            get {
+                return ResourceManager.GetString("SoundFadeHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game sound effects play through the game's own audio, so they can't be heard while Master Volume or System Sounds is muted or at 0..
+        /// </summary>
+        internal static string SoundGameEffectHelp {
+            get {
+                return ResourceManager.GetString("SoundGameEffectHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quick synth recipes that only suit Progress Only.
+        /// </summary>
+        internal static string QuickSynthProgressOnlyRecipes {
+            get {
+                return ResourceManager.GetString("QuickSynthProgressOnlyRecipes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recipes where quality can't matter (no HQ and no quality needed), so neither the {1} nor the {2} can be used and only the {3} fits, are quick synthesised in crafting lists and {0}, even when they aren't set to quick synth. A recipe that has never been crafted is crafted normally once first..
+        /// </summary>
+        internal static string QuickSynthProgressOnlyRecipesHelp {
+            get {
+                return ResourceManager.GetString("QuickSynthProgressOnlyRecipesHelp", resourceCulture);
             }
         }
     }

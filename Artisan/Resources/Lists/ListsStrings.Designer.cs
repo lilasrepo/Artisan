@@ -313,6 +313,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You&apos;re not close enough to a summoning bell to restock. Head to the nearest one with MappingTheRealm and restock?.
+        /// </summary>
+        internal static string BellPromptTextNearestAnywhere {
+            get {
+                return ResourceManager.GetString("BellPromptTextNearestAnywhere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Summoning bell.
         /// </summary>
         internal static string BellPromptTitle {
@@ -561,6 +570,24 @@ namespace Artisan.Resources.Lists {
         internal static string DeleteListHoldCtrl {
             get {
                 return ResourceManager.GetString("DeleteListHoldCtrl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the list once it&apos;s empty.
+        /// </summary>
+        internal static string DeleteListWhenEmpty {
+            get {
+                return ResourceManager.GetString("DeleteListWhenEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When the last item is crafted and taken off the list, the list is deleted. Needs &quot;Remove items from the list as they&apos;re crafted&quot;..
+        /// </summary>
+        internal static string DeleteListWhenEmptyHelp {
+            get {
+                return ResourceManager.GetString("DeleteListWhenEmptyHelp", resourceCulture);
             }
         }
         
@@ -1006,6 +1033,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Go there.
+        /// </summary>
+        internal static string GoThere {
+            get {
+                return ResourceManager.GetString("GoThere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Grown from.
         /// </summary>
         internal static string GrownFrom {
@@ -1048,6 +1084,15 @@ namespace Artisan.Resources.Lists {
         internal static string HaveEnoughWillSkip {
             get {
                 return ResourceManager.GetString("HaveEnoughWillSkip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Heading to the nearest summoning bell....
+        /// </summary>
+        internal static string HeadingToNearestBell {
+            get {
+                return ResourceManager.GetString("HeadingToNearestBell", resourceCulture);
             }
         }
         
@@ -1192,6 +1237,24 @@ namespace Artisan.Resources.Lists {
         internal static string ItemName {
             get {
                 return ResourceManager.GetString("ItemName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep its settings.
+        /// </summary>
+        internal static string KeepListSettings {
+            get {
+                return ResourceManager.GetString("KeepListSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; has its own settings. Keep them, or use your default list settings?.
+        /// </summary>
+        internal static string KeepListSettingsQuestion {
+            get {
+                return ResourceManager.GetString("KeepListSettingsQuestion", resourceCulture);
             }
         }
         
@@ -1358,7 +1421,7 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Loading monster locations….
+        ///   Looks up a localized string similar to Loading monster locations....
         /// </summary>
         internal static string LoadingMonsterLocations {
             get {
@@ -1673,7 +1736,7 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please enable Allagan Tools for retainer features..
+        ///   Looks up a localized string similar to Please enable Allagan Tools or MogVault for retainer features..
         /// </summary>
         internal static string PleaseEnableAllaganToolsForRetainerFeatures {
             get {
@@ -1682,7 +1745,7 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please install Allagan Tools for retainer features..
+        ///   Looks up a localized string similar to Please install Allagan Tools or MogVault for retainer features..
         /// </summary>
         internal static string PleaseInstallAllaganToolsForRetainerFeatures {
             get {
@@ -1912,6 +1975,24 @@ namespace Artisan.Resources.Lists {
         internal static string RemainingNeeded {
             get {
                 return ResourceManager.GetString("RemainingNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove items from the list as they&apos;re crafted.
+        /// </summary>
+        internal static string RemoveCraftedFromList {
+            get {
+                return ResourceManager.GetString("RemoveCraftedFromList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Each finished craft lowers that recipe&apos;s amount by one, and a recipe is taken off the list when it reaches zero. Crafts that are skipped, failed or cancelled stay on the list..
+        /// </summary>
+        internal static string RemoveCraftedFromListHelp {
+            get {
+                return ResourceManager.GetString("RemoveCraftedFromListHelp", resourceCulture);
             }
         }
         
@@ -2177,6 +2258,51 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Your version of {0} is too old for this. Update it to use this..
+        /// </summary>
+        internal static string SendToNeedsUpdate {
+            get {
+                return ResourceManager.GetString("SendToNeedsUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing you still need here is sold by a vendor..
+        /// </summary>
+        internal static string SendToNothingFromVendors {
+            get {
+                return ResourceManager.GetString("SendToNothingFromVendors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} isn&apos;t installed..
+        /// </summary>
+        internal static string SendToNotInstalled {
+            get {
+                return ResourceManager.GetString("SendToNotInstalled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is installed but not enabled. Enable it in the plugin installer..
+        /// </summary>
+        internal static string SendToNotRunning {
+            get {
+                return ResourceManager.GetString("SendToNotRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is turned off in Artisan. Turn it back on in {1}, in the settings..
+        /// </summary>
+        internal static string SendToTurnedOff {
+            get {
+                return ResourceManager.GetString("SendToTurnedOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sent {0} items to Gather &amp; Chill..
         /// </summary>
         internal static string SentXItemsToGatherChill {
@@ -2200,6 +2326,15 @@ namespace Artisan.Resources.Lists {
         internal static string SettingsAddingRecipes {
             get {
                 return ResourceManager.GetString("SettingsAddingRecipes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Progress.
+        /// </summary>
+        internal static string SettingsProgress {
+            get {
+                return ResourceManager.GetString("SettingsProgress", resourceCulture);
             }
         }
         
@@ -2474,6 +2609,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Stop after this craft.
+        /// </summary>
+        internal static string StopAfterThisCraft {
+            get {
+                return ResourceManager.GetString("StopAfterThisCraft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Stop Feesh.
         /// </summary>
         internal static string StopFeesh {
@@ -2497,6 +2641,15 @@ namespace Artisan.Resources.Lists {
         internal static string StopKnightshopper {
             get {
                 return ResourceManager.GetString("StopKnightshopper", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopping once this craft finishes....
+        /// </summary>
+        internal static string StoppingAfterThisCraft {
+            get {
+                return ResourceManager.GetString("StoppingAfterThisCraft", resourceCulture);
             }
         }
         
@@ -2680,6 +2833,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Use my defaults.
+        /// </summary>
+        internal static string UseDefaultListSettings {
+            get {
+                return ResourceManager.GetString("UseDefaultListSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Used in:
         ///{0}.
         /// </summary>
@@ -2814,7 +2976,7 @@ namespace Artisan.Resources.Lists {
         
         /// <summary>
         ///   Looks up a localized string similar to You can extend the functionality of the table by installing the following plugins:
-        ///- Allagan Tools (Enables all retainer features)
+        ///- Allagan Tools or MogVault (Enables all retainer features)
         ///- Item Vendor Lookup
         ///- Gatherbuddy
         ///- Gather &amp; Chill (Gather items or add them to its gather list)
@@ -2838,11 +3000,11 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You have turned off Allagan Tools integration..
+        ///   Looks up a localized string similar to You have turned off {0} integration..
         /// </summary>
-        internal static string YouHaveTurnedOffAllaganToolsIntegration {
+        internal static string YouHaveTurnedOffXIntegration {
             get {
-                return ResourceManager.GetString("YouHaveTurnedOffAllaganToolsIntegration", resourceCulture);
+                return ResourceManager.GetString("YouHaveTurnedOffXIntegration", resourceCulture);
             }
         }
     }

@@ -1,5 +1,6 @@
+using Artisan.Retainers;
 using Artisan.IPC;
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
@@ -81,7 +82,7 @@ namespace Artisan.UI
         {
             countedAt = Environment.TickCount64;
             var inventory = InventoryManager.Instance();
-            var retainers = RetainerInfo.ATools;
+            var retainers = RetainerInfo.Available;
             foreach (var listing in listings)
             {
                 var id = listing.Item.RowId;
@@ -173,7 +174,7 @@ namespace Artisan.UI
             ImGui.TableNextColumn();
             ImGui.SetCursorPosY(ImGui.GetCursorPosY() + Theme.Px(2f) + (iconSize - lineHeight) / 2f);
             HeldCount(FontAwesomeIcon.ShoppingBag, listing.Inventory, CommonStrings.Inventory, Theme.Success);
-            if (RetainerInfo.ATools)
+            if (RetainerInfo.Available)
             {
                 ImGui.SameLine(0, Theme.Px(Theme.Space.Md));
                 HeldCount(FontAwesomeIcon.ConciergeBell, listing.Retainers, CommonStrings.Retainers, Theme.Warning);

@@ -130,4 +130,61 @@
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>제작을 취소했습니다. 반복 제작을 끕니다.</value>
   </data>
+  <data name="WhenToStop" xml:space="preserve">
+    <value>중지 조건</value>
+  </data>
+  <data name="WhenFinished" xml:space="preserve">
+    <value>완료 시</value>
+  </data>
+  <data name="StopAtOwned" xml:space="preserve">
+    <value>아이템을 충분히 소지하면 중지</value>
+  </data>
+  <data name="StopAtOwnedHelp" xml:space="preserve">
+    <value>소지품에 있는 제작 아이템을 NQ와 HQ 합쳐서 셉니다. 간이 제작 횟수도 넘치지 않게 조정됩니다.</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>수량:</value>
+  </data>
+  <data name="StopAfterTimeLimit" xml:space="preserve">
+    <value>제한 시간이 지나면 중지</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>분:</value>
+  </data>
+  <data name="RunCommandWhenFinished" xml:space="preserve">
+    <value>완료 시 명령어 실행</value>
+  </data>
+  <data name="RunCommandWhenFinishedHelp" xml:space="preserve">
+    <value>반복 제작이 스스로 끝났을 때(횟수 도달, 재료 소진, 중지 조건 충족) 실행됩니다. 직접 중지했거나 오류로 중지된 경우에는 실행되지 않습니다. 게임이나 플러그인 명령어를 쓸 수 있으며 /로 시작해야 합니다.</value>
+  </data>
+  <data name="CommandMustStartWithSlash" xml:space="preserve">
+    <value>명령어는 /로 시작해야 하므로 실행되지 않습니다.</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>진행</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>소지 수</value>
+  </data>
+  <data name="BadgeCrafted" xml:space="preserve">
+    <value>{0}개 제작</value>
+  </data>
+  <data name="BadgeHQ" xml:space="preserve">
+    <value>HQ {0}개</value>
+  </data>
+  <data name="BadgeFailed" xml:space="preserve">
+    <value>실패 {0}회</value>
+  </data>
+  <data name="BadgeElapsed" xml:space="preserve">
+    <value>경과 {0}</value>
+  </data>
+  <data name="BadgeTimeLeft" xml:space="preserve">
+    <value>약 {0} 남음</value>
+  </data>
+  <data name="StoppedOwnedTarget" xml:space="preserve">
+    <value>반복 제작을 중지했습니다: {1}을(를) {0}개 소지하고 있습니다.</value>
+  </data>
+  <data name="StoppedTimeLimit" xml:space="preserve">
+    <value>반복 제작을 중지했습니다: 제한 시간({0}분)에 도달했습니다.</value>
+  </data>
 </root>

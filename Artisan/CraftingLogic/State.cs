@@ -1,5 +1,5 @@
 ﻿using Artisan.CraftingLogic.CraftData;
-using Artisan.RawInformation.Character;
+using Artisan.GameData.Character;
 using System.Collections.Generic;
 using System.Text;
 

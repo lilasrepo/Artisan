@@ -3,8 +3,8 @@ using Artisan.CraftingLogic;
 using Artisan.CraftingLogic.CraftData;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop.CSExt;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Statuses;
 using Dalamud.Hooking;
@@ -77,8 +77,16 @@ public static unsafe class Crafting
 
     static Crafting()
     {
-        _craftingEventHandlerUpdateHook = Svc.Hook.HookFromSignature<CraftingEventHandlerUpdateDelegate>("48 89 5C 24 ?? 48 89 7C 24 ?? 41 56 48 83 EC 30 80 A1", CraftingEventHandlerUpdateDetour);
-        _craftingEventHandlerUpdateHook.Enable();
+        try
+        {
+            _craftingEventHandlerUpdateHook = Svc.Hook.HookFromSignature<CraftingEventHandlerUpdateDelegate>("48 89 5C 24 ?? 48 89 7C 24 ?? 41 56 48 83 EC 30 80 A1", CraftingEventHandlerUpdateDetour);
+            _craftingEventHandlerUpdateHook.Enable();
+        }
+        catch (Exception ex)
+        {
+            ex.Log();
+            Svc.Framework.RunOnTick(() => DuoLog.Error(CraftingStrings.ArtisanHasFailedToInitialiseAMemory), TimeSpan.FromSeconds(3));
+        }
     }
 
     public static void Dispose()

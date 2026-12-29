@@ -1,5 +1,6 @@
-﻿using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+﻿using Dalamud.Interface.Utility.Raii;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Windowing;
 using ECommons.DalamudServices;
@@ -110,6 +111,50 @@ namespace Artisan.UI
         /// </summary>
         private static readonly Release[] History =
         [
+            new("5.0.6", new Version(5, 0, 6), new Version(5, 0, 7, 0),
+            [
+                new(() => CommonStrings.Endurance,
+                [
+                    new Change(() => string.Format(PatchNotesStrings.V506RepeatStatus, CommonStrings.Endurance)),
+                    new Change(() => string.Format(PatchNotesStrings.V506RepeatStopConditions, CommonStrings.Endurance, EnduranceStrings.WhenToStop), DrawRepeatStopConditions),
+                    new Change(() => string.Format(PatchNotesStrings.V506RepeatFinishCommand, CommonStrings.Endurance, EnduranceStrings.WhenFinished), () => Autocraft.Endurance.DrawFinishCommand("patchNotes")),
+                    new Change(() => string.Format(PatchNotesStrings.V506RepeatSettingsTogether, CommonStrings.Endurance, CommonStrings.Settings)),
+                ]),
+                new(() => PatchNotesStrings.HeadingMisc,
+                [
+                    new Change(() => string.Format(PatchNotesStrings.V506Sounds, CommonStrings.Endurance, CommonStrings.Settings, SettingsStrings.GeneralSettings, SettingsStrings.Sounds), () => Autocraft.SoundPlayer.DrawSoundSettings("patchNotes")),
+                    new Change(() => string.Format(PatchNotesStrings.V506QuickSynthProgressOnly, CommonStrings.Settings, SettingsStrings.GeneralSettings, SettingsStrings.Misc, SettingsStrings.QuickSynthProgressOnlyRecipes, CommonStrings.Endurance), DrawQuickSynthProgressOnlyRecipes),
+                ]),
+            ]),
+            new("5.0.5", new Version(5, 0, 5), new Version(5, 0, 6, 0),
+            [
+                new(() => PatchNotesStrings.HeadingCraftingLists,
+                [
+                    new Change(() => string.Format(PatchNotesStrings.V505FeeshRestored, IPC.Integrations.Feesh.Name)),
+                    new Change(() => string.Format(PatchNotesStrings.V505RemoveCraftedItems, ListsStrings.RemoveCraftedFromList, ListsStrings.DeleteListWhenEmpty), DrawRemoveCraftedDefaults),
+                    new Change(() => string.Format(PatchNotesStrings.V505MappingTheRealm, IPC.Integrations.MappingTheRealm.Name, IPC.Integrations.VNavmesh.Name)),
+                ]),
+                new(() => PatchNotesStrings.HeadingWhileCrafting,
+                [
+                    new Change(() => string.Format(PatchNotesStrings.V505HideCraftingWindows, SettingsStrings.HideSynthesisWindow, CommonStrings.Settings, SettingsStrings.UISettings), DrawHideCraftingWindowsToggle),
+                ]),
+                new(() => PatchNotesStrings.HeadingForOtherPlugins,
+                [
+                    () => PatchNotesStrings.V505ListIpc,
+                ]),
+            ]),
+            new("5.0.4", new Version(5, 0, 4), new Version(5, 0, 5, 0),
+            [
+                new(() => PatchNotesStrings.HeadingCraftingLists,
+                [
+                    () => string.Format(PatchNotesStrings.V504MogVault, CommonStrings.Settings, SettingsStrings.PluginIntegrations),
+                    () => string.Format(PatchNotesStrings.V504FeeshDisabled, IPC.Integrations.Feesh.Name),
+                ]),
+                new(() => PatchNotesStrings.HeadingMisc,
+                [
+                    () => string.Format(PatchNotesStrings.V504ResetRecipeConfigs, CommonStrings.Settings, SettingsStrings.ResetData, SettingsStrings.ResetAllRecipeConfigs),
+                ]),
+            ]),
             new("5.0.3", new Version(5, 0, 3), new Version(5, 0, 4, 0),
             [
                 new(() => PatchNotesStrings.HeadingCraftingLists,
@@ -365,6 +410,29 @@ namespace Artisan.UI
 
         // The settings below are the same ones as in their settings cards
 
+        private static void DrawRemoveCraftedDefaults()
+        {
+            if (Widgets.ToggleSwitchLabeled($"{ListsStrings.RemoveCraftedFromList}###patchNotesRemoveCrafted", ref P.Config.DefaultListRemoveCrafted))
+                P.Config.Save();
+            using (ImRaii.Disabled(!P.Config.DefaultListRemoveCrafted))
+            {
+                if (Widgets.ToggleSwitchLabeled($"{ListsStrings.DeleteListWhenEmpty}###patchNotesDeleteWhenEmpty", ref P.Config.DefaultListDeleteWhenEmpty))
+                    P.Config.Save();
+            }
+        }
+
+        private static void DrawRepeatStopConditions()
+        {
+            Autocraft.Endurance.DrawStopAtOwned("patchNotes");
+            Autocraft.Endurance.DrawTimeLimit("patchNotes");
+        }
+
+        private static void DrawHideCraftingWindowsToggle()
+        {
+            if (Widgets.ToggleSwitchLabeled($"{SettingsStrings.HideSynthesisWindow}###patchNotesHideCraftingWindows", ref P.Config.HideSynthesisWindow))
+                P.Config.Save();
+        }
+
         private static void DrawStandardLookaheadToggle()
         {
             if (Widgets.ToggleSwitchLabeled($"{SettingsStrings.StandardSolverLookahead}###patchNotesLookahead", ref P.Config.StandardSolverLookahead))
@@ -380,6 +448,12 @@ namespace Artisan.UI
         private static void DrawExpertLookaheadToggle()
         {
             if (Widgets.ToggleSwitchLabeled($"{SettingsStrings.ExpertSolverLookahead}###patchNotesExpertLookahead", ref P.Config.ExpertSolverLookahead))
+                P.Config.Save();
+        }
+
+        private static void DrawQuickSynthProgressOnlyRecipes()
+        {
+            if (PluginUI.DrawQuickSynthProgressOnlyRecipes("patchNotes"))
                 P.Config.Save();
         }
 

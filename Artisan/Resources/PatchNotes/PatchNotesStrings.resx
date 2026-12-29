@@ -226,4 +226,46 @@
   <data name="V503SendTo" xml:space="preserve">
     <value>In a list's {0} tab, the buttons for sending ingredients to other plugins are now together in "{1}" menus: one on each heading, and one for the whole list. The two export buttons are now one "{2}" menu.</value>
   </data>
+  <data name="V504MogVault" xml:space="preserve">
+    <value>Artisan can now find out what your retainers hold from MogVault instead of Allagan Tools, so all retainer features work with either one. If you have both, it uses MogVault unless you turn MogVault off in {0} &gt; {1}.</value>
+  </data>
+  <data name="V504ResetRecipeConfigs" xml:space="preserve">
+    <value>There's a new "{2}" button in {0} &gt; {1}. It removes the solver, consumables and expert settings saved for every recipe, which can also make Artisan's config file much smaller. It can't be undone.</value>
+  </data>
+  <data name="V504FeeshDisabled" xml:space="preserve">
+    <value>The {0} integration has been snapped out of existence for now. WahTools changed how other plugins work with it, but don't worry, it will return in Avengers: Doomsday (or once WahTools adds back the features Artisan needs, whichever comes first).</value>
+  </data>
+  <data name="V505FeeshRestored" xml:space="preserve">
+    <value>The {0} integration has been un-snapped and is back. It works with the current version of WahTools again.</value>
+  </data>
+  <data name="V505ListIpc" xml:space="preserve">
+    <value>New IPC calls let other plugins make and manage crafting lists: Artisan.CreateList, Artisan.ImportList (takes an Export List string), Artisan.OpenList and Artisan.DeleteList.</value>
+  </data>
+  <data name="V505RemoveCraftedItems" xml:space="preserve">
+    <value>New list setting "{0}": each finished craft is taken off the list, so it only shows what's left to make. Turn on "{1}" as well, and the list is deleted once everything on it is made. The toggles below only set the default for new lists. Lists you already have keep their own settings, which you can change in each list's settings.</value>
+  </data>
+  <data name="V505HideCraftingWindows" xml:space="preserve">
+    <value>New setting "{0}" in {1} &gt; {2}: hides the game's synthesis and quick synthesis windows while you craft, since Artisan's own windows already show the same information.</value>
+  </data>
+  <data name="V505MappingTheRealm" xml:space="preserve">
+    <value>{0} is now integrated for summoning bells: when you restock from retainers, it can walk you to a summoning bell in sight. If you also have {1}, {0} is used first. Please switch from {1} to {0} before Evercold launches.</value>
+  </data>
+  <data name="V506RepeatStatus" xml:space="preserve">
+    <value>While {0} runs, its page now shows its progress, how many came out HQ or failed, how long it has been going and roughly how long is left.</value>
+  </data>
+  <data name="V506RepeatStopConditions" xml:space="preserve">
+    <value>New ways for {0} to stop: once you own enough of the item, or after a time limit. Find them under {0} &gt; {1}.</value>
+  </data>
+  <data name="V506RepeatFinishCommand" xml:space="preserve">
+    <value>{0} can run a command when it finishes, such as an /echo or another plugin's command. Find it under {0} &gt; {1}.</value>
+  </data>
+  <data name="V506RepeatSettingsTogether" xml:space="preserve">
+    <value>Settings that affect {0} (the finish sound, stopping when repairs fail and stopping for the Duty Finder) are now on its page too, so they're all in one place. They're still in {1} as well.</value>
+  </data>
+  <data name="V506Sounds" xml:space="preserve">
+    <value>Sounds have been reworked. They no longer turn down the game's own audio while they play. Each one (finishing {0}, finishing a list, errors) can now be the Artisan chime, one of the game's sound effects or an audio file of your own, and a play button lets you hear it while you set it up. The chime and audio files play for at most 5 seconds, with fade-in and fade-out lengths you can set. Find them under {1} &gt; {2} &gt; {3}.</value>
+  </data>
+  <data name="V506QuickSynthProgressOnly" xml:space="preserve">
+    <value>New setting "{3}" in {0} &gt; {1} &gt; {2}: recipes where quality can't matter, so only the Progress Only Solver fits them, are quick synthesised in crafting lists and {4} even when they aren't set to quick synth.</value>
+  </data>
 </root>

@@ -360,10 +360,10 @@
     <value>재료 탭을 채우려면 목록에 아이템을 추가해 주세요.</value>
   </data>
   <data name="PleaseEnableAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>집사 기능을 사용하려면 Allagan Tools를 활성화해 주세요.</value>
+    <value>집사 기능을 사용하려면 Allagan Tools 또는 MogVault를 활성화해 주세요.</value>
   </data>
   <data name="PleaseInstallAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>집사 기능을 사용하려면 Allagan Tools를 설치해 주세요.</value>
+    <value>집사 기능을 사용하려면 Allagan Tools 또는 MogVault를 설치해 주세요.</value>
   </data>
   <data name="PleaseRunThisRecipeInTheSimulator" xml:space="preserve">
     <value>결과를 보려면 이 레시피를 시뮬레이터에서 실행해 주세요.</value>
@@ -562,7 +562,7 @@
   </data>
   <data name="YouCanExtendTheFunctionalityOfThe" xml:space="preserve">
     <value>다음 플러그인을 설치하면 표의 기능을 확장할 수 있습니다:
-- Allagan Tools (모든 집사 기능 활성화)
+- Allagan Tools 또는 MogVault (모든 집사 기능 활성화)
 - Item Vendor Lookup
 - Gatherbuddy
 - Gather &amp; Chill (아이템을 채집하거나 채집 목록에 추가)
@@ -573,8 +573,8 @@
   <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
     <value>간이 제작 소모품 사용이 켜져 있지 않습니다. 켤까요?</value>
   </data>
-  <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
-    <value>Allagan Tools 연동을 꺼 두었습니다.</value>
+  <data name="YouHaveTurnedOffXIntegration" xml:space="preserve">
+    <value>{0} 연동을 꺼 두었습니다.</value>
   </data>
   <data name="NewList" xml:space="preserve">
     <value>새 목록</value>
@@ -868,7 +868,7 @@
     <value>드롭하는 몬스터</value>
   </data>
   <data name="LoadingMonsterLocations" xml:space="preserve">
-    <value>몬스터 위치를 불러오는 중…</value>
+    <value>몬스터 위치를 불러오는 중...</value>
   </data>
   <data name="OpenInMonsterLootHunter" xml:space="preserve">
     <value>Monster Loot Hunter에서 열기</value>
@@ -1007,5 +1007,59 @@
   </data>
   <data name="AddEverythingToKnightshopperListHelp" xml:space="preserve">
     <value>모든 분류에서 아직 필요하고 상점에서 판매하는 재료를 모두 담은 Knightshopper 가져오기 미리보기를 엽니다. 이 목록에서 직접 제작하는 것은 제외됩니다. Knightshopper에서 목록을 저장하고 시작하기 전까지는 아무것도 구매하지 않습니다.</value>
+  </data>
+  <data name="SendToNotInstalled" xml:space="preserve">
+    <value>{0}이(가) 설치되어 있지 않습니다.</value>
+  </data>
+  <data name="SendToTurnedOff" xml:space="preserve">
+    <value>{0}이(가) Artisan에서 꺼져 있습니다. 설정의 {1}에서 다시 켤 수 있습니다.</value>
+  </data>
+  <data name="SendToNotRunning" xml:space="preserve">
+    <value>{0}이(가) 설치되어 있지만 활성화되어 있지 않습니다. 플러그인 설치 관리자에서 활성화하세요.</value>
+  </data>
+  <data name="SendToNeedsUpdate" xml:space="preserve">
+    <value>{0}의 버전이 너무 오래되어 사용할 수 없습니다. 업데이트하세요.</value>
+  </data>
+  <data name="SendToNothingFromVendors" xml:space="preserve">
+    <value>여기서 아직 필요한 아이템 중 상인이 판매하는 것이 없습니다.</value>
+  </data>
+  <data name="SettingsProgress" xml:space="preserve">
+    <value>진행</value>
+  </data>
+  <data name="RemoveCraftedFromList" xml:space="preserve">
+    <value>제작한 아이템을 목록에서 제거</value>
+  </data>
+  <data name="RemoveCraftedFromListHelp" xml:space="preserve">
+    <value>제작을 완료할 때마다 해당 레시피의 수량이 1씩 줄고, 0이 되면 목록에서 제거됩니다. 건너뛰거나 실패하거나 취소한 제작은 목록에 남습니다.</value>
+  </data>
+  <data name="KeepListSettingsQuestion" xml:space="preserve">
+    <value>"{0}"에는 자체 설정이 있습니다. 유지할까요, 아니면 기본 목록 설정을 사용할까요?</value>
+  </data>
+  <data name="KeepListSettings" xml:space="preserve">
+    <value>설정 유지</value>
+  </data>
+  <data name="UseDefaultListSettings" xml:space="preserve">
+    <value>기본 설정 사용</value>
+  </data>
+  <data name="StopAfterThisCraft" xml:space="preserve">
+    <value>이번 제작 후 중지</value>
+  </data>
+  <data name="StoppingAfterThisCraft" xml:space="preserve">
+    <value>이번 제작이 끝나면 중지합니다...</value>
+  </data>
+  <data name="DeleteListWhenEmpty" xml:space="preserve">
+    <value>비면 목록 삭제</value>
+  </data>
+  <data name="DeleteListWhenEmptyHelp" xml:space="preserve">
+    <value>마지막 아이템이 제작되어 목록에서 빠지면 목록이 삭제됩니다. 제작한 아이템 제거 설정이 필요합니다.</value>
+  </data>
+  <data name="BellPromptTextNearestAnywhere" xml:space="preserve">
+    <value>보충하기에는 집사 호출 종에서 너무 멉니다. MappingTheRealm으로 가장 가까운 종까지 이동해서 보충할까요?</value>
+  </data>
+  <data name="HeadingToNearestBell" xml:space="preserve">
+    <value>가장 가까운 집사 호출 종으로 이동 중...</value>
+  </data>
+  <data name="GoThere" xml:space="preserve">
+    <value>이동</value>
   </data>
 </root>

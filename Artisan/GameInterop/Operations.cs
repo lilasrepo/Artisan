@@ -120,6 +120,32 @@ public static unsafe class Operations
         }
     }
 
+    /// <summary>
+    ///     Quits the synthesis under way by clicking the synthesis window's Quit button, so the game asks to
+    ///     confirm just as it does for the player. Works while the window is hidden, since only its root node is.
+    /// </summary>
+    /// <returns>Whether Quit was clicked.</returns>
+    public unsafe static bool QuitSynthesis()
+    {
+        try
+        {
+            if (!TryGetAddonByName<AddonSynthesis>("Synthesis", out var addon) || !IsAddonReady(&addon->AtkUnitBase))
+                return false;
+
+            var quit = addon->QuitButton;
+            if (quit == null || !quit->IsEnabled)
+                return false;
+
+            quit->ClickAddonButton(&addon->AtkUnitBase);
+            return true;
+        }
+        catch (Exception e)
+        {
+            e.Log();
+            return false;
+        }
+    }
+
     public unsafe static bool RepeatActualCraft()
     {
         if (Crafting.CurState is not Crafting.State.IdleBetween and not Crafting.State.IdleNormal)

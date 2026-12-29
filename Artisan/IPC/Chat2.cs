@@ -70,7 +70,7 @@ namespace Artisan.IPC
 
         private void Integration(string id, PlayerPayload? sender, ulong contentId, Payload? payload, SeString? senderString, SeString? content)
         {
-            if (_id != id)
+            if (_id != id || !Integrations.ChatTwo.Enabled)
             {
                 return;
             }

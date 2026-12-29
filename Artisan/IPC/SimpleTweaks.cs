@@ -6,7 +6,7 @@ namespace Artisan.IPC
     {
         internal static bool IsEnabled()
         {
-            return DalamudReflector.TryGetDalamudPlugin("SimpleTweaksPlugin", out _, false, true);
+            return Integrations.SimpleTweaks.Enabled && DalamudReflector.TryGetDalamudPlugin("SimpleTweaksPlugin", out _, false, true);
         }
 
         internal static bool IsFocusTweakEnabled()

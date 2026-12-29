@@ -21,7 +21,7 @@ namespace Artisan.IPC
     {
         internal static void Init() => EzIPC.Init(typeof(VNavmesh), "vnavmesh", SafeWrapper.AnyException);
 
-        internal static bool IsEnabled() => DalamudReflector.TryGetDalamudPlugin("vnavmesh", out _, false, true);
+        internal static bool IsEnabled() => Integrations.VNavmesh.Enabled && DalamudReflector.TryGetDalamudPlugin("vnavmesh", out _, false, true);
 
         /// <summary>Whether the player is on their way somewhere: either still pathfinding or already moving.</summary>
         internal static bool IsBusy() => IsEnabled() && (SimpleMoveInProgress() || PathfindInProgress() || IsRunning());

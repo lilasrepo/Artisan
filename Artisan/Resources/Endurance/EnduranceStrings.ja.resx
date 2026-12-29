@@ -130,4 +130,61 @@
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>製作を中止しました。リピート製作を無効にします。</value>
   </data>
+  <data name="WhenToStop" xml:space="preserve">
+    <value>停止条件</value>
+  </data>
+  <data name="WhenFinished" xml:space="preserve">
+    <value>完了時</value>
+  </data>
+  <data name="StopAtOwned" xml:space="preserve">
+    <value>アイテムを指定数所持したら停止する</value>
+  </data>
+  <data name="StopAtOwnedHelp" xml:space="preserve">
+    <value>所持品にある製作アイテムをNQとHQ合わせて数えます。簡易製作の回数も超えないように調整されます。</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>個数:</value>
+  </data>
+  <data name="StopAfterTimeLimit" xml:space="preserve">
+    <value>制限時間が来たら停止する</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>分:</value>
+  </data>
+  <data name="RunCommandWhenFinished" xml:space="preserve">
+    <value>完了時にコマンドを実行する</value>
+  </data>
+  <data name="RunCommandWhenFinishedHelp" xml:space="preserve">
+    <value>リピート製作が自然に終了したとき（回数に達した、素材が尽きた、停止条件を満たした）に実行します。自分で停止したときやエラーで停止したときは実行しません。ゲームやプラグインのコマンドが使え、/ で始める必要があります。</value>
+  </data>
+  <data name="CommandMustStartWithSlash" xml:space="preserve">
+    <value>コマンドは / で始める必要があるため、実行されません。</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>進捗</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>所持数</value>
+  </data>
+  <data name="BadgeCrafted" xml:space="preserve">
+    <value>{0}個製作</value>
+  </data>
+  <data name="BadgeHQ" xml:space="preserve">
+    <value>HQ {0}個</value>
+  </data>
+  <data name="BadgeFailed" xml:space="preserve">
+    <value>失敗 {0}回</value>
+  </data>
+  <data name="BadgeElapsed" xml:space="preserve">
+    <value>経過 {0}</value>
+  </data>
+  <data name="BadgeTimeLeft" xml:space="preserve">
+    <value>残り約{0}</value>
+  </data>
+  <data name="StoppedOwnedTarget" xml:space="preserve">
+    <value>リピート製作を停止しました：{1}を{0}個所持しています。</value>
+  </data>
+  <data name="StoppedTimeLimit" xml:space="preserve">
+    <value>リピート製作を停止しました：制限時間（{0}分）に達しました。</value>
+  </data>
 </root>

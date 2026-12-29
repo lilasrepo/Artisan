@@ -1,8 +1,8 @@
 ﻿using Artisan.Autocraft;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using ECommons.DalamudServices;
 using ECommons.Logging;
 using System;
@@ -56,6 +56,13 @@ public static class CraftingProcessor
     /// </summary>
     public static bool UnlocksQuickSynth(Lumina.Excel.Sheets.Recipe recipe, bool wantsQuickSynth) =>
         P.Config.ProgressOnlyToUnlockQuickSynth && wantsQuickSynth && recipe.CanQuickSynth && !P.ri.HasRecipeCrafted(recipe.RowId);
+
+    /// <summary>
+    ///     Whether a recipe should be quick synthesised: it's set to be, or only the Progress Only solver fits it
+    ///     (not expert, no HQ and no quality needed, so Standard and Expert don't apply) and that setting is on.
+    /// </summary>
+    public static bool WantsQuickSynth(Lumina.Excel.Sheets.Recipe recipe, bool setToQuickSynth) =>
+        setToQuickSynth || P.Config.QuickSynthProgressOnlyRecipes && !recipe.IsExpert && !recipe.CanHq && recipe.RequiredQuality == 0;
 
     /// <summary>
     ///     Makes the next craft of the recipe use the Progress Only solver instead of the one set for it. Only the

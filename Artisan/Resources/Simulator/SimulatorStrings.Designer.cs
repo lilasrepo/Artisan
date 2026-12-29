@@ -592,7 +592,7 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Simulating….
+        ///   Looks up a localized string similar to Simulating....
         /// </summary>
         internal static string ResultSimulating {
             get {

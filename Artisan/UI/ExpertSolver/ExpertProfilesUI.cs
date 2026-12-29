@@ -1,5 +1,4 @@
 ﻿using Artisan.CraftingLogic.Solvers;
-using Artisan.UI.Tables;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility.Raii;

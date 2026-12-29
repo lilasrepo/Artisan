@@ -1,10 +1,10 @@
-﻿using Artisan.RawInformation;
+﻿using Artisan.GameData;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using static Artisan.CraftingLogic.Solvers.ExpertSolverProfiles;
-using Skills = Artisan.RawInformation.Character.Skills;
+using Skills = Artisan.GameData.Character.Skills;
 
 namespace Artisan.CraftingLogic.Solvers;
 

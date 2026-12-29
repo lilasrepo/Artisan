@@ -1,8 +1,8 @@
-﻿using Artisan.RawInformation;
+﻿using Artisan.GameData;
 using Artisan.GameInterop;
 using ECommons.DalamudServices;
 using Artisan.GameInterop.CSExt;
-using Artisan.RawInformation.Character;
+using Artisan.GameData.Character;
 using Artisan.UI;
 using Dalamud.Interface.Colors;
 using Lumina.Excel.Sheets;
@@ -166,7 +166,7 @@ public static class Simulator
     ///     The one-line simulated result shown under a recipe. Recipe windows draw this every frame, and the standard
     ///     solver plans a craft out before its first action, which can take a good part of a second the first time a
     ///     recipe is seen. So the craft is played out off the game thread; until it's done the last result for the
-    ///     recipe stays up (or "Simulating…" the first time), and results are kept for a short while after.
+    ///     recipe stays up (or "Simulating..." the first time), and results are kept for a short while after.
     /// </summary>
     public unsafe static string SimulatorResult(Recipe recipe, RecipeConfig config, CraftState craft, out Vector4 hintColor, bool assumeMaxStartingQuality = false)
     {
@@ -396,18 +396,28 @@ public static class Simulator
 
     public static int BaseProgress(CraftState craft)
     {
-        float res = craft.StatCraftsmanship * 10.0f / craft.CraftProgressDivider + 2;
+        // Exact fractions rather than float, which lands just under whole numbers (430 → 429.999) and rounds them down
+        long numerator = craft.StatCraftsmanship * 10L + 2L * craft.CraftProgressDivider;
+        long denominator = craft.CraftProgressDivider;
         if (craft.StatLevel <= craft.CraftLevel) // TODO: verify this condition, teamcraft uses 'rlvl' here
-            res = res * craft.CraftProgressModifier / 100;
-        return (int)res;
+        {
+            numerator *= craft.CraftProgressModifier;
+            denominator *= 100;
+        }
+        return (int)(numerator / denominator);
     }
 
     public static int BaseQuality(CraftState craft)
     {
-        float res = craft.StatControl * 10.0f / craft.CraftQualityDivider + 35;
+        // Exact fractions rather than float, which lands just under whole numbers (430 → 429.999) and rounds them down
+        long numerator = craft.StatControl * 10L + 35L * craft.CraftQualityDivider;
+        long denominator = craft.CraftQualityDivider;
         if (craft.StatLevel <= craft.CraftLevel) // TODO: verify this condition, teamcraft uses 'rlvl' here
-            res = res * craft.CraftQualityModifier / 100;
-        return (int)res;
+        {
+            numerator *= craft.CraftQualityModifier;
+            denominator *= 100;
+        }
+        return (int)(numerator / denominator);
     }
 
     public static int MinLevel(Skills action) => action.Level();
@@ -575,8 +585,15 @@ public static class Simulator
     /// <param name="conditionQuarters">The condition's multiplier, times four.</param>
     public static int QualityIncrease(int baseQuality, int potency, int innerQuiet, bool greatStrides, bool innovation, int conditionQuarters)
     {
-        var halves = 2 + (greatStrides ? 2 : 0) + (innovation ? 1 : 0);
-        return (int)((long)baseQuality * potency * halves * (10 + innerQuiet) * conditionQuarters / 8000);
+        // The game works quality out in single-precision floats, in this order, and its rounding shows: 430 base with
+        // Preparatory Touch at 3 Inner Quiet and Innovation gives 1676, not 1677. Keep the order and the float type.
+        float buffMultiplier = 1f + (greatStrides ? 1f : 0f) + (innovation ? 0.5f : 0f);
+        float innerQuietMultiplier = 1f + innerQuiet / 10f;
+        float quality = baseQuality * (float)potency / 100f;
+        quality *= buffMultiplier;
+        quality *= innerQuietMultiplier;
+        quality *= conditionQuarters / 4f;
+        return (int)quality;
     }
 
 

@@ -130,4 +130,61 @@
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>你取消了製作。正在停用重複製作。</value>
   </data>
+  <data name="WhenToStop" xml:space="preserve">
+    <value>停止條件</value>
+  </data>
+  <data name="WhenFinished" xml:space="preserve">
+    <value>完成時</value>
+  </data>
+  <data name="StopAtOwned" xml:space="preserve">
+    <value>持有足夠數量的物品後停止</value>
+  </data>
+  <data name="StopAtOwnedHelp" xml:space="preserve">
+    <value>統計背包中該製作物品的數量（NQ 與 HQ 合計）。簡易製作的批量會自動調整，不會超出。</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>數量：</value>
+  </data>
+  <data name="StopAfterTimeLimit" xml:space="preserve">
+    <value>達到時間限制後停止</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>分鐘：</value>
+  </data>
+  <data name="RunCommandWhenFinished" xml:space="preserve">
+    <value>完成時執行指令</value>
+  </data>
+  <data name="RunCommandWhenFinishedHelp" xml:space="preserve">
+    <value>在重複製作自然結束時執行：達到次數、材料耗盡或滿足停止條件。手動停止或因錯誤停止時不會執行。可使用任何遊戲或插件指令，必須以 / 開頭。</value>
+  </data>
+  <data name="CommandMustStartWithSlash" xml:space="preserve">
+    <value>指令必須以 / 開頭，因此不會執行。</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>進度</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>持有</value>
+  </data>
+  <data name="BadgeCrafted" xml:space="preserve">
+    <value>已製作 {0}</value>
+  </data>
+  <data name="BadgeHQ" xml:space="preserve">
+    <value>HQ {0}</value>
+  </data>
+  <data name="BadgeFailed" xml:space="preserve">
+    <value>失敗 {0}</value>
+  </data>
+  <data name="BadgeElapsed" xml:space="preserve">
+    <value>已用 {0}</value>
+  </data>
+  <data name="BadgeTimeLeft" xml:space="preserve">
+    <value>約剩 {0}</value>
+  </data>
+  <data name="StoppedOwnedTarget" xml:space="preserve">
+    <value>重複製作已停止：你現在持有 {0} 個{1}。</value>
+  </data>
+  <data name="StoppedTimeLimit" xml:space="preserve">
+    <value>重複製作已停止：已達到 {0} 分鐘的時間限制。</value>
+  </data>
 </root>

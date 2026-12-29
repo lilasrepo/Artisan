@@ -1,8 +1,8 @@
 ﻿using Artisan.CraftingLogic.CraftData;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using System;
-using static Artisan.RawInformation.AddonExtensions;
+using static Artisan.GameData.AddonExtensions;
 
 namespace Artisan.CraftingLogic.Solvers;
 

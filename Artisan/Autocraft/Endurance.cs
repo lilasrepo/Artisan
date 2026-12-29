@@ -4,22 +4,24 @@ using Artisan.UI;
 using Artisan.CraftingLists;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
-using Artisan.Sounds;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text.SeStringHandling;
 using Dalamud.Interface.Components;
 using ECommons;
+using ECommons.Automation;
 using ECommons.CircularBuffers;
 using ECommons.DalamudServices;
 using ECommons.ExcelServices;
 using ECommons.Logging;
 using Dalamud.Bindings.ImGui;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using static ECommons.GenericHelpers;
 
 namespace Artisan.Autocraft
@@ -69,6 +71,13 @@ namespace Artisan.Autocraft
         /// <summary>How many crafts the run in progress set out to make, when it is a "craft X times" run; 0 otherwise.</summary>
         internal static int RunTotal;
 
+        internal static int Crafted;
+        internal static int CraftedHQ;
+        internal static int Failed;
+        private static long runStartedAt;
+
+        internal static TimeSpan Elapsed => TimeSpan.FromMilliseconds(Environment.TickCount64 - runStartedAt);
+
         /// <summary>
         ///     The player stopping Repeat Crafting. Stops it, and if a quick synthesis is under way, quits that too
         ///     (the window's Quit button) rather than letting the rest of the batch run on.
@@ -88,6 +97,8 @@ namespace Artisan.Autocraft
                 if (!Enable)
                 {
                     RunTotal = P.Config.CraftingX ? P.Config.CraftX : 0;
+                    Crafted = CraftedHQ = Failed = 0;
+                    runStartedAt = Environment.TickCount64;
                     QuickSynthTiming.RunStarted();
                 }
                 Enable = enable;
@@ -100,6 +111,66 @@ namespace Artisan.Autocraft
                 IPCOverride = false;
                 PreCrafting.Tasks.Clear();
             }
+        }
+
+        /// <summary>The run ending by itself, as opposed to being stopped by the player or an error.</summary>
+        internal static void FinishRun(string? reason = null)
+        {
+            ToggleEndurance(false);
+            P.Config.CraftingX = false;
+            if (reason != null)
+                DuoLog.Information(reason);
+            if (P.Config.PlaySoundFinishEndurance)
+                SoundPlayer.Play(P.Config.RepeatFinishedSound);
+            if (P.Config.ExitCraftStanceEndurance)
+                PreCrafting.Tasks.Add((() => PreCrafting.TaskExitCraft(), default));
+            if (P.Config.EnduranceRunFinishCommand && IsChatCommand(P.Config.EnduranceFinishCommand))
+                PreCrafting.Tasks.Add((TaskRunFinishCommand, TimeSpan.FromMilliseconds(200)));
+        }
+
+        private static bool IsChatCommand(string text) => text.Trim().StartsWith('/');
+
+        private static PreCrafting.TaskResult TaskRunFinishCommand()
+        {
+            if (Crafting.CurState is not (Crafting.State.IdleNormal or Crafting.State.IdleBetween))
+                return PreCrafting.TaskResult.Retry;
+
+            try
+            {
+                Chat.SendMessage(P.Config.EnduranceFinishCommand.Trim());
+            }
+            catch (Exception ex)
+            {
+                ex.Log("Repeat Crafting finish command");
+            }
+            return PreCrafting.TaskResult.Done;
+        }
+
+        internal static int OwnedCount(Recipe recipe)
+        {
+            var inventory = InventoryManager.Instance();
+            var item = recipe.ItemResult.RowId;
+            return inventory->GetInventoryItemCount(item) + inventory->GetInventoryItemCount(item, true);
+        }
+
+        private static int CraftsToReachOwnedTarget(Recipe recipe) =>
+            (int)Math.Ceiling(Math.Max(0, P.Config.EnduranceOwnedTarget - OwnedCount(recipe)) / (double)Math.Max(1, (int)recipe.AmountResult));
+
+        private static string? StopConditionReached(Recipe recipe)
+        {
+            if (P.Config.EnduranceStopAtOwned && OwnedCount(recipe) >= P.Config.EnduranceOwnedTarget)
+                return string.Format(EnduranceStrings.StoppedOwnedTarget, OwnedCount(recipe), RecipeName);
+            if (P.Config.EnduranceTimeLimit && Elapsed.TotalMinutes >= P.Config.EnduranceTimeLimitMinutes)
+                return string.Format(EnduranceStrings.StoppedTimeLimit, P.Config.EnduranceTimeLimitMinutes);
+            return null;
+        }
+
+        private static int QuickSynthAmount(Recipe recipe)
+        {
+            var amount = P.Config.CraftingX ? P.Config.CraftX : 99;
+            if (P.Config.EnduranceStopAtOwned)
+                amount = Math.Min(amount, CraftsToReachOwnedTarget(recipe));
+            return Math.Max(1, amount);
         }
 
         internal static void Dispose()
@@ -149,6 +220,9 @@ namespace Artisan.Autocraft
                                 P.Config.RepairPercent = percent;
                                 P.Config.Save();
                             }
+
+                            if (Widgets.ToggleSwitchLabeled(SettingsStrings.DisableEnduranceIfUnableToRepair, ref P.Config.DisableEnduranceNoRepair))
+                                P.Config.Save();
                         }
                     }
 
@@ -180,7 +254,7 @@ namespace Artisan.Autocraft
 
                 using (Widgets.Card("enduranceLimits"))
                 {
-                    Widgets.SectionHeader(FontAwesomeIcon.StopCircle, SettingsStrings.Misc);
+                    Widgets.SectionHeader(FontAwesomeIcon.StopCircle, EnduranceStrings.WhenToStop);
 
                     Widgets.ToggleSwitchLabeled(EnduranceStrings.CraftOnlyXTimes, ref P.Config.CraftingX);
                     if (P.Config.CraftingX)
@@ -201,6 +275,9 @@ namespace Artisan.Autocraft
                         }
                     }
 
+                    DrawStopAtOwned();
+                    DrawTimeLimit();
+
                     bool stopIfFail = P.Config.EnduranceStopFail;
                     if (Widgets.ToggleSwitchLabeled(EnduranceStrings.DisableEnduranceModeUponFailedCraft, ref stopIfFail))
                     {
@@ -215,22 +292,108 @@ namespace Artisan.Autocraft
                         P.Config.Save();
                     }
 
+                    if (Widgets.ToggleSwitchLabeled(SettingsStrings.DisableEnduranceAndPauseListsWhenDuty, ref P.Config.RequestToStopDuty))
+                        P.Config.Save();
+                    if (P.Config.RequestToStopDuty)
+                    {
+                        using (SubOption())
+                        {
+                            if (Widgets.ToggleSwitchLabeled(SettingsStrings.ResumeEnduranceAndUnpauseListsWhenDone, ref P.Config.RequestToResumeDuty))
+                                P.Config.Save();
+                            if (P.Config.RequestToResumeDuty)
+                            {
+                                ImGui.SetNextItemWidth(MathF.Min(Theme.Px(260f), ImGui.GetContentRegionAvail().X));
+                                if (ImGui.SliderInt($"{SettingsStrings.DelayBeforeResumingSeconds}###enduranceResumeDelay", ref P.Config.RequestToResumeDelay, 5, 60))
+                                    P.Config.Save();
+                            }
+                        }
+                    }
+                }
+
+                using (Widgets.Card("enduranceFinished"))
+                {
+                    Widgets.SectionHeader(FontAwesomeIcon.FlagCheckered, EnduranceStrings.WhenFinished);
+
                     if (Widgets.ToggleSwitchLabeled(EnduranceStrings.ExitCraftingStanceAfterCompletion, ref P.Config.ExitCraftStanceEndurance))
                     {
                         P.Config.Save();
                     }
+
+                    SoundPlayer.DrawSoundToggle("endurance", SettingsStrings.PlaySoundAfterFinishingEndurance, ref P.Config.PlaySoundFinishEndurance, P.Config.RepeatFinishedSound);
+                    if (P.Config.PlaySoundFinishEndurance)
+                        using (SubOption())
+                            SoundPlayer.DrawVolume("endurance");
+
+                    DrawFinishCommand();
                 }
             }
             catch { }
         }
 
+        internal static void DrawStopAtOwned(string id = "endurance")
+        {
+            if (Widgets.ToggleSwitchLabeled($"{EnduranceStrings.StopAtOwned}###{id}StopAtOwned", ref P.Config.EnduranceStopAtOwned))
+                P.Config.Save();
+            ImGuiComponents.HelpMarker(EnduranceStrings.StopAtOwnedHelp);
+            if (P.Config.EnduranceStopAtOwned)
+                NumberSubOption(EnduranceStrings.Amount, $"{id}OwnedTarget", ref P.Config.EnduranceOwnedTarget, 1);
+        }
+
+        internal static void DrawTimeLimit(string id = "endurance")
+        {
+            if (Widgets.ToggleSwitchLabeled($"{EnduranceStrings.StopAfterTimeLimit}###{id}TimeLimit", ref P.Config.EnduranceTimeLimit))
+                P.Config.Save();
+            if (P.Config.EnduranceTimeLimit)
+                NumberSubOption(EnduranceStrings.Minutes, $"{id}TimeLimitMinutes", ref P.Config.EnduranceTimeLimitMinutes, 1);
+        }
+
+        internal static void DrawFinishCommand(string id = "endurance")
+        {
+            if (Widgets.ToggleSwitchLabeled($"{EnduranceStrings.RunCommandWhenFinished}###{id}FinishCommand", ref P.Config.EnduranceRunFinishCommand))
+                P.Config.Save();
+            ImGuiComponents.HelpMarker(EnduranceStrings.RunCommandWhenFinishedHelp);
+            if (!P.Config.EnduranceRunFinishCommand)
+                return;
+
+            using (SubOption())
+            {
+                ImGui.SetNextItemWidth(MathF.Min(Theme.Px(320f), ImGui.GetContentRegionAvail().X));
+                if (ImGui.InputTextWithHint($"###{id}FinishCommandText", "/echo Done! <se.1>", ref P.Config.EnduranceFinishCommand, 500))
+                    P.Config.Save();
+                if (P.Config.EnduranceFinishCommand.Trim().Length > 0 && !IsChatCommand(P.Config.EnduranceFinishCommand))
+                {
+                    ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
+                    ImGui.TextWrapped(EnduranceStrings.CommandMustStartWithSlash);
+                    ImGui.PopStyleColor();
+                }
+            }
+        }
+
+        private static void NumberSubOption(string label, string id, ref int value, int min)
+        {
+            using (SubOption())
+            {
+                ImGui.AlignTextToFramePadding();
+                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
+                ImGui.TextUnformatted(label);
+                ImGui.PopStyleColor();
+                ImGui.SameLine();
+                ImGui.SetNextItemWidth(MathF.Min(Theme.Px(160f), ImGui.GetContentRegionAvail().X));
+                if (ImGui.InputInt($"###{id}", ref value))
+                {
+                    value = Math.Max(min, value);
+                    P.Config.Save();
+                }
+            }
+        }
+
         /// <summary>Indents a control so it sits under the label of the toggle above it; dispose to undo.</summary>
-        private static IDisposable SubOption() =>
+        internal static IDisposable SubOption() =>
             ImRaii.PushIndent(ImGui.GetFrameHeight() * 0.8f * 1.8f + Theme.Px(Theme.Space.Sm), false);
 
         /// <summary>
-        ///     While a run is going: the switch to stop it, ringed with the accent gradient. Nothing at all
-        ///     otherwise, since a run is started from the crafting log and not from here.
+        ///     While a run is going: the switch to stop it and the run's progress, ringed with the accent gradient.
+        ///     Nothing at all otherwise, since a run is started from the crafting log and not from here.
         /// </summary>
         private static void DrawStatusCard()
         {
@@ -239,14 +402,67 @@ namespace Artisan.Autocraft
 
             using (Widgets.Card("enduranceStatus", Theme.Space.Lg))
             {
+                ImGui.TextUnformatted(RecipeName);
+
                 var stillOn = true;
                 if (Widgets.ToggleSwitchLabeled(EnduranceStrings.EnableEnduranceMode, ref stillOn) && !stillOn)
                     StopByPlayer();
+
+                DrawRunProgress(LuminaSheets.RecipeSheet[RecipeID]);
 
                 var min = ImGui.GetWindowPos();
                 Widgets.GradientOutline(min, min + ImGui.GetWindowSize(), Theme.Px(Theme.Radius.Md), Theme.Px(2f), 1f);
             }
         }
+
+        private static void DrawRunProgress(Recipe recipe)
+        {
+            int? craftsLeft = null;
+            if (RunTotal > 0)
+            {
+                var done = RunTotal - P.Config.CraftX;
+                CraftingWindow.LabelledBar(EnduranceStrings.Progress, $"{done} / {RunTotal}", done / (float)RunTotal, null);
+                craftsLeft = P.Config.CraftX;
+            }
+            else if (P.Config.EnduranceStopAtOwned)
+            {
+                var owned = OwnedCount(recipe);
+                var target = Math.Max(1, P.Config.EnduranceOwnedTarget);
+                CraftingWindow.LabelledBar(EnduranceStrings.Owned, $"{owned} / {target}", owned / (float)target, null);
+                craftsLeft = CraftsToReachOwnedTarget(recipe);
+            }
+
+            var elapsed = Elapsed;
+            List<(string Text, Vector4 Colour)> badges = [(string.Format(EnduranceStrings.BadgeCrafted, Crafted), Theme.Accent)];
+            if (CraftedHQ > 0)
+                badges.Add((string.Format(EnduranceStrings.BadgeHQ, CraftedHQ), Theme.Success));
+            if (Failed > 0)
+                badges.Add((string.Format(EnduranceStrings.BadgeFailed, Failed), Theme.Danger));
+            badges.Add((string.Format(EnduranceStrings.BadgeElapsed, FormatDuration(elapsed)), Theme.TextMuted));
+
+            if (Crafted > 0)
+            {
+                var left = TimeSpan.FromTicks(elapsed.Ticks / Crafted * (craftsLeft ?? PreCrafting.GetNumberCraftable(recipe)));
+                if (P.Config.EnduranceTimeLimit)
+                    left = TimeSpan.FromTicks(Math.Min(left.Ticks, Math.Max(0, (TimeSpan.FromMinutes(P.Config.EnduranceTimeLimitMinutes) - elapsed).Ticks)));
+                badges.Add((string.Format(EnduranceStrings.BadgeTimeLeft, FormatDuration(left)), Theme.TextMuted));
+            }
+
+            for (var i = 0; i < badges.Count; i++)
+            {
+                if (i > 0)
+                {
+                    ImGui.SameLine();
+                    if (ImGui.GetContentRegionAvail().X < Widgets.BadgeWidth(badges[i].Text))
+                        ImGui.NewLine();
+                }
+                Widgets.Badge(badges[i].Text, badges[i].Colour);
+            }
+        }
+
+        private static string FormatDuration(TimeSpan time) => time.TotalHours >= 1
+            ? string.Format("{0}h {1:D2}m", (int)time.TotalHours, time.Minutes)
+            : string.Format("{0}m {1:D2}s", time.Minutes, time.Seconds);
 
         internal static void DrawRecipeData()
         {
@@ -298,13 +514,7 @@ namespace Artisan.Autocraft
                  message.GetText() == LuminaSheets.ClientSheet<LogMessage>()?.First(x => x.RowId == 1145).Text.GetText() ||
                  message.GetText() == LuminaSheets.ClientSheet<LogMessage>()?.First(x => x.RowId == 1144).Text.GetText()))
             {
-                if (P.Config.PlaySoundFinishEndurance)
-                    SoundPlayer.PlaySound();
-
-                ToggleEndurance(false);
-
-                if (P.Config.ExitCraftStanceEndurance)
-                    PreCrafting.Tasks.Add((() => PreCrafting.TaskExitCraft(), default));
+                FinishRun();
             }
         }
 
@@ -312,7 +522,9 @@ namespace Artisan.Autocraft
         {
             if (!Enable) return;
             var needToRepair = P.Config.Repair && RepairManager.GetMinEquippedPercent() < P.Config.RepairPercent && (RepairManager.CanRepairAny() || RepairManager.RepairNPCNearby(out _));
-            if ((Crafting.CurState == Crafting.State.QuickCraft && Crafting.QuickSynthCompleted) || needToRepair ||
+            var quickSynthing = Crafting.CurState == Crafting.State.QuickCraft;
+            if ((quickSynthing && Crafting.QuickSynthCompleted) || needToRepair ||
+                (quickSynthing && StopConditionReached(LuminaSheets.RecipeSheet[RecipeID]) != null) ||
                 (P.Config.Materia && Spiritbond.IsSpiritbondReadyAny() && CharacterInfo.MateriaExtractionUnlocked() && CharacterOther.GetInventoryFreeSlotCount() > 0))
             {
                 Operations.CloseQuickSynthWindow();
@@ -331,13 +543,13 @@ namespace Artisan.Autocraft
                 if ((P.Config.CraftingX && P.Config.CraftX == 0) || PreCrafting.GetNumberCraftable(recipe) == 0)
                 {
                     Svc.Log.Debug($"Run out items to craft {P.Config.CraftingX} {P.Config.CraftX} {PreCrafting.GetNumberCraftable(recipe)}");
-                    ToggleEndurance(false);
-                    P.Config.CraftingX = false;
-                    if (P.Config.PlaySoundFinishEndurance)
-                        SoundPlayer.PlaySound();
-                    if (P.Config.ExitCraftStanceEndurance)
-                        PreCrafting.Tasks.Add((() => PreCrafting.TaskExitCraft(), default));
+                    FinishRun();
+                    return;
+                }
 
+                if (StopConditionReached(recipe) is { } reason)
+                {
+                    FinishRun(reason);
                     return;
                 }
 
@@ -378,7 +590,7 @@ namespace Artisan.Autocraft
                 }
 
                 var config = P.Config.RecipeConfigs.GetValueOrDefault(RecipeID) ?? new();
-                PreCrafting.CraftType type = P.Config.QuickSynthMode && recipe.CanQuickSynth && P.ri.HasRecipeCrafted(recipe.RowId) ? PreCrafting.CraftType.Quick : PreCrafting.CraftType.Normal;
+                PreCrafting.CraftType type = CraftingLogic.CraftingProcessor.WantsQuickSynth(recipe, P.Config.QuickSynthMode) && recipe.CanQuickSynth && P.ri.HasRecipeCrafted(recipe.RowId) ? PreCrafting.CraftType.Quick : PreCrafting.CraftType.Normal;
                 bool needConsumables = PreCrafting.NeedsConsumablesCheck(type, config, recipe);
                 bool hasConsumables = PreCrafting.HasConsumablesCheck(config);
 
@@ -410,7 +622,7 @@ namespace Artisan.Autocraft
                             // the logic was missed then. TaskExitCraft is a no-op (Done) when already IdleNormal.
                             P.TM.Enqueue(() => PreCrafting.Tasks.Add((() => PreCrafting.TaskExitCraft(), TimeSpan.FromMilliseconds(200))));
                             P.TM.Enqueue(() => PreCrafting.Tasks.Add((() => PreCrafting.TaskUseConsumables(config, type), TimeSpan.FromMilliseconds(200))));
-                            P.TM.DelayNext(100);
+                            P.TM.EnqueueDelay(100);
                         }
                         return;
                     }
@@ -426,12 +638,12 @@ namespace Artisan.Autocraft
 
                         if (type == PreCrafting.CraftType.Quick)
                         {
-                            P.TM.Enqueue(() => Operations.QuickSynthItem(P.Config.CraftingX ? P.Config.CraftX : 99), "EnduranceQSStart");
-                            P.TM.Enqueue(() => Crafting.CurState is Crafting.State.WaitStart, 5000, "EnduranceQSWaitStart");
+                            P.TM.Enqueue(() => Operations.QuickSynthItem(QuickSynthAmount(recipe)), "EnduranceQSStart");
+                            P.TM.Enqueue(() => Crafting.CurState is Crafting.State.WaitStart, "EnduranceQSWaitStart", new(timeLimitMS: 5000));
                         }
                         else if (type == PreCrafting.CraftType.Normal)
                         {
-                            P.TM.DelayNext(200);
+                            P.TM.EnqueueDelay(200);
 
                             if (P.Config.MaxQuantityMode)
                                 P.TM.Enqueue(() => CraftingListFunctions.SetIngredients(), "EnduranceSetIngredientsNonLayout");
@@ -441,8 +653,8 @@ namespace Artisan.Autocraft
                             // Quick synth mode, but this recipe's never been crafted: this craft unlocks it, so it only needs to finish
                             if (CraftingLogic.CraftingProcessor.UnlocksQuickSynth(recipe, P.Config.QuickSynthMode))
                                 P.TM.Enqueue(() => CraftingListFunctions.StartUnlockingQuickSynth(recipe), "EnduranceUnlockQuickSynth");
-                            P.TM.Enqueue(() => Operations.RepeatActualCraft(), 500, "EnduranceNormalStart");
-                            P.TM.Enqueue(() => Crafting.CurState is Crafting.State.WaitStart, 500, "EnduranceNormalWaitStart");
+                            P.TM.Enqueue(() => Operations.RepeatActualCraft(), "EnduranceNormalStart", new(timeLimitMS: 500));
+                            P.TM.Enqueue(() => Crafting.CurState is Crafting.State.WaitStart, "EnduranceNormalWaitStart", new(timeLimitMS: 500));
                             P.TM.Enqueue(() =>
                             {
                                 if (!RaphaelCache.InProgressAny())
@@ -509,7 +721,7 @@ namespace Artisan.Autocraft
                     if (CraftingListUI.Processing)
                         CraftingListFunctions.Paused = true;
                     if (P.Config.PlaySoundError)
-                        SoundPlayer.PlaySound();
+                        SoundPlayer.Play(P.Config.ErrorSound);
                     Errors.Clear();
                     PreCrafting.Tasks.Add((() => PreCrafting.TaskExitCraft(), default));
 

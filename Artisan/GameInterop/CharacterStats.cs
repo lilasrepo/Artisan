@@ -1,5 +1,5 @@
 ﻿using Artisan.Autocraft;
-using Artisan.RawInformation.Character;
+using Artisan.GameData.Character;
 using ECommons;
 using ECommons.DalamudServices;
 using ECommons.ExcelServices;
@@ -8,7 +8,7 @@ using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using System;
 using System.Runtime.CompilerServices;
 using Lumina.Excel.Sheets;
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Lumina.Excel;
 using Dalamud.Game.ClientState.Statuses;
 

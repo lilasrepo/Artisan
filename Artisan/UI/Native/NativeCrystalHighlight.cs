@@ -1,5 +1,5 @@
 using Artisan.GameInterop;
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Dalamud.Interface.Textures;
 using Dalamud.Interface.Textures.TextureWraps;
 using ECommons.DalamudServices;
@@ -12,7 +12,7 @@ using System;
 using System.Linq;
 using System.Numerics;
 
-namespace Artisan.UI.KTK
+namespace Artisan.UI
 {
     /// <summary>
     ///     A box around each crystal in the crafting log that there aren't enough of for the selected recipe,

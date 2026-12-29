@@ -130,4 +130,61 @@
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>Vous avez annulé une fabrication. Désactivation de la fabrication répétée.</value>
   </data>
+  <data name="WhenToStop" xml:space="preserve">
+    <value>Quand s'arrêter</value>
+  </data>
+  <data name="WhenFinished" xml:space="preserve">
+    <value>Une fois terminé</value>
+  </data>
+  <data name="StopAtOwned" xml:space="preserve">
+    <value>S'arrêter une fois que je possède assez de l'objet</value>
+  </data>
+  <data name="StopAtOwnedHelp" xml:space="preserve">
+    <value>Compte l'objet fabriqué dans votre inventaire, NQ et HQ confondus. Les lots de synthèse rapide sont dimensionnés pour ne pas dépasser.</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Quantité :</value>
+  </data>
+  <data name="StopAfterTimeLimit" xml:space="preserve">
+    <value>S'arrêter après une limite de temps</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>Minutes :</value>
+  </data>
+  <data name="RunCommandWhenFinished" xml:space="preserve">
+    <value>Exécuter une commande une fois terminé</value>
+  </data>
+  <data name="RunCommandWhenFinishedHelp" xml:space="preserve">
+    <value>S'exécute quand la fabrication répétée se termine d'elle-même : le nombre est atteint, les matériaux sont épuisés ou une condition d'arrêt est remplie. Pas quand vous l'arrêtez vous-même ou qu'elle s'arrête à cause d'une erreur. Toute commande du jeu ou d'un plugin fonctionne ; elle doit commencer par /.</value>
+  </data>
+  <data name="CommandMustStartWithSlash" xml:space="preserve">
+    <value>La commande doit commencer par /, elle ne sera donc pas exécutée.</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Progression</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>Possédés</value>
+  </data>
+  <data name="BadgeCrafted" xml:space="preserve">
+    <value>{0} fabriqués</value>
+  </data>
+  <data name="BadgeHQ" xml:space="preserve">
+    <value>{0} HQ</value>
+  </data>
+  <data name="BadgeFailed" xml:space="preserve">
+    <value>{0} ratées</value>
+  </data>
+  <data name="BadgeElapsed" xml:space="preserve">
+    <value>{0} écoulées</value>
+  </data>
+  <data name="BadgeTimeLeft" xml:space="preserve">
+    <value>environ {0} restantes</value>
+  </data>
+  <data name="StoppedOwnedTarget" xml:space="preserve">
+    <value>Fabrication répétée arrêtée : vous possédez maintenant {0} × {1}.</value>
+  </data>
+  <data name="StoppedTimeLimit" xml:space="preserve">
+    <value>Fabrication répétée arrêtée : la limite de {0} minutes est atteinte.</value>
+  </data>
 </root>

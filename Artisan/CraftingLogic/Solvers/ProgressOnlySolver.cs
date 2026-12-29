@@ -1,4 +1,4 @@
-﻿using Artisan.RawInformation.Character;
+﻿using Artisan.GameData.Character;
 using System.Collections.Generic;
 
 namespace Artisan.CraftingLogic.Solvers

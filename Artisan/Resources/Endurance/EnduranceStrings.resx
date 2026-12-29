@@ -130,4 +130,61 @@
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>You've cancelled a craft. Stopping Repeat Crafting.</value>
   </data>
+  <data name="WhenToStop" xml:space="preserve">
+    <value>When to stop</value>
+  </data>
+  <data name="WhenFinished" xml:space="preserve">
+    <value>When finished</value>
+  </data>
+  <data name="StopAtOwned" xml:space="preserve">
+    <value>Stop once I own enough of the item</value>
+  </data>
+  <data name="StopAtOwnedHelp" xml:space="preserve">
+    <value>Counts the crafted item in your inventory, NQ and HQ together. Quick synthesis batches are sized so they don't overshoot.</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Amount:</value>
+  </data>
+  <data name="StopAfterTimeLimit" xml:space="preserve">
+    <value>Stop after a time limit</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>Minutes:</value>
+  </data>
+  <data name="RunCommandWhenFinished" xml:space="preserve">
+    <value>Run a command when finished</value>
+  </data>
+  <data name="RunCommandWhenFinishedHelp" xml:space="preserve">
+    <value>Runs when Repeat Crafting finishes by itself: the count is reached, materials run out or a stop condition is met. It doesn't run when you stop it yourself or it stops because of an error. Any game or plugin command works, and it must start with /.</value>
+  </data>
+  <data name="CommandMustStartWithSlash" xml:space="preserve">
+    <value>The command must start with /, so this won't run.</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>Owned</value>
+  </data>
+  <data name="BadgeCrafted" xml:space="preserve">
+    <value>{0} crafted</value>
+  </data>
+  <data name="BadgeHQ" xml:space="preserve">
+    <value>{0} HQ</value>
+  </data>
+  <data name="BadgeFailed" xml:space="preserve">
+    <value>{0} failed</value>
+  </data>
+  <data name="BadgeElapsed" xml:space="preserve">
+    <value>{0} elapsed</value>
+  </data>
+  <data name="BadgeTimeLeft" xml:space="preserve">
+    <value>about {0} left</value>
+  </data>
+  <data name="StoppedOwnedTarget" xml:space="preserve">
+    <value>Repeat Crafting stopped: you now own {0} {1}.</value>
+  </data>
+  <data name="StoppedTimeLimit" xml:space="preserve">
+    <value>Repeat Crafting stopped: the {0}-minute time limit was reached.</value>
+  </data>
 </root>

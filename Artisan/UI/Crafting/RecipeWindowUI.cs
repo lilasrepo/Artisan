@@ -1,10 +1,11 @@
 using Artisan.CraftingLists;
-using Artisan.FCWorkshops;
-using Artisan.GameInterop;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
 using Artisan.UI;
+using Artisan.GameInterop;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Game.Addon.Lifecycle;
+using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Interface.Windowing;
 using ECommons;
 using ECommons.DalamudServices;
@@ -15,13 +16,14 @@ using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using static ECommons.GenericHelpers;
 
-namespace Artisan
+namespace Artisan.UI
 {
     internal partial class RecipeWindowUI : Window // porting-note(api13): partial -- TC ImGui overlays in RecipeWindowUI.TcImGuiOverlays.cs
     {
@@ -91,12 +93,18 @@ namespace Artisan
                 DrawWorkshopOverlay();
                 DrawSupplyMissionOverlay();
                 DrawCosmicWindowOptions();
-                DrawRecipeCompletion();
             }
             catch { }
         }
 
-        private unsafe void DrawRecipeCompletion()
+        /// <summary>The completion labels go on just before the game draws the Crafting Log, after it has refreshed its rows, so they never show without them.</summary>
+        public static void SetupRecipeCompletion() => Svc.AddonLifecycle.RegisterListener(AddonEvent.PreDraw, "RecipeNote", OnRecipeNotePreDraw);
+
+        public static void DisposeRecipeCompletion() => Svc.AddonLifecycle.UnregisterListener(AddonEvent.PreDraw, "RecipeNote", OnRecipeNotePreDraw);
+
+        private static unsafe void OnRecipeNotePreDraw(AddonEvent type, AddonArgs args) => DrawRecipeCompletion((AtkUnitBase*)args.Addon.Address);
+
+        private static unsafe void DrawRecipeCompletion(AtkUnitBase* addonPtr)
         {
             var curPage = AgentRecipeNote.Instance()->SelectedRecipeCategoryPage;
 
@@ -108,82 +116,95 @@ namespace Artisan
 
             try
             {
-                var recipeWindow = Svc.GameGui.GetAddonByName("RecipeNote", 1);
-                if (recipeWindow == IntPtr.Zero)
-                    return;
-
-                var addonPtr = (AtkUnitBase*)recipeWindow.Address;
-                if (addonPtr == null)
+                if (addonPtr == null || !addonPtr->IsVisible)
                     return;
 
                 var n = addonPtr->GetNodeById(39)->GetAsAtkComponentTreeList();
                 if (n == null)
                     return;
 
+                // porting-note(api13): the array layout is from game 7.5; the size check keeps a different one from being read past its end.
+                var numbers = AtkStage.Instance()->GetNumberArrayData(NumberArrayType.RecipeNote);
+                if (numbers == null || numbers->IntArray == null || numbers->Size * sizeof(int) < sizeof(RecipeNoteCategoryNumbers))
+                    return;
+                var categories = (RecipeNoteCategoryNumbers*)numbers->IntArray;
+
                 RecipeInformation.UpdateCompletedRecipes();
                 var job = (Job)AgentRecipeNote.Instance()->SelectedCraftType + 8;
-                var jobLevel = CharacterInfo.JobLevel(job);
                 var filteredList = RecipeInformation.CompletedRecipes.Where(x => x.Key.Job == job).ToDictionary(x => x.Key.DivisionID, x => x.Value);
 
-                uint visited = 0;
-                var toVisit = LuminaSheets.Sheet<NotebookDivision>().Where(x => x.RowId < 1000 && x.CraftOpeningLevel <= jobLevel && x.NotebookDivisionCategory.RowId == 0).LastOrDefault().RowId;
-
-                foreach (var subNode in n->UldManager.Nodes)
+                // The tree's items are built from the category entries in the same order
+                var count = Math.Min((int)n->Items.Count, Math.Min(categories->CategoryCount, RecipeNoteCategoryNumbers.MaxCategories));
+                foreach (var (i, renderer) in ShownTreeListRows(n, count))
                 {
-                    var sn = (AtkComponentNode*)subNode.Value;
-                    var info = sn->Component->UldManager;
-                    var oinfo = (AtkUldComponentInfo*)info.Objects;
+                    // A heading's entry holds a NotebookDivisionCategory id, not a division
+                    if ((AtkComponentTreeListItemType)(categories->CategoryFlags[i] & 0xFF) is AtkComponentTreeListItemType.CollapsibleGroupHeader or AtkComponentTreeListItemType.GroupHeader)
+                        continue;
 
-                    if (oinfo->ComponentType is ComponentType.ListItemRenderer)
+                    if (!filteredList.TryGetValue(categories->CategoryIds[i], out var progress))
+                        continue;
+
+                    var textNode = ((AtkComponentListItemRenderer*)renderer)->AtkComponentButton.AtkComponentBase.GetNodeById(4);
+                    if (textNode == null || textNode->Type is not NodeType.Text)
+                        continue;
+
+                    var label = LuminaSheets.ClientSheet<NotebookDivision>().GetRow(categories->CategoryIds[i]).Name.ToString();
+                    if (curPage == 1) // special recipes
                     {
-                        var compNode = sn->Component;
-                        var textNode = compNode->GetNodeById(4);
-                        if (textNode == null || textNode->Type is not NodeType.Text)
-                            continue;
-
-                        if (curPage == 0) // leveling
-                        {
-                            uint bracket = toVisit - visited;
-                            if (bracket > toVisit)
-                                continue;
-
-                            if (filteredList.TryGetFirst(x => x.Key == bracket, out var entry))
-                            {
-                                var label = LuminaSheets.ClientSheet<NotebookDivision>().GetRow(bracket).Name.ToString();
-
-                                if (entry.Value.Completed == entry.Value.Total)
-                                    textNode->GetAsAtkTextNode()->SetText($"{label} ✓");
-                                else
-                                    textNode->GetAsAtkTextNode()->SetText($"{label} [{entry.Value.Completed}/{entry.Value.Total}]");
-
-                            }
-                            visited++;
-                        }
-                        else if (curPage == 1) // special recipes
-                        {
-                            var curLabel = textNode->GetAsAtkTextNode()->NodeText.GetText();
-                            foreach (var (divisionId, v) in filteredList)
-                            {
-                                var divLabel = LuminaSheets.ClientSheet<NotebookDivision>().GetRow(divisionId).Name.ToString();
-                                if (curLabel == divLabel)
-                                {
-                                    var noParenLabel = curLabel.Replace("(", "").Replace(")", "");
-                                    var trimLabel = noParenLabel.Length > 12 ? noParenLabel.Substring(0, 12) + "..." : noParenLabel;
-
-                                    if (v.Completed == v.Total)
-                                        textNode->GetAsAtkTextNode()->SetText($"{trimLabel} ✓");
-                                    else
-                                        textNode->GetAsAtkTextNode()->SetText($"{trimLabel} [{v.Completed}/{v.Total}]");
-                                }
-                            }
-                        }
+                        label = label.Replace("(", "").Replace(")", "");
+                        if (label.Length > 12)
+                            label = label.Substring(0, 12) + "...";
                     }
+
+                    if (progress.Completed == progress.Total)
+                        textNode->GetAsAtkTextNode()->SetText($"{label} ✓");
+                    else
+                        textNode->GetAsAtkTextNode()->SetText($"{label} [{progress.Completed}/{progress.Total}]");
                 }
             }
             catch (Exception ex)
             {
                 ex.Log();
             }
+        }
+
+        /// <summary>
+        ///     The items a tree list is showing right now, each with the row showing it. Items share rows (the list
+        ///     hands its renderers out in turn), so this walks the items the way the list lays them out: from the scroll
+        ///     offset down, skipping collapsed groups, stopping past the bottom. A row belongs to the last item placed on it.
+        /// </summary>
+        private static unsafe List<(int Index, nint Renderer)> ShownTreeListRows(AtkComponentTreeList* list, int count)
+        {
+            var rowOwners = new Dictionary<nint, int>();
+            var listHeight = list->OwnerNode != null ? list->OwnerNode->AtkResNode.Height : 0;
+            var y = -TcTreeListItem.ScrollOffset(list);
+            var insideCollapsedGroup = false;
+            for (var i = 0; i < count; i++)
+            {
+                var item = (TcTreeListItem*)list->Items[i].Value;
+                if (item == null)
+                    continue;
+
+                if (insideCollapsedGroup)
+                {
+                    if ((item->Type & TreeListItemType.LastItemInGroup) != 0)
+                        insideCollapsedGroup = false;
+                    continue;
+                }
+
+                var itemY = y;
+                y += item->Height;
+                if ((item->Type & TreeListItemType.Group) != 0 && item->State == TreeListItemState.None)
+                    insideCollapsedGroup = true;
+
+                if (itemY + item->Height < 0 || item->Renderer == null)
+                    continue;
+
+                rowOwners[(nint)item->Renderer] = i;
+                if (itemY >= listHeight)
+                    break;
+            }
+            return rowOwners.Select(x => (x.Value, x.Key)).ToList();
         }
 
         public static RecipeWindowUI Create()
@@ -514,5 +535,18 @@ namespace Artisan
 
             return flags;
         }
+    }
+
+    /// <summary>The Crafting Log's category tree entries, as AgentRecipeNote fills the RecipeNote number array for the addon.</summary>
+    [StructLayout(LayoutKind.Explicit)]
+    internal unsafe struct RecipeNoteCategoryNumbers
+    {
+        public const int MaxCategories = 65;
+
+        [FieldOffset(0x14)] public int CategoryCount;
+        /// <summary>NotebookDivision row id, or a NotebookDivisionCategory id on a group heading.</summary>
+        [FieldOffset(0x1C)] public fixed uint CategoryIds[MaxCategories];
+        /// <summary>The low byte is the entry's tree item type.</summary>
+        [FieldOffset(0x120)] public fixed uint CategoryFlags[MaxCategories];
     }
 }

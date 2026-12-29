@@ -109,9 +109,6 @@
   <data name="DelayBetweenListCraftsSeconds" xml:space="preserve">
     <value>清單製作之間的延遲（秒）</value>
   </data>
-  <data name="DisableAllaganToolsIntegrationWithCrafting" xml:space="preserve">
-    <value>停用 Allagan Tools 與製作清單的整合</value>
-  </data>
   <data name="DisableAutoEquippingRequiredItemsForSpecial" xml:space="preserve">
     <value>停用為特殊配方自動裝備所需物品</value>
   </data>
@@ -258,9 +255,6 @@
   </data>
   <data name="OnlyFetchPricesWhenRequested" xml:space="preserve">
     <value>僅在要求時取得價格</value>
-  </data>
-  <data name="OtherPlugins" xml:space="preserve">
-    <value>其他外掛</value>
   </data>
   <data name="PauseListsIfUnableToRepair" xml:space="preserve">
     <value>無法修理時暫停清單</value>
@@ -535,5 +529,125 @@
   </data>
   <data name="GameLanguageHelp" xml:space="preserve">
     <value>變更 Artisan 直接從遊戲中讀取並顯示的內容的語言，例如物品、技能與配方名稱。自動模式使用與 Artisan 相同的語言；如果遊戲不包含該語言，則使用遊戲用戶端的語言。少數名稱始終跟隨遊戲用戶端。</value>
+  </data>
+  <data name="PluginIntegrations" xml:space="preserve">
+    <value>外掛整合</value>
+  </data>
+  <data name="PluginIntegrationsHelp" xml:space="preserve">
+    <value>Artisan 可以配合使用的其他外掛。關閉某個外掛後，即使已安裝，Artisan 也會忽略它。</value>
+  </data>
+  <data name="IntegrationsRetainers" xml:space="preserve">
+    <value>僱員</value>
+  </data>
+  <data name="IntegrationsGathering" xml:space="preserve">
+    <value>採集與狩獵</value>
+  </data>
+  <data name="IntegrationsShopping" xml:space="preserve">
+    <value>購物</value>
+  </data>
+  <data name="IntegrationReady" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="IntegrationStandby" xml:space="preserve">
+    <value>備用</value>
+  </data>
+  <data name="IntegrationTurnedOff" xml:space="preserve">
+    <value>已關閉</value>
+  </data>
+  <data name="IntegrationNotRunning" xml:space="preserve">
+    <value>未啟用</value>
+  </data>
+  <data name="IntegrationNotInstalled" xml:space="preserve">
+    <value>未安裝</value>
+  </data>
+  <data name="IntegrationRetainerItems" xml:space="preserve">
+    <value>將僱員持有的物品告知 Artisan，用於顯示僱員持有數量和補貨。如果同時有 MogVault 和 Allagan Tools，則使用 MogVault。</value>
+  </data>
+  <data name="IntegrationAutoRetainer" xml:space="preserve">
+    <value>在 Artisan 從僱員處補貨時，避免 AutoRetainer 造成干擾。</value>
+  </data>
+  <data name="IntegrationYesAlready" xml:space="preserve">
+    <value>在 Artisan 使用傳喚鈴時暫停 Yes Already，避免它替 Artisan 回應確認視窗。</value>
+  </data>
+  <data name="IntegrationMappingTheRealm" xml:space="preserve">
+    <value>從僱員處補貨時，自動走到視野內的傳喚鈴。兩者都安裝時優先於 vnavmesh 使用。</value>
+  </data>
+  <data name="IntegrationVNavmesh" xml:space="preserve">
+    <value>從僱員處補貨時，自動走到視野內的傳喚鈴。</value>
+  </data>
+  <data name="IntegrationGatherChill" xml:space="preserve">
+    <value>替你採集材料，或將材料加入其採集清單。</value>
+  </data>
+  <data name="IntegrationGatherbuddy" xml:space="preserve">
+    <value>透過材料的右鍵選單，前往其採集或釣魚地點。</value>
+  </data>
+  <data name="IntegrationFeesh" xml:space="preserve">
+    <value>捕捉清單所需的魚。</value>
+  </data>
+  <data name="IntegrationMonsterLootHunter" xml:space="preserve">
+    <value>查詢哪些怪物會掉落某個材料。Artisan 也有自己的列表。</value>
+  </data>
+  <data name="IntegrationKnightshopper" xml:space="preserve">
+    <value>從商店購買材料，或將材料加入其購物清單。</value>
+  </data>
+  <data name="IntegrationItemVendorLocation" xml:space="preserve">
+    <value>顯示販售某個材料的商店位置。Artisan 也有自己的列表。</value>
+  </data>
+  <data name="IntegrationMarketBoard" xml:space="preserve">
+    <value>查詢材料的市場布告板價格。</value>
+  </data>
+  <data name="IntegrationLifestream" xml:space="preserve">
+    <value>前往材料價格最低的伺服器的市場布告板。需要開啟「{0}」。</value>
+  </data>
+  <data name="IntegrationChatTwo" xml:space="preserve">
+    <value>在 Chat 2 中連結的物品右鍵選單中加入 Artisan 的選項。</value>
+  </data>
+  <data name="IntegrationSimpleTweaks" xml:space="preserve">
+    <value>如果啟用了與 Artisan 衝突的「Auto Focus Recipe Search」功能，則發出警告。</value>
+  </data>
+  <data name="HideSynthesisWindow" xml:space="preserve">
+    <value>隱藏遊戲的製作視窗</value>
+  </data>
+  <data name="HideSynthesisWindowHelp" xml:space="preserve">
+    <value>製作時隱藏遊戲內建的製作視窗和簡易製作視窗。Artisan 的視窗已顯示相同的資訊。</value>
+  </data>
+  <data name="SoundChime" xml:space="preserve">
+    <value>Artisan 提示音</value>
+  </data>
+  <data name="SoundGameEffect" xml:space="preserve">
+    <value>遊戲音效</value>
+  </data>
+  <data name="SoundAudioFile" xml:space="preserve">
+    <value>音訊檔案</value>
+  </data>
+  <data name="PlaySound" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="ChooseAudioFile" xml:space="preserve">
+    <value>選擇音訊檔案</value>
+  </data>
+  <data name="AudioFileNotFound" xml:space="preserve">
+    <value>找不到該檔案，因此不會播放任何聲音。</value>
+  </data>
+  <data name="SoundVolumeHelp" xml:space="preserve">
+    <value>設定 Artisan 提示音和音訊檔案的音量，不會改變遊戲本身的音量。遊戲音效則遵循遊戲內的音量設定。</value>
+  </data>
+  <data name="SoundFadeIn" xml:space="preserve">
+    <value>淡入</value>
+  </data>
+  <data name="SoundFadeOut" xml:space="preserve">
+    <value>淡出</value>
+  </data>
+  <data name="SoundFadeHelp" xml:space="preserve">
+    <value>Artisan 提示音和音訊檔案最多播放 5 秒。此處設定開頭淡入和結尾淡出所需的時長；設為 0 則關閉淡入或淡出。</value>
+  </data>
+  <data name="SoundGameEffectHelp" xml:space="preserve">
+    <value>遊戲音效透過遊戲本身的音訊播放，因此當主音量或系統音效被靜音或為 0 時將聽不到。</value>
+  </data>
+  <data name="QuickSynthProgressOnlyRecipes" xml:space="preserve">
+    <value>簡易製作僅適用僅進展求解器的配方</value>
+  </data>
+  <data name="QuickSynthProgressOnlyRecipesHelp" xml:space="preserve">
+    <value>對於品質無關緊要（無優質、無品質要求）的配方，{1}和{2}都無法使用，只有{3}適用；即使未設為簡易製作，在製作清單和{0}中也會進行簡易製作。從未製作過的配方會先正常製作一次。</value>
   </data>
 </root>

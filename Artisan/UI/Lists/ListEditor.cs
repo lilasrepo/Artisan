@@ -15,13 +15,13 @@ using ECommons.ImGuiMethods;
 using global::Artisan.CraftingLogic;
 using global::Artisan.CraftingLogic.Solvers;
 using global::Artisan.GameInterop;
-using global::Artisan.RawInformation.Character;
-using global::Artisan.UI.Tables;
+using global::Artisan.GameData.Character;
 using IPC;
 using Lumina.Excel.Sheets;
 using Newtonsoft.Json;
 using PunishLib.ImGuiMethods;
-using RawInformation;
+using GameData;
+using Retainers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -169,7 +169,7 @@ internal class ListEditor : Window, IDisposable
             lastSize = ImGui.GetWindowSize() / ImGuiHelpers.GlobalScale;
 
             // Read once: starting the list flips this mid-frame, and the Begin/EndDisabled calls below must pair up
-            var busy = Endurance.Enable || CraftingListUI.Processing;
+            var busy = Endurance.Enable || CraftingListUI.Processing || CraftingListUI.IsStoppingAfterCraft;
             var btn = ImGuiHelpers.GetButtonSize(ListsStrings.BeginCraftingList);
 
             // Nothing to craft means nothing to start
@@ -199,7 +199,7 @@ internal class ListEditor : Window, IDisposable
             }
 
             var restock = ImGuiHelpers.GetButtonSize(ListsStrings.RestockFromRetainers);
-            if (RetainerInfo.ATools)
+            if (RetainerInfo.Available)
             {
                 ImGui.SameLine();
 
@@ -223,14 +223,7 @@ internal class ListEditor : Window, IDisposable
             {
                 ImGui.SameLine();
 
-                if (!RetainerInfo.AToolsInstalled)
-                    ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudYellow), ListsStrings.PleaseInstallAllaganToolsForRetainerFeatures);
-
-                if (RetainerInfo.AToolsInstalled && !RetainerInfo.AToolsEnabled)
-                    ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudYellow), ListsStrings.PleaseEnableAllaganToolsForRetainerFeatures);
-
-                if (RetainerInfo.AToolsEnabled)
-                    ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudYellow), ListsStrings.YouHaveTurnedOffAllaganToolsIntegration);
+                ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudYellow), RetainerInfo.UnavailableReason ?? "");
             }
 
             if (ImGui.BeginTabBar("CraftingListEditor", ImGuiTabBarFlags.None))
@@ -361,13 +354,13 @@ internal class ListEditor : Window, IDisposable
 
     public void DrawRecipeSubTable()
     {
-        int colCount = RetainerInfo.ATools ? 4 : 3;
+        int colCount = RetainerInfo.Available ? 4 : 3;
         if (ImGui.BeginTable("###SubTableRecipeData", colCount, ImGuiTableFlags.Borders))
         {
             ImGui.TableSetupColumn(ListsStrings.Ingredient, ImGuiTableColumnFlags.WidthFixed);
             ImGui.TableSetupColumn(ListsStrings.Required, ImGuiTableColumnFlags.WidthFixed);
             ImGui.TableSetupColumn(CommonStrings.Inventory, ImGuiTableColumnFlags.WidthFixed);
-            if (RetainerInfo.ATools)
+            if (RetainerInfo.Available)
                 ImGui.TableSetupColumn(CommonStrings.Retainers, ImGuiTableColumnFlags.WidthFixed);
             ImGui.TableHeadersRow();
 
@@ -402,7 +395,7 @@ internal class ListEditor : Window, IDisposable
 
                         ImGui.Text($"{invcount}");
 
-                        if (RetainerInfo.ATools && RetainerInfo.CacheBuilt)
+                        if (RetainerInfo.Available && RetainerInfo.CacheBuilt)
                         {
                             ImGui.TableNextColumn();
                             int retainerCount = 0;
@@ -451,7 +444,7 @@ internal class ListEditor : Window, IDisposable
         ImGui.SameLine();
         ImGui.TextWrapped(ListsStrings.ShowOnlyRecipesYouHaveMaterialsFor);
 
-        if (P.Config.ShowOnlyCraftable && RetainerInfo.ATools)
+        if (P.Config.ShowOnlyCraftable && RetainerInfo.Available)
         {
             var showOnlyCraftableRetainers = P.Config.ShowOnlyCraftableRetainers;
             if (Widgets.ToggleSwitchLabeled("###ShowCraftableRetainersCheckbox", ref showOnlyCraftableRetainers))
@@ -687,7 +680,7 @@ internal class ListEditor : Window, IDisposable
     {
         if (P.Config.ShowOnlyCraftable && !RetainerInfo.CacheBuilt)
         {
-            if (RetainerInfo.ATools)
+            if (RetainerInfo.Available)
             {
                 var cachedRetainerItems = RetainerInfo.RetainerData.Values.FirstOrDefault()?.Count ?? 0;
                 ImGui.TextWrapped(string.Format(ListsStrings.BuildingRetainerCacheXX, cachedRetainerItems, LuminaSheets.RecipeSheet!.Select(x => x.Value).SelectMany(x => x.Ingredients()).Where(x => x.Item.RowId != 0 && x.Amount > 0).DistinctBy(x => x.Item.RowId).Count()));
@@ -799,13 +792,13 @@ internal class ListEditor : Window, IDisposable
 
         var ItemsRequired = SelectedRecipe!.Value.Ingredients();
 
-        int numRows = RetainerInfo.ATools ? 6 : 5;
+        int numRows = RetainerInfo.Available ? 6 : 5;
         if (ImGui.BeginTable("###RecipeTable", numRows, ImGuiTableFlags.Borders))
         {
             ImGui.TableSetupColumn(ListsStrings.Ingredient, ImGuiTableColumnFlags.WidthFixed);
             ImGui.TableSetupColumn(ListsStrings.Required, ImGuiTableColumnFlags.WidthFixed);
             ImGui.TableSetupColumn(CommonStrings.Inventory, ImGuiTableColumnFlags.WidthFixed);
-            if (RetainerInfo.ATools)
+            if (RetainerInfo.Available)
                 ImGui.TableSetupColumn(CommonStrings.Retainers, ImGuiTableColumnFlags.WidthFixed);
             ImGui.TableSetupColumn(ListsStrings.Method, ImGuiTableColumnFlags.WidthFixed);
             ImGui.TableSetupColumn(ListsStrings.Source, ImGuiTableColumnFlags.WidthFixed);
@@ -834,7 +827,7 @@ internal class ListEditor : Window, IDisposable
                     }
 
                     ImGui.TableNextColumn();
-                    if (RetainerInfo.ATools && RetainerInfo.CacheBuilt)
+                    if (RetainerInfo.Available && RetainerInfo.CacheBuilt)
                     {
                         int retainerCount = 0;
                         retainerCount = RetainerInfo.GetRetainerItemCount(value.Item.RowId);
@@ -1200,6 +1193,23 @@ internal class ListEditor : Window, IDisposable
 
         ImGui.Spacing();
 
+        // ---------------------------------------------------------------- progress
+        using (Widgets.Card("listSettingsProgress"))
+        {
+            Widgets.SectionHeader(FontAwesomeIcon.Tasks, ListsStrings.SettingsProgress);
+
+            if (Widgets.ToggleSwitchLabeled(ListsStrings.RemoveCraftedFromList, ref SelectedList.RemoveCraftedItems))
+                P.Config.Save();
+            Widgets.HelpMarker(ListsStrings.RemoveCraftedFromListHelp);
+
+            using (ImRaii.Disabled(!SelectedList.RemoveCraftedItems))
+            {
+                if (Widgets.ToggleSwitchLabeled(ListsStrings.DeleteListWhenEmpty, ref SelectedList.DeleteWhenEmpty))
+                    P.Config.Save();
+            }
+            Widgets.HelpMarker(ListsStrings.DeleteListWhenEmptyHelp);
+        }
+
         // ---------------------------------------------------------------- upkeep
         using (Widgets.Card("listSettingsUpkeep"))
         {
@@ -1269,6 +1279,14 @@ internal class ListEditor : Window, IDisposable
     private void DrawRecipeSettings()
     {
         var selectedListItem = RecipeSelector.Items[RecipeSelector.CurrentIdx].ID;
+        // "Remove items from the list as they're crafted" can take the selected recipe off while a list runs
+        if (!SelectedList.Recipes.Any(x => x.ID == selectedListItem))
+        {
+            RecipeSelector.Items = SelectedList.Recipes.Distinct().ToList();
+            RecipeSelector.SetCurrent(Math.Min(RecipeSelector.CurrentIdx, RecipeSelector.Items.Count - 1));
+            return;
+        }
+
         var recipe = LuminaSheets.RecipeSheet[RecipeSelector.Current.ID];
         var count = RecipeSelector.Items[RecipeSelector.CurrentIdx].Quantity;
 
@@ -1291,37 +1309,38 @@ internal class ListEditor : Window, IDisposable
 
         Widgets.SectionHeader(FontAwesomeIcon.Hashtag, ListsStrings.SectionQuantity);
 
-        var disabled = SelectedList.IsPremade;
+        // No quantity edits while a list runs: they change the list on another thread as the run reads it
+        var disabled = SelectedList.IsPremade || CraftingListUI.Processing;
 
         if (disabled)
             ImGui.BeginDisabled();
         ImGuiEx.SetNextItemFullWidth(-30);
-        ImGui.InputInt("###AdjustQuantity", ref count);
-        if (ImGui.IsItemDeactivatedAfterEdit())
+        var isChanged = ImGui.InputInt("###AdjustQuantity", ref count);
+        // The +/- buttons change it without the box ever being typed in, so take those straight away too
+        var isStepButtonPressed = isChanged && !ImGui.GetIO().WantTextInput;
+        if (ImGui.IsItemDeactivatedAfterEdit() || isStepButtonPressed)
         {
-            if (count >= 0)
+            // Done on the spot rather than in the background, so the box never shows the old amount for a frame
+            if (count >= 0 && SelectedList.Recipes.FirstOrDefault(x => x.ID == selectedListItem) is { } editedItem)
             {
-                Task.Run(() =>
+                var oldCount = editedItem.Quantity;
+                editedItem.Quantity = count;
+
+                if (SelectedList.TidyAfter)
                 {
-                    loading = true;
-                    SelectedList.Recipes.First(x => x.ID == selectedListItem).Quantity = count;
+                    // Change the sub-crafts by the difference between what the old and new amounts need, so repeated edits don't pile up
+                    var neededBefore = CraftingListUI.SubcraftsNeeded(recipe, SelectedList, oldCount);
+                    var neededAfter = CraftingListUI.SubcraftsNeeded(recipe, SelectedList, count);
+                    foreach (var subRecipeId in neededBefore.Keys.Union(neededAfter.Keys).ToList())
+                        CraftingListUI.AdjustCrafts(SelectedList, subRecipeId, neededAfter.GetValueOrDefault(subRecipeId) - neededBefore.GetValueOrDefault(subRecipeId));
 
-                    if (SelectedList.TidyAfter)
-                    {
-                        CraftingListUI.AddAllSubcrafts(recipe, SelectedList, 1, count);
-                        RecipeSelector.Items = SelectedList.Recipes.Distinct().ToList();
+                    SelectedList.SortList();
+                    RecipeSelector.Items = SelectedList.Recipes.Distinct().ToList();
+                    var newIdx = RecipeSelector.Items.IndexOf(x => x.ID == selectedListItem);
+                    RecipeSelector.SetCurrent(newIdx);
+                }
 
-                        CraftingListHelpers.TidyUpList(SelectedList);
-
-                        SelectedList.SortList();
-                        RecipeSelector.Items = SelectedList.Recipes.Distinct().ToList();
-                        var newIdx = RecipeSelector.Items.IndexOf(x => x.ID == selectedListItem);
-                        RecipeSelector.SetCurrent(newIdx);
-                    }
-
-                    P.Config.Save();
-                    loading = false;
-                });
+                P.Config.Save();
             }
             NeedsToRefreshTable = true;
         }
@@ -1772,11 +1791,18 @@ internal class RecipeSelector : ItemSelector<ListItem>
             rowInfoAt = 0;
         }
 
+        // A changed quantity rebuilds the rows straight away, or a row shows a total from the old amount for half a second
+        var quantities = new HashCode();
+        foreach (var item in Items)
+            quantities.Add((item.ID, item.Quantity));
+        var quantitiesSeen = quantities.ToHashCode();
+
         var now = Environment.TickCount64;
-        if (now - rowInfoAt < 500 && Items.Count == rowInfoCount)
+        if (now - rowInfoAt < 500 && Items.Count == rowInfoCount && quantitiesSeen == rowInfoQuantities)
             return;
         rowInfoAt = now;
         rowInfoCount = Items.Count;
+        rowInfoQuantities = quantitiesSeen;
 
         var materials = List.ListMaterials();
         var skipped = ListPlan.SkippedRecipes(List, materials);
@@ -1844,13 +1870,14 @@ internal class RecipeSelector : ItemSelector<ListItem>
 
     private readonly Dictionary<uint, float> nameWidths = new();
     private int rowInfoCount = -1;
+    private int rowInfoQuantities;
 
     /// <summary>The recipes a row feeds, by name, for its tooltip: the first few, then how many more.</summary>
     private static string FeedsIntoText(List<uint> feeds)
     {
         const int shown = 10;
         var names = string.Join(", ", feeds.Take(shown).Select(id => id.NameOfRecipe()));
-        return feeds.Count > shown ? $"{names}, … (+{feeds.Count - shown})" : names;
+        return feeds.Count > shown ? $"{names}, ... (+{feeds.Count - shown})" : names;
     }
 
     /// <summary>

@@ -1,12 +1,13 @@
-﻿using Artisan.Autocraft;
+﻿using Artisan.Retainers;
+using Artisan.Autocraft;
 using Artisan.CraftingLists;
 using Artisan.CraftingLogic;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
 using Artisan.GameInterop.CSExt;
 using Artisan.IPC;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using ECommons;
@@ -288,10 +289,10 @@ namespace Artisan.UI
 
                 if (ImGui.CollapsingHeader("IPC"))
                 {
-                    ImGui.Text($"AutoRetainer: {AutoRetainerIPC.IsEnabled()}");
+                    ImGui.Text($"AutoRetainer: {AutoRetainerIPC.IsRunning()}, paused by Artisan: {AutoRetainerIPC.PausedByUs}, busy: {AutoRetainerIPC.IsBusy()}");
                     if (ImGui.Button("Suppress"))
                     {
-                        AutoRetainerIPC.Suppress();
+                        AutoRetainerIPC.Suppress(hold: true);
                     }
                     if (ImGui.Button("Unsuppress"))
                     {
@@ -324,9 +325,34 @@ namespace Artisan.UI
                         Svc.PluginInterface.GetIpcSubscriber<object>("vnavmesh.Stop").InvokeAction();
                     }
 
+                    var mappingTheRealmPlugin = Svc.PluginInterface.InstalledPlugins.FirstOrDefault(x => x.InternalName == "MappingTheRealm" && x.IsLoaded);
+                    ImGui.Text($"MappingTheRealm version: {mappingTheRealmPlugin?.Version.ToString() ?? "not loaded"}, API version: {Navigation.MappingTheRealmApiVersion?.ToString() ?? "unavailable"}");
+                    ImGui.Text($"Navigation available: {Navigation.IsAvailable}, MappingTheRealm usable: {Navigation.MappingTheRealmUsable}, MappingTheRealm pathing for Artisan: {Navigation.MappingTheRealmPathingForArtisan}, busy: {Navigation.IsBusy}");
+                    ImGui.Text($"Summoning bell EObj IDs: {string.Join(", ", RetainerInfo.SummoningBellIds)}");
+                    if (ImGui.Button("Navigate to nearest summoning bell"))
+                    {
+                        var bell = RetainerInfo.GetNearestRetainerBell();
+                        if (!Navigation.StartMovingToNearestEobj(RetainerInfo.SummoningBellIds, bell, 1f))
+                            Notify.Error(bell is null ? "No summoning bell in sight, and MappingTheRealm isn't usable." : "Navigation couldn't start.");
+                    }
+                    ImGui.SameLine();
+                    if (ImGui.Button($"Navigate to nearest mender ({Menders.Count} known)"))
+                    {
+                        var mender = Menders.NearestInSight();
+                        if (!Navigation.StartMovingToNearestMender(mender, 1f))
+                            Notify.Error(mender is null ? "No mender in sight, and MappingTheRealm isn't usable." : "Navigation couldn't start.");
+                    }
+                    ImGui.SameLine();
+                    if (ImGui.Button("Stop navigation"))
+                    {
+                        Navigation.Stop();
+                    }
+
                     ImGui.Text($"ATools Installed: {RetainerInfo.AToolsInstalled}");
                     ImGui.Text($"ATools Enabled: {RetainerInfo.AToolsEnabled}");
-                    ImGui.Text($"ATools Allowed: {RetainerInfo.ATools}");
+                    ImGui.Text($"MogVault Installed: {RetainerInfo.MogVaultInstalled}");
+                    ImGui.Text($"MogVault Enabled: {RetainerInfo.MogVaultEnabled}");
+                    ImGui.Text($"Retainer Counts From: {RetainerInfo.CurrentProvider}");
 
                     if (ImGui.Button("Artisan Craft X"))
                     {
@@ -345,6 +371,32 @@ namespace Artisan.UI
                     if (ImGui.Button("Reset back to non-temp solver"))
                     {
                         IPC.IPC.SetTempSolverBackToNormal(Endurance.RecipeID);
+                    }
+
+                    if (Svc.PluginInterface.InstalledPlugins.Any(x => x.IsLoaded && x.InternalName == "PandorasBox") && ImGui.TreeNode("Pandora's Box Features"))
+                    {
+                        var names = Svc.PluginInterface.GetIpcSubscriber<List<string>>("PandorasBox.GetFeatures").InvokeFunc();
+                        var internalNames = Svc.PluginInterface.GetIpcSubscriber<List<string>>("PandorasBox.GetFeaturesInternal").InvokeFunc();
+                        foreach (var (name, internalName) in names.Zip(internalNames))
+                        {
+                            var enabled = Svc.PluginInterface.GetIpcSubscriber<string, bool?>($"PandorasBox.GetFeatureEnabledInternal").InvokeFunc(internalName) ?? false;
+                            if (ImGui.Checkbox($"{name}###Pandora{internalName}", ref enabled))
+                                TogglePandoraFeature(internalName);
+
+                            var configs = Svc.PluginInterface.GetIpcSubscriber<string, List<string>?>("PandorasBox.GetConfigsInternal").InvokeFunc(internalName);
+                            if (configs is not { Count: > 0 })
+                                continue;
+
+                            ImGui.Indent();
+                            foreach (var config in configs)
+                            {
+                                var configEnabled = Svc.PluginInterface.GetIpcSubscriber<string, string, bool?>("PandorasBox.GetConfigEnabledInternal").InvokeFunc(internalName, config) ?? false;
+                                if (ImGui.Checkbox($"{config}###Pandora{internalName}{config}", ref configEnabled))
+                                    Svc.PluginInterface.GetIpcSubscriber<string, string, bool, object>("PandorasBox.SetConfigEnabledInternal").InvokeAction(internalName, config, configEnabled);
+                            }
+                            ImGui.Unindent();
+                        }
+                        ImGui.TreePop();
                     }
                 }
 
@@ -719,15 +771,6 @@ namespace Artisan.UI
                 if (ImGui.Button("Toggle Walk"))
                     Control.Instance()->IsWalking = !Control.Instance()->IsWalking;
 
-                if (ImGui.Button($"Pandora IPC"))
-                {
-                    var state = Svc.PluginInterface.GetIpcSubscriber<string, bool?>($"PandorasBox.GetFeatureEnabled").InvokeFunc("Auto-Fill Numeric Dialogs");
-                    Svc.Log.Debug($"State of Auto-Fill Numeric Dialogs: {state}");
-                    Svc.PluginInterface.GetIpcSubscriber<string, bool, object>($"PandorasBox.SetFeatureEnabled").InvokeAction("Auto-Fill Numeric Dialogs", !(state ?? false));
-                    state = Svc.PluginInterface.GetIpcSubscriber<string, bool?>($"PandorasBox.GetFeatureEnabled").InvokeFunc("Auto-Fill Numeric Dialogs");
-                    Svc.Log.Debug($"State of Auto-Fill Numeric Dialogs after setting: {state}");
-                }
-
                 if (ImGui.Button("Set Ingredients"))
                 {
                     CraftingListFunctions.SetIngredients();
@@ -780,6 +823,15 @@ namespace Artisan.UI
                 AgentInventoryContext.Instance()->UseItem(ticket);
             else
                 Telepo.Instance()->Teleport(aetheryte, 0);
+        }
+
+        private static void TogglePandoraFeature(string feature)
+        {
+            var state = Svc.PluginInterface.GetIpcSubscriber<string, bool?>($"PandorasBox.GetFeatureEnabledInternal").InvokeFunc(feature);
+            Svc.Log.Debug($"State of {feature} {state}");
+            Svc.PluginInterface.GetIpcSubscriber<string, bool, object>($"PandorasBox.SetFeatureEnabledInternal").InvokeAction(feature, !(state ?? false));
+            state = Svc.PluginInterface.GetIpcSubscriber<string, bool?>($"PandorasBox.GetFeatureEnabledInternal").InvokeFunc(feature);
+            Svc.Log.Debug($"State of {feature} after setting: {state}");
         }
 
         private static void DrawRecipeEntry(string tag, RecipeNoteRecipeEntry* e)

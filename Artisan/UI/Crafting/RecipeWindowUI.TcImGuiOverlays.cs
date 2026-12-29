@@ -1,9 +1,8 @@
 ﻿using Artisan.Autocraft;
 using Artisan.CraftingLists;
-using Artisan.FCWorkshops;
 using Artisan.GameInterop;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Artisan.UI;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
@@ -25,8 +24,26 @@ using System.Text.RegularExpressions;
 using TerraFX.Interop.Windows;
 using static ECommons.GenericHelpers;
 
-namespace Artisan
+namespace Artisan.UI
 {
+    // porting-note(api13): CS 6966 does not name these AtkComponentTreeListItem / AtkComponentList fields. Offsets from CS 9653:
+    // both structs have the same size there (0x48 / 0x1B0) and every field named in both versions is at the same offset.
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit, Size = 0x48)]
+    internal unsafe struct TcTreeListItem
+    {
+        [System.Runtime.InteropServices.FieldOffset(0x30)] public AtkComponentListItemRenderer* Renderer;
+        [System.Runtime.InteropServices.FieldOffset(0x40)] public ushort Height;
+        [System.Runtime.InteropServices.FieldOffset(0x42)] public TreeListItemState State;
+        [System.Runtime.InteropServices.FieldOffset(0x43)] public TreeListItemType Type;
+
+        public static int ScrollOffset(AtkComponentTreeList* list) => *(int*)((byte*)list + 0x12C);
+    }
+
+    [Flags]
+    internal enum TreeListItemType : byte { None = 0, LastItemInGroup = 1, Group = 2, SectionHeader = 4 }
+
+    internal enum TreeListItemState : byte { None = 0, Expanded = 1 }
+
     // TC-only (api13): upstream moved these overlays to KamiToolKit native nodes (UI/Native/*, Compile-Removed on
     // TC -- W-tool-KamiToolKit-NodeBase). Without them the Recipe Log loses its Craft-X row and the GC supply /
     // workshop "Create Crafting List" buttons. These are TC's previous ImGui implementations, carried forward from

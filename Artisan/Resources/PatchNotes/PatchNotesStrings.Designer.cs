@@ -556,11 +556,137 @@ namespace Artisan.Resources.PatchNotes {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The {0} integration has been snapped out of existence for now. WahTools changed how other plugins work with it, but don&apos;t worry, it will return in Avengers: Doomsday (or once WahTools adds back the features Artisan needs, whichever comes first)..
+        /// </summary>
+        internal static string V504FeeshDisabled {
+            get {
+                return ResourceManager.GetString("V504FeeshDisabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Artisan can now find out what your retainers hold from MogVault instead of Allagan Tools, so all retainer features work with either one. If you have both, it uses MogVault unless you turn MogVault off in {0} &gt; {1}..
+        /// </summary>
+        internal static string V504MogVault {
+            get {
+                return ResourceManager.GetString("V504MogVault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There&apos;s a new &quot;{2}&quot; button in {0} &gt; {1}. It removes the solver, consumables and expert settings saved for every recipe, which can also make Artisan&apos;s config file much smaller. It can&apos;t be undone..
+        /// </summary>
+        internal static string V504ResetRecipeConfigs {
+            get {
+                return ResourceManager.GetString("V504ResetRecipeConfigs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The {0} integration has been un-snapped and is back. It works with the current version of WahTools again..
+        /// </summary>
+        internal static string V505FeeshRestored {
+            get {
+                return ResourceManager.GetString("V505FeeshRestored", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New setting &quot;{0}&quot; in {1} &gt; {2}: hides the game&apos;s synthesis and quick synthesis windows while you craft, since Artisan&apos;s own windows already show the same information..
+        /// </summary>
+        internal static string V505HideCraftingWindows {
+            get {
+                return ResourceManager.GetString("V505HideCraftingWindows", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New IPC calls let other plugins make and manage crafting lists: Artisan.CreateList, Artisan.ImportList (takes an Export List string), Artisan.OpenList and Artisan.DeleteList..
+        /// </summary>
+        internal static string V505ListIpc {
+            get {
+                return ResourceManager.GetString("V505ListIpc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is now integrated for summoning bells: when you restock from retainers, it can walk you to a summoning bell in sight. If you also have {1}, {0} is used first. Please switch from {1} to {0} before Evercold launches..
+        /// </summary>
+        internal static string V505MappingTheRealm {
+            get {
+                return ResourceManager.GetString("V505MappingTheRealm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New list setting &quot;{0}&quot;: each finished craft is taken off the list, so it only shows what&apos;s left to make. Turn on &quot;{1}&quot; as well, and the list is deleted once everything on it is made. The toggles below only set the default for new lists. Lists you already have keep their own settings, which you can change in each list&apos;s settings..
+        /// </summary>
+        internal static string V505RemoveCraftedItems {
+            get {
+                return ResourceManager.GetString("V505RemoveCraftedItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to What&apos;s new in Artisan.
         /// </summary>
         internal static string WindowTitle {
             get {
                 return ResourceManager.GetString("WindowTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to While {0} runs, its page now shows its progress, how many came out HQ or failed, how long it has been going and roughly how long is left..
+        /// </summary>
+        internal static string V506RepeatStatus {
+            get {
+                return ResourceManager.GetString("V506RepeatStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New ways for {0} to stop: once you own enough of the item, or after a time limit. Find them under {0} &gt; {1}..
+        /// </summary>
+        internal static string V506RepeatStopConditions {
+            get {
+                return ResourceManager.GetString("V506RepeatStopConditions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} can run a command when it finishes, such as an /echo or another plugin's command. Find it under {0} &gt; {1}..
+        /// </summary>
+        internal static string V506RepeatFinishCommand {
+            get {
+                return ResourceManager.GetString("V506RepeatFinishCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Settings that affect {0} (the finish sound, stopping when repairs fail and stopping for the Duty Finder) are now on its page too, so they're all in one place. They're still in {1} as well..
+        /// </summary>
+        internal static string V506RepeatSettingsTogether {
+            get {
+                return ResourceManager.GetString("V506RepeatSettingsTogether", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sounds have been reworked. They no longer turn down the game's own audio while they play. Each one (finishing {0}, finishing a list, errors) can now be the Artisan chime, one of the game's sound effects or an audio file of your own, and a play button lets you hear it while you set it up. The chime and audio files play for at most 5 seconds, with fade-in and fade-out lengths you can set. Find them under {1} &gt; {2} &gt; {3}..
+        /// </summary>
+        internal static string V506Sounds {
+            get {
+                return ResourceManager.GetString("V506Sounds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New setting "{3}" in {0} &gt; {1} &gt; {2}: recipes where quality can't matter, so only the Progress Only Solver fits them, are quick synthesised in crafting lists and {4} even when they aren't set to quick synth..
+        /// </summary>
+        internal static string V506QuickSynthProgressOnly {
+            get {
+                return ResourceManager.GetString("V506QuickSynthProgressOnly", resourceCulture);
             }
         }
     }

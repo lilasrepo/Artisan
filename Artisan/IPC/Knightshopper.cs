@@ -1,4 +1,4 @@
-using Artisan.RawInformation;
+using Artisan.GameData;
 using Dalamud.Plugin.Ipc;
 using ECommons;
 using ECommons.DalamudServices;
@@ -63,9 +63,9 @@ namespace Artisan.IPC
             Cancel();
         }
 
-        internal static bool CanImport => _openImportPreview?.HasFunction == true;
+        internal static bool CanImport => Integrations.Knightshopper.Enabled && _openImportPreview?.HasFunction == true;
 
-        internal static bool CanBuy => _startItems?.HasFunction == true;
+        internal static bool CanBuy => Integrations.Knightshopper.Enabled && _startItems?.HasFunction == true;
 
         internal static bool IsBuying
         {

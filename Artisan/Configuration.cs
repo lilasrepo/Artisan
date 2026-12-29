@@ -2,7 +2,7 @@
 using Artisan.CraftingLogic;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
-using Artisan.UI.Tables;
+using Artisan.UI;
 using Dalamud.Configuration;
 using ECommons.DalamudServices;
 using Newtonsoft.Json.Linq;
@@ -19,7 +19,7 @@ namespace Artisan
     public class Configuration : IPluginConfiguration
     {
         /// <summary>The config layout this build writes; older files are brought up to it by <see cref="ConvertConfig"/>.</summary>
-        public const int CurrentVersion = 5;
+        public const int CurrentVersion = 6;
         public int Version { get; set; } = CurrentVersion;
         public bool AutoMode
         {
@@ -97,6 +97,12 @@ namespace Artisan
 
         public bool EnduranceStopFail = false;
         public bool EnduranceStopNQ = false;
+        public bool EnduranceStopAtOwned = false;
+        public int EnduranceOwnedTarget = 999;
+        public bool EnduranceTimeLimit = false;
+        public int EnduranceTimeLimitMinutes = 60;
+        public bool EnduranceRunFinishCommand = false;
+        public string EnduranceFinishCommand = string.Empty;
 
         public int RepairPercent = 50;
 
@@ -108,6 +114,8 @@ namespace Artisan
 
         public bool MaxQuantityMode = false;
         public bool HideQuestHelper = false;
+        /// <summary>Hide the game's synthesis and quick synthesis windows while crafting.</summary>
+        public bool HideSynthesisWindow = false;
         /// <summary>The accent colour of Artisan's theme; one of <see cref="UI.Theme.AccentPresets"/> unless edited by hand.</summary>
         public System.Numerics.Vector4 AccentColor = new(1f, 0.451f, 0.345f, 1f); // coral #FF7358
         /// <summary>Use the light palette of Artisan's theme instead of the dark one.</summary>
@@ -127,6 +135,11 @@ namespace Artisan
         ///     normal craft with the Progress Only solver rather than the item's own, then quick synth the rest.
         /// </summary>
         public bool ProgressOnlyToUnlockQuickSynth = false;
+        /// <summary>
+        ///     Quick synth recipes that only the Progress Only solver fits (neither Standard nor Expert, as quality
+        ///     can't matter), in lists and Repeat Crafting, even when they aren't set to quick synth.
+        /// </summary>
+        public bool QuickSynthProgressOnlyRecipes = false;
 
         /// <summary>A box around a crystal in the crafting log when there aren't enough of it for the selected recipe.</summary>
         public bool HighlightMissingCrystals = true;
@@ -155,17 +168,25 @@ namespace Artisan
         public bool PlaySoundError = false;
 
         public float SoundVolume = 0.25f;
+        public int SoundFadeInMs = 100;
+        public int SoundFadeOutMs = 500;
+        public Autocraft.SoundChoice RepeatFinishedSound = new();
+        public Autocraft.SoundChoice ListFinishedSound = new();
+        public Autocraft.SoundChoice ErrorSound = new();
 
         public bool DefaultListMateria = false;
         public bool DefaultListSkip = false;
         public bool DefaultListRepair = false;
         public int DefaultListRepairPercent = 50;
         public bool DefaultListQuickSynth = false;
+        public bool DefaultListRemoveCrafted = false;
+        public bool DefaultListDeleteWhenEmpty = false;
         public bool DefaultAdjustQuantities = true;
         public bool ResetTimesToAdd = false;
         public bool ListProgressBarsFinishedOnly = false;
         public bool SkipMacroStepIfUnable = false;
-        public bool DisableAllaganTools = false;
+        /// <summary>The plugins Artisan mustn't work with, by <see cref="IPC.Integrations.Integration.Id"/>.</summary>
+        public HashSet<string> DisabledIntegrations = new();
         public bool DisableMacroArtisanRecommendation = false;
         public bool HideContextMenus = false;
         public int ContextMenuLoops = 1;
@@ -432,14 +453,14 @@ namespace Artisan
             {
                 // The ingredients table gained a Desynthesis source filter; saved filters from before it should show it
                 if (json["ShowItemsV1"] is JValue { Type: JTokenType.Integer } filter)
-                    json["ShowItemsV1"] = (long)filter | (long)UI.Tables.ItemFilter.Desynthesis;
+                    json["ShowItemsV1"] = (long)filter | (long)UI.ItemFilter.Desynthesis;
             }
 
             if (version <= 3)
             {
                 // ...and then Gardening, Other sources and Special content
                 if (json["ShowItemsV1"] is JValue { Type: JTokenType.Integer } filter)
-                    json["ShowItemsV1"] = (long)filter | (long)(UI.Tables.ItemFilter.Gardening | UI.Tables.ItemFilter.OtherSources | UI.Tables.ItemFilter.SpecialContent);
+                    json["ShowItemsV1"] = (long)filter | (long)(UI.ItemFilter.Gardening | UI.ItemFilter.OtherSources | UI.ItemFilter.SpecialContent);
             }
 
             if (version <= 4)
@@ -448,6 +469,17 @@ namespace Artisan
                 if ((bool?)json["UseQualityStarter"] == true)
                     json["StandardOpener"] = (int)StandardOpener.Reflect;
                 json.Remove("UseQualityStarter");
+            }
+
+            if (version <= 5)
+            {
+                // Allagan Tools' own switch became one of a list of them
+                var disabled = new JArray();
+                if ((bool?)json["DisableAllaganTools"] == true)
+                    disabled.Add(IPC.Integrations.AllaganTools.Id);
+                if ((bool?)json["DisableMogVault"] == true)
+                    disabled.Add(IPC.Integrations.MogVault.Id);
+                json["DisabledIntegrations"] = disabled;
             }
         }
     }

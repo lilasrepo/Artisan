@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using static Artisan.CraftingLogic.Solvers.ExpertSolverProfiles;
-using Skills = Artisan.RawInformation.Character.Skills;
+using Skills = Artisan.GameData.Character.Skills;
 
 namespace Artisan.CraftingLogic;
 

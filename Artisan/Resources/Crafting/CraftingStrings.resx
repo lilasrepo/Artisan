@@ -174,7 +174,7 @@
     <value>Restock: {0}</value>
   </data>
   <data name="NativeInstallAllaganTools" xml:space="preserve">
-    <value>Please install and enable Allagan Tools for retainer restock features.</value>
+    <value>Please install and enable Allagan Tools or MogVault for retainer restock features.</value>
   </data>
   <data name="NativeRestock" xml:space="preserve">
     <value>Restock</value>
@@ -329,5 +329,8 @@ To change Raphael solver usage, go to Settings &gt; Raphael Solver Settings.</va
   </data>
   <data name="ExpectedCompletes" xml:space="preserve">
     <value>Completes</value>
+  </data>
+  <data name="QuitSynthesis" xml:space="preserve">
+    <value>Quit Synthesis</value>
   </data>
 </root>

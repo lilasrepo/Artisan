@@ -1,10 +1,10 @@
-﻿using Artisan.RawInformation;
+﻿using Artisan.GameData;
 using System;
 using System.Collections.Concurrent;
 using System.Linq;
 using System.Threading.Tasks;
 using Condition = Artisan.CraftingLogic.CraftData.Condition;
-using Skills = Artisan.RawInformation.Character.Skills;
+using Skills = Artisan.GameData.Character.Skills;
 
 namespace Artisan.CraftingLogic.Solvers;
 

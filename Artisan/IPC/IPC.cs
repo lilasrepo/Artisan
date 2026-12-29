@@ -2,7 +2,8 @@
 using Artisan.CraftingLists;
 using Artisan.CraftingLogic;
 using Artisan.GameInterop;
-using Artisan.RawInformation;
+using Artisan.GameData;
+using Artisan.UI;
 using Dalamud.Plugin.Services;
 using ECommons;
 using ECommons.DalamudServices;
@@ -69,6 +70,10 @@ namespace Artisan.IPC
 
             Svc.PluginInterface.GetIpcProvider<Dictionary<int, string>>("Artisan.GetLists").RegisterFunc(GetLists);
             Svc.PluginInterface.GetIpcProvider<int, object>("Artisan.StartListById").RegisterAction(StartListById);
+            Svc.PluginInterface.GetIpcProvider<string, uint[], int[], int>("Artisan.CreateList").RegisterFunc(CreateList);
+            Svc.PluginInterface.GetIpcProvider<string, int>("Artisan.ImportList").RegisterFunc(ImportList);
+            Svc.PluginInterface.GetIpcProvider<int, object>("Artisan.OpenList").RegisterAction(OpenList);
+            Svc.PluginInterface.GetIpcProvider<int, object>("Artisan.DeleteList").RegisterAction(DeleteList);
             Svc.PluginInterface.GetIpcProvider<int, uint, uint>("Artisan.GetRelicToolListId").RegisterFunc(GetRelicToolListId);
 
             Svc.PluginInterface.GetIpcProvider<ushort, int, object>("Artisan.CraftItemWithSubcrafts").RegisterAction(CraftItemWithSubcrafts);
@@ -126,6 +131,10 @@ namespace Artisan.IPC
 
             Svc.PluginInterface.GetIpcProvider<Dictionary<int, string>>("Artisan.GetLists").UnregisterFunc();
             Svc.PluginInterface.GetIpcProvider<int, object>("Artisan.StartListById").UnregisterAction();
+            Svc.PluginInterface.GetIpcProvider<string, uint[], int[], int>("Artisan.CreateList").UnregisterFunc();
+            Svc.PluginInterface.GetIpcProvider<string, int>("Artisan.ImportList").UnregisterFunc();
+            Svc.PluginInterface.GetIpcProvider<int, object>("Artisan.OpenList").UnregisterAction();
+            Svc.PluginInterface.GetIpcProvider<int, object>("Artisan.DeleteList").UnregisterAction();
             Svc.PluginInterface.GetIpcProvider<int, uint, uint>("Artisan.GetRelicToolListId").UnregisterFunc();
 
             Svc.PluginInterface.GetIpcProvider<ushort, int, object>("Artisan.CraftItemWithSubcrafts").UnregisterAction();
@@ -198,7 +207,7 @@ namespace Artisan.IPC
             {
                 PreCrafting.Tasks.Add((() => PreCrafting.TaskSelectRecipe(recipe.Value), TimeSpan.FromMilliseconds(500)));
                 P.TM.Enqueue(() => PreCrafting.Tasks.Count == 0);
-                P.TM.DelayNext(100);
+                P.TM.EnqueueDelay(100);
                 P.TM.Enqueue(() =>
                 {
                     Endurance.IPCOverride = true;
@@ -559,6 +568,64 @@ namespace Artisan.IPC
             return RelicToolPremadeLists.TryGetListId(stepOrdinal, craftTypeSlot, out uint listId) ? listId : 0;
         }
 
+        /// <summary>Makes a new crafting list and returns its ID.</summary>
+        /// <param name="recipeIds">Recipe sheet rows, crafted in this order, so put pre-crafts first.</param>
+        /// <param name="craftCounts">How many times to craft each recipe (not how many items to end up with).</param>
+        public static int CreateList(string name, uint[] recipeIds, int[] craftCounts)
+        {
+            if (recipeIds.Length != craftCounts.Length)
+                throw new ArgumentException("recipeIds and craftCounts must be the same length.");
+
+            var list = new NewCraftingList { Name = name };
+            for (var i = 0; i < recipeIds.Length; i++)
+            {
+                if (!LuminaSheets.RecipeSheet.ContainsKey(recipeIds[i]))
+                    throw new ArgumentException($"Recipe {recipeIds[i]} does not exist.");
+                if (craftCounts[i] <= 0)
+                    throw new ArgumentException($"Recipe {recipeIds[i]} must be crafted at least once.");
+
+                list.Recipes.Add(new ListItem { ID = recipeIds[i], Quantity = craftCounts[i] });
+            }
+
+            list.SetID();
+            list.Save(true);
+            return list.ID;
+        }
+
+        /// <summary>Adds a list in the format "Export List" copies to the clipboard and returns its new ID.</summary>
+        public static int ImportList(string json)
+        {
+            if (!json.TryParseJson<NewCraftingList>(out var list) || list == null)
+                throw new ArgumentException("Not an Artisan list export.");
+
+            list.IsPremade = false;
+            list.SetID();
+            CraftingListUI.SaveAndAskAboutSettings(list);
+            return list.ID;
+        }
+
+        /// <summary>Opens a list's editor window, as "/artisan lists &lt;ID&gt;" does.</summary>
+        public static void OpenList(int listId)
+        {
+            if (CraftingListUI.Processing)
+                throw new Exception("Unable to open a list while one is being processed.");
+
+            _ = new ListEditor(GetOwnList(listId));
+        }
+
+        public static void DeleteList(int listId)
+        {
+            var list = GetOwnList(listId);
+            if (CraftingListUI.Processing && CraftingListUI.selectedList.ID == listId)
+                throw new Exception("Unable to delete the list being processed.");
+
+            CraftingListUI.DeleteList(list);
+        }
+
+        // Premade lists aren't included: they can't be edited or deleted.
+        private static NewCraftingList GetOwnList(int listId)
+            => P.Config.NewCraftingLists.FirstOrDefault(x => x.ID == listId) ?? throw new Exception("List ID does not exist.");
+
         /// <summary>
         /// Starts a crafting list by its ID.
         /// </summary>
@@ -574,6 +641,9 @@ namespace Artisan.IPC
 
             if (Endurance.Enable)
                 throw new Exception("Cannot start list while Repeat Crafting (Endurance) is active. Please stop it and try again.");
+
+            if (CraftingListUI.IsStoppingAfterCraft)
+                throw new Exception("Cannot start a list while the last one is finishing its final craft. Try again once it ends.");
 
             CraftingListUI.selectedList = list;
             CraftingListUI.StartList();

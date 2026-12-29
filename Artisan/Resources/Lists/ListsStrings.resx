@@ -360,10 +360,10 @@ Step 5. Give your list a name and click import.</value>
     <value>Please add items to your list to populate the ingredients tab.</value>
   </data>
   <data name="PleaseEnableAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>Please enable Allagan Tools for retainer features.</value>
+    <value>Please enable Allagan Tools or MogVault for retainer features.</value>
   </data>
   <data name="PleaseInstallAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>Please install Allagan Tools for retainer features.</value>
+    <value>Please install Allagan Tools or MogVault for retainer features.</value>
   </data>
   <data name="PleaseRunThisRecipeInTheSimulator" xml:space="preserve">
     <value>Please run this recipe in the simulator for results.</value>
@@ -562,7 +562,7 @@ This will also adjust the ingredient table's remaining column and colour validat
   </data>
   <data name="YouCanExtendTheFunctionalityOfThe" xml:space="preserve">
     <value>You can extend the functionality of the table by installing the following plugins:
-- Allagan Tools (Enables all retainer features)
+- Allagan Tools or MogVault (Enables all retainer features)
 - Item Vendor Lookup
 - Gatherbuddy
 - Gather &amp; Chill (Gather items or add them to its gather list)
@@ -573,8 +573,8 @@ This will also adjust the ingredient table's remaining column and colour validat
   <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
     <value>You do not have quick synth consumables enabled. Turn this on?</value>
   </data>
-  <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
-    <value>You have turned off Allagan Tools integration.</value>
+  <data name="YouHaveTurnedOffXIntegration" xml:space="preserve">
+    <value>You have turned off {0} integration.</value>
   </data>
   <data name="NewList" xml:space="preserve">
     <value>New List</value>
@@ -868,7 +868,7 @@ This will also adjust the ingredient table's remaining column and colour validat
     <value>Dropped by</value>
   </data>
   <data name="LoadingMonsterLocations" xml:space="preserve">
-    <value>Loading monster locations…</value>
+    <value>Loading monster locations...</value>
   </data>
   <data name="OpenInMonsterLootHunter" xml:space="preserve">
     <value>Open in Monster Loot Hunter</value>
@@ -1007,5 +1007,59 @@ This will also adjust the ingredient table's remaining column and colour validat
   </data>
   <data name="AddEverythingToKnightshopperListHelp" xml:space="preserve">
     <value>Opens a Knightshopper import preview with everything you still need that vendors sell, from every category. What this list crafts itself is left out. Nothing is bought until you save the list and start it there.</value>
+  </data>
+  <data name="SendToNotInstalled" xml:space="preserve">
+    <value>{0} isn't installed.</value>
+  </data>
+  <data name="SendToTurnedOff" xml:space="preserve">
+    <value>{0} is turned off in Artisan. Turn it back on in {1}, in the settings.</value>
+  </data>
+  <data name="SendToNotRunning" xml:space="preserve">
+    <value>{0} is installed but not enabled. Enable it in the plugin installer.</value>
+  </data>
+  <data name="SendToNeedsUpdate" xml:space="preserve">
+    <value>Your version of {0} is too old for this. Update it to use this.</value>
+  </data>
+  <data name="SendToNothingFromVendors" xml:space="preserve">
+    <value>Nothing you still need here is sold by a vendor.</value>
+  </data>
+  <data name="SettingsProgress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="RemoveCraftedFromList" xml:space="preserve">
+    <value>Remove items from the list as they're crafted</value>
+  </data>
+  <data name="RemoveCraftedFromListHelp" xml:space="preserve">
+    <value>Each finished craft lowers that recipe's amount by one, and a recipe is taken off the list when it reaches zero. Crafts that are skipped, failed or cancelled stay on the list.</value>
+  </data>
+  <data name="KeepListSettingsQuestion" xml:space="preserve">
+    <value>"{0}" has its own settings. Keep them, or use your default list settings?</value>
+  </data>
+  <data name="KeepListSettings" xml:space="preserve">
+    <value>Keep its settings</value>
+  </data>
+  <data name="UseDefaultListSettings" xml:space="preserve">
+    <value>Use my defaults</value>
+  </data>
+  <data name="StopAfterThisCraft" xml:space="preserve">
+    <value>Stop after this craft</value>
+  </data>
+  <data name="StoppingAfterThisCraft" xml:space="preserve">
+    <value>Stopping once this craft finishes...</value>
+  </data>
+  <data name="DeleteListWhenEmpty" xml:space="preserve">
+    <value>Delete the list once it's empty</value>
+  </data>
+  <data name="DeleteListWhenEmptyHelp" xml:space="preserve">
+    <value>When the last item is crafted and taken off the list, the list is deleted. Needs "Remove items from the list as they're crafted".</value>
+  </data>
+  <data name="BellPromptTextNearestAnywhere" xml:space="preserve">
+    <value>You're not close enough to a summoning bell to restock. Head to the nearest one with MappingTheRealm and restock?</value>
+  </data>
+  <data name="HeadingToNearestBell" xml:space="preserve">
+    <value>Heading to the nearest summoning bell...</value>
+  </data>
+  <data name="GoThere" xml:space="preserve">
+    <value>Go there</value>
   </data>
 </root>

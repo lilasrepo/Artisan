@@ -360,10 +360,10 @@
     <value>Veuillez ajouter des objets à votre liste pour remplir l'onglet des ingrédients.</value>
   </data>
   <data name="PleaseEnableAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>Veuillez activer Allagan Tools pour les fonctions liées aux servants.</value>
+    <value>Veuillez activer Allagan Tools ou MogVault pour les fonctions liées aux servants.</value>
   </data>
   <data name="PleaseInstallAllaganToolsForRetainerFeatures" xml:space="preserve">
-    <value>Veuillez installer Allagan Tools pour les fonctions liées aux servants.</value>
+    <value>Veuillez installer Allagan Tools ou MogVault pour les fonctions liées aux servants.</value>
   </data>
   <data name="PleaseRunThisRecipeInTheSimulator" xml:space="preserve">
     <value>Veuillez lancer cette recette dans le simulateur pour obtenir des résultats.</value>
@@ -562,7 +562,7 @@ Cela ajuste également la colonne "restant" du tableau des ingrédients et la va
   </data>
   <data name="YouCanExtendTheFunctionalityOfThe" xml:space="preserve">
     <value>Vous pouvez étendre les fonctionnalités du tableau en installant les plugins suivants :
-- Allagan Tools (active toutes les fonctions liées aux servants)
+- Allagan Tools ou MogVault (active toutes les fonctions liées aux servants)
 - Item Vendor Lookup
 - Gatherbuddy
 - Gather &amp; Chill (récolter des objets ou les ajouter à sa liste de récolte)
@@ -573,8 +573,8 @@ Cela ajuste également la colonne "restant" du tableau des ingrédients et la va
   <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
     <value>Les consommables pour la synthèse rapide ne sont pas activés. Les activer ?</value>
   </data>
-  <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
-    <value>Vous avez désactivé l'intégration d'Allagan Tools.</value>
+  <data name="YouHaveTurnedOffXIntegration" xml:space="preserve">
+    <value>Vous avez désactivé l'intégration de {0}.</value>
   </data>
   <data name="NewList" xml:space="preserve">
     <value>Nouvelle liste</value>
@@ -868,7 +868,7 @@ Cela ajuste également la colonne "restant" du tableau des ingrédients et la va
     <value>Butin de</value>
   </data>
   <data name="LoadingMonsterLocations" xml:space="preserve">
-    <value>Chargement des emplacements des monstres…</value>
+    <value>Chargement des emplacements des monstres...</value>
   </data>
   <data name="OpenInMonsterLootHunter" xml:space="preserve">
     <value>Ouvrir dans Monster Loot Hunter</value>
@@ -994,7 +994,7 @@ Cela ajuste également la colonne "restant" du tableau des ingrédients et la va
     <value>Knightshopper n'a pas pu ouvrir l'aperçu d'importation : {0}</value>
   </data>
   <data name="SendTo" xml:space="preserve">
-    <value>Envoyer à…</value>
+    <value>Envoyer à...</value>
   </data>
   <data name="AddAllToKnightshopperList" xml:space="preserve">
     <value>Tout ajouter à une liste Knightshopper</value>
@@ -1003,9 +1003,63 @@ Cela ajuste également la colonne "restant" du tableau des ingrédients et la va
     <value>Ouvre un aperçu d'importation dans Knightshopper avec tout ce qu'il manque encore dans cette catégorie et que vendent des marchands. Rien n'est acheté tant que vous n'y avez pas enregistré et lancé la liste.</value>
   </data>
   <data name="ExportMenu" xml:space="preserve">
-    <value>Exporter…</value>
+    <value>Exporter...</value>
   </data>
   <data name="AddEverythingToKnightshopperListHelp" xml:space="preserve">
     <value>Ouvre un aperçu d'importation dans Knightshopper avec tout ce qu'il vous manque encore et que vendent des marchands, toutes catégories confondues. Ce que la liste fabrique elle-même n'est pas inclus. Rien n'est acheté tant que vous n'y avez pas enregistré et lancé la liste.</value>
+  </data>
+  <data name="SendToNotInstalled" xml:space="preserve">
+    <value>{0} n'est pas installé.</value>
+  </data>
+  <data name="SendToTurnedOff" xml:space="preserve">
+    <value>{0} est désactivé dans Artisan. Réactivez-le dans les paramètres, section {1}.</value>
+  </data>
+  <data name="SendToNotRunning" xml:space="preserve">
+    <value>{0} est installé mais pas activé. Activez-le dans l'installateur de plugins.</value>
+  </data>
+  <data name="SendToNeedsUpdate" xml:space="preserve">
+    <value>Votre version de {0} est trop ancienne pour cela. Mettez-la à jour pour l'utiliser.</value>
+  </data>
+  <data name="SendToNothingFromVendors" xml:space="preserve">
+    <value>Aucun des objets qu'il vous manque ici n'est vendu par un marchand.</value>
+  </data>
+  <data name="SettingsProgress" xml:space="preserve">
+    <value>Progression</value>
+  </data>
+  <data name="RemoveCraftedFromList" xml:space="preserve">
+    <value>Retirer de la liste les objets fabriqués</value>
+  </data>
+  <data name="RemoveCraftedFromListHelp" xml:space="preserve">
+    <value>Chaque fabrication terminée réduit de un la quantité de la recette, qui est retirée de la liste une fois à zéro. Les fabrications ignorées, ratées ou annulées restent sur la liste.</value>
+  </data>
+  <data name="KeepListSettingsQuestion" xml:space="preserve">
+    <value>« {0} » a ses propres paramètres. Les conserver, ou utiliser vos paramètres de liste par défaut ?</value>
+  </data>
+  <data name="KeepListSettings" xml:space="preserve">
+    <value>Conserver ses paramètres</value>
+  </data>
+  <data name="UseDefaultListSettings" xml:space="preserve">
+    <value>Utiliser mes paramètres par défaut</value>
+  </data>
+  <data name="StopAfterThisCraft" xml:space="preserve">
+    <value>Arrêter après cet objet</value>
+  </data>
+  <data name="StoppingAfterThisCraft" xml:space="preserve">
+    <value>Arrêt une fois cet objet terminé...</value>
+  </data>
+  <data name="DeleteListWhenEmpty" xml:space="preserve">
+    <value>Supprimer la liste une fois vide</value>
+  </data>
+  <data name="DeleteListWhenEmptyHelp" xml:space="preserve">
+    <value>Lorsque le dernier objet est fabriqué et retiré de la liste, la liste est supprimée. Nécessite le retrait des objets fabriqués.</value>
+  </data>
+  <data name="BellPromptTextNearestAnywhere" xml:space="preserve">
+    <value>Vous n'êtes pas assez près d'une sonnette pour vous réapprovisionner. Rejoindre la plus proche avec MappingTheRealm et se réapprovisionner ?</value>
+  </data>
+  <data name="HeadingToNearestBell" xml:space="preserve">
+    <value>Déplacement vers la sonnette la plus proche...</value>
+  </data>
+  <data name="GoThere" xml:space="preserve">
+    <value>S'y rendre</value>
   </data>
 </root>

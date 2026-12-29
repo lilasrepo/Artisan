@@ -8,7 +8,7 @@ using System;
 using System.Numerics;
 using Direction = FFXIVClientStructs.FFXIV.Component.GUI.AtkCursorNavigationDirection;
 
-namespace Artisan.UI.KTK
+namespace Artisan.UI
 {
     internal unsafe class NativeListButtons
     {

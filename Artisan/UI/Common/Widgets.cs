@@ -185,6 +185,18 @@ internal static class Widgets {
         return changed;
     }
 
+    /// <summary>
+    ///     While open, what's drawn doesn't count towards the width of a window that sizes itself to its contents. For
+    ///     anything that fills or wraps to the window's width, which would otherwise hold it at that width for good.
+    /// </summary>
+    public static WidthlessScope Widthless() => new(ImGuiP.GetCurrentWindow());
+
+    internal readonly struct WidthlessScope(ImGuiWindowPtr window) : IDisposable {
+        private readonly float _maxX = window.DC.CursorMaxPos.X;
+
+        public void Dispose() => window.DC.CursorMaxPos.X = _maxX;
+    }
+
     /// <summary>The height of a <see cref="NavItem"/> row.</summary>
     public static float NavRowHeight => Theme.LineRow(34f);
 

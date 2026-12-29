@@ -1,4 +1,4 @@
-using Artisan.RawInformation;
+using Artisan.GameInterop;
 using Dalamud.Interface.Textures;
 using Dalamud.Interface.Textures.TextureWraps;
 using ECommons.DalamudServices;
@@ -9,7 +9,7 @@ using KamiToolKit.Nodes;
 using System;
 using System.Numerics;
 
-namespace Artisan.UI.KTK
+namespace Artisan.UI
 {
     /// <summary>
     ///     The highlight around the hotbar action to press next, drawn as part of the game's own hotbar

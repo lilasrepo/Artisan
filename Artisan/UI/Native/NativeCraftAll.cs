@@ -1,7 +1,8 @@
-﻿using Artisan.Autocraft;
+﻿using Artisan.Retainers;
+using Artisan.Autocraft;
 using Artisan.GameInterop;
 using Artisan.IPC;
-using Artisan.RawInformation;
+using Artisan.GameData;
 using ECommons;
 using ECommons.Logging;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -16,7 +17,7 @@ using System.Linq;
 using System.Numerics;
 using Direction = FFXIVClientStructs.FFXIV.Component.GUI.AtkCursorNavigationDirection;
 
-namespace Artisan.UI.KTK
+namespace Artisan.UI
 {
     internal unsafe class NativeCraftAll
     {
@@ -156,6 +157,12 @@ namespace Artisan.UI.KTK
         #region Addon events
         private void OnUpdate(AtkUnitBase* addon)
         {
+            // Right after a reload Allagan Tools / MogVault answer a moment late, so the "please install" note can go up
+            // with them running: once one answers, rebuild with the restock buttons
+            var isProviderNowReady = owner == addon && AToolsLabel is not null && RetainerInfo.ProviderEnabled;
+            if (isProviderNowReady)
+                DisposeNodes();
+
             // This OnUpdate is only registered for the regular recipe note.
             if (!regularSetupFailed && (SynthesizeAll is null || SynthesizeXCounter is null))
                 RegularOnSetup(addon);
@@ -297,7 +304,7 @@ namespace Artisan.UI.KTK
                 };
                 SynthesizeXCounter.AttachNode(SynthesizeAll, NodePosition.AfterTarget);
 
-                if (RetainerInfo.AToolsEnabled)
+                if (RetainerInfo.ProviderEnabled)
                 {
                     CreateRestockNodes(addon, SynthesizeAll, SynthesizeXCounter);
                 }
@@ -306,11 +313,13 @@ namespace Artisan.UI.KTK
                     AToolsLabel = new()
                     {
                         Position = new Vector2(12, SynthesizeXCounter.Y + SynthesizeXCounter.Height),
-                        Size = new Vector2(140, 36),
-                        String = CraftingStrings.NativeInstallAllaganTools,
+                        Size = new Vector2(SynthesizeAll.X + SynthesizeAll.Width - 12, 36),
                         FontSize = 12,
+                        LineSpacing = 14,
                         NodeId = 100013
                     };
+                    AToolsLabel.AddTextFlags(TextFlags.MultiLine, TextFlags.WordWrap);
+                    AToolsLabel.String = CraftingStrings.NativeInstallAllaganTools;
                     AToolsLabel.AttachNode(SynthesizeXCounter, NodePosition.AfterTarget);
                 }
 
@@ -463,7 +472,7 @@ namespace Artisan.UI.KTK
         {
             if (RestockButton is null) return;
 
-            RestockButton.IsEnabled = UI.BellPromptWindow.BellAvailable && RetainerInfo.AToolsEnabled;
+            RestockButton.IsEnabled = UI.BellPromptWindow.BellAvailable && RetainerInfo.ProviderEnabled;
 
             var itemIds = GetSelectedRecipeItemIds();
             var crystals = itemIds.Where(IsCrystal).ToList();

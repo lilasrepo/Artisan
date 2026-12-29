@@ -1,21 +1,21 @@
 ﻿global using Player = ECommons.GameHelpers.Player;
+using Artisan.Retainers;
 using Artisan.Autocraft;
-using Artisan.ContextMenus;
+using Artisan.UI;
 using Artisan.CraftingLists;
 using Artisan.CraftingLogic;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
 using Artisan.IPC;
-using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
-using Artisan.UI;
+using Artisan.GameData;
+using Artisan.GameData.Character;
 using Artisan.Universalis;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Command;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
 using ECommons;
-using ECommons.Automation.LegacyTaskManager;
+using ECommons.Automation.NeoTaskManager;
 using ECommons.DalamudServices;
 using ECommons.Logging;
 // using KamiToolKit; // TODO(api13): KamiToolKit wall (W-tool-KamiToolKit-NodeBase); UI/Native/** is Compile-Removed
@@ -65,11 +65,11 @@ public unsafe class Artisan : IDalamudPlugin
         P.Config = Configuration.Load();
         Localization.Init();
 
-        TM = new();
-        CTM = new();
+        TM = new(new(timeLimitMS: 10000, abortOnTimeout: false, abortOnError: false));
+        CTM = new(new(timeLimitMS: 10000, abortOnTimeout: false, abortOnError: false));
 #if !DEBUG
-        TM.ShowDebug = false;
-        CTM.ShowDebug = false;
+        TM.DefaultConfiguration.ShowDebug = false;
+        CTM.DefaultConfiguration.ShowDebug = false;
 #endif
         ws = new();
         ri = new();
@@ -103,6 +103,7 @@ public unsafe class Artisan : IDalamudPlugin
         CraftingProcessor.Setup();
         ConsumableChecker.Init();
         Endurance.Init();
+        SoundPlayer.Init();
         try
         {
             IngredientSelector = new RecipeNoteIngredientSelector(Svc.Hook, Svc.Log);
@@ -115,13 +116,14 @@ public unsafe class Artisan : IDalamudPlugin
         IPC.IPC.Init();
         Feesh.Init();
         Knightshopper.Init();
-        VNavmesh.Init();
+        Navigation.Init();
         RetainerInfo.Init();
         CraftingListContextMenu.Init();
         UniversalsisClient = new();
 
         EnduranceCraftWatcher.Setup();
         QuickSynthTiming.Setup();
+        RecipeWindowUI.SetupRecipeCompletion();
         ws.AddWindow(RecipeWindowUI.Create());
         ws.AddWindow(RecipeWindowUI.AddCraftMenuWindow());
         ws.AddWindow(RecipeWindowUI.AddCosmicCraftMenuWindow());
@@ -240,9 +242,11 @@ public unsafe class Artisan : IDalamudPlugin
 
         CharacterInfo.UpdateCharaStats();
         Crafting.Update();
+        SynthesisWindowHider.Update();
         //SimpleTweaks.DisableImprovedLogTweak();
         PreCrafting.Update();
         Endurance.Update();
+        CraftingListFunctions.DeleteEmptiedLists();
 
         if (cw.RepeatTrial && !Endurance.Enable)
         {
@@ -286,9 +290,11 @@ public unsafe class Artisan : IDalamudPlugin
 
         EnduranceCraftWatcher.Dispose();
         QuickSynthTiming.Dispose();
+        RecipeWindowUI.DisposeRecipeCompletion();
         PreCrafting.Dispose();
         CraftingProcessor.Dispose();
         Crafting.Dispose();
+        SynthesisWindowHider.Dispose();
 
         LuminaSheets.Dispose();
 
@@ -300,6 +306,7 @@ public unsafe class Artisan : IDalamudPlugin
         Svc.ClientState.Logout -= OnLogout;
         Svc.ClientState.Login -= OnLogin;
         Endurance.Dispose();
+        SoundPlayer.Dispose();
         IngredientSelector?.Dispose();
         RetainerInfo.Dispose();
         IPC.IPC.Dispose();
@@ -343,7 +350,7 @@ public unsafe class Artisan : IDalamudPlugin
                         {
                             if (subcommands.Length >= 3 && subcommands[2].ToLower() == "start")
                             {
-                                if (!Endurance.Enable)
+                                if (!Endurance.Enable && !CraftingListUI.IsStoppingAfterCraft)
                                 {
                                     CraftingListUI.selectedList = P.Config.NewCraftingLists.First(x => x.ID == id);
                                     CraftingListUI.StartList();

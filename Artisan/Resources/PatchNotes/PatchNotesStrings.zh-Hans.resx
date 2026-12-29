@@ -226,4 +226,46 @@
   <data name="V503SendTo" xml:space="preserve">
     <value>在清单的“{0}”标签页中，将材料发送给其他插件的按钮现已合并到“{1}”菜单中：每个分类一个，整个清单一个。两个导出按钮也合并为一个“{2}”菜单。</value>
   </data>
+  <data name="V504MogVault" xml:space="preserve">
+    <value>Artisan 现在可以通过 MogVault 代替 Allagan Tools 获取雇员持有的物品，所有雇员功能使用其中任意一个即可。如果两者都有，则使用 MogVault，除非在{0} &gt; {1}中将其关闭。</value>
+  </data>
+  <data name="V504ResetRecipeConfigs" xml:space="preserve">
+    <value>{0} &gt; {1}中新增了“{2}”按钮。它会删除为所有配方保存的求解器、消耗品和高难度设置，也可能大幅减小 Artisan 配置文件的大小。此操作无法撤销。</value>
+  </data>
+  <data name="V504FeeshDisabled" xml:space="preserve">
+    <value>{0}的联动暂时被一个响指打没了。WahTools 更改了与其他插件的协作方式，不过别担心，它将在《复仇者联盟：毁灭日》中回归（或者等 WahTools 重新提供 Artisan 所需的功能，看哪个先到）。</value>
+  </data>
+  <data name="V505FeeshRestored" xml:space="preserve">
+    <value>{0}的联动被一个响指带回来了。现在可以再次配合最新版 WahTools 使用。</value>
+  </data>
+  <data name="V505ListIpc" xml:space="preserve">
+    <value>新增的 IPC 调用让其他插件可以创建和管理制作列表：Artisan.CreateList、Artisan.ImportList（接受导出列表的字符串）、Artisan.OpenList 和 Artisan.DeleteList。</value>
+  </data>
+  <data name="V505RemoveCraftedItems" xml:space="preserve">
+    <value>新的清单设置“{0}”：每完成一次制作就会从清单中移除，只显示剩余要制作的内容。同时开启“{1}”，全部制作完成后会删除该清单。下方开关只设置新清单的默认值。已有的清单保留各自的设置，可在每个清单的设置中更改。</value>
+  </data>
+  <data name="V505HideCraftingWindows" xml:space="preserve">
+    <value>在{1} &gt; {2}中新增设置“{0}”：制作时隐藏游戏自带的制作窗口和简易制作窗口，因为 Artisan 的窗口已显示相同的信息。</value>
+  </data>
+  <data name="V505MappingTheRealm" xml:space="preserve">
+    <value>{0}现已为传唤铃提供联动：从雇员处补货时，可以自动走到视野内的传唤铃。如果同时安装了{1}，将优先使用{0}。请在 Evercold 上线前从{1}切换到{0}。</value>
+  </data>
+  <data name="V506RepeatStatus" xml:space="preserve">
+    <value>{0}运行时，其页面现在会显示进度、HQ 与失败数量、已用时间以及大约剩余时间。</value>
+  </data>
+  <data name="V506RepeatStopConditions" xml:space="preserve">
+    <value>{0}新增停止条件：持有足够数量的物品后，或达到时间限制后。位于 {0} &gt; {1}。</value>
+  </data>
+  <data name="V506RepeatFinishCommand" xml:space="preserve">
+    <value>{0}现在可以在完成时执行一条指令，例如 /echo 或其他插件的指令。位于 {0} &gt; {1}。</value>
+  </data>
+  <data name="V506RepeatSettingsTogether" xml:space="preserve">
+    <value>影响{0}的设置（完成提示音、无法修理时停止、因任务搜索器而停止）现在也集中显示在其页面上。{1}中仍然保留。</value>
+  </data>
+  <data name="V506Sounds" xml:space="preserve">
+    <value>声音已重做。播放时不会再降低游戏本身的音量。每种声音（{0}完成、列表完成、出错）现在都可以选择 Artisan 提示音、游戏音效或你自己的音频文件，并可在设置时通过播放按钮试听。提示音和音频文件最多播放 5 秒，淡入和淡出时长可调。位于 {1} &gt; {2} &gt; {3}。</value>
+  </data>
+  <data name="V506QuickSynthProgressOnly" xml:space="preserve">
+    <value>{0} &gt; {1} &gt; {2} 中新增设置“{3}”：品质无关紧要、只适用仅进展求解器的配方，即使未设为简易制作，在制作清单和{4}中也会进行简易制作。</value>
+  </data>
 </root>

@@ -174,7 +174,7 @@
     <value>Auffüllen: {0}</value>
   </data>
   <data name="NativeInstallAllaganTools" xml:space="preserve">
-    <value>Bitte installiere und aktiviere Allagan Tools, um die Auffüllfunktionen über Gehilfen zu nutzen.</value>
+    <value>Bitte installiere und aktiviere Allagan Tools oder MogVault, um die Auffüllfunktionen über Gehilfen zu nutzen.</value>
   </data>
   <data name="NativeRestock" xml:space="preserve">
     <value>Auffüllen</value>
@@ -329,5 +329,8 @@ Um die Verwendung durch den Raphael-Solver zu ändern, gehe zu Einstellungen &gt
   </data>
   <data name="ExpectedCompletes" xml:space="preserve">
     <value>Gelingt</value>
+  </data>
+  <data name="QuitSynthesis" xml:space="preserve">
+    <value>Synthese abbrechen</value>
   </data>
 </root>

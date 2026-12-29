@@ -3,7 +3,7 @@ using System.Buffers;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using Condition = Artisan.CraftingLogic.CraftData.Condition;
-using Skills = Artisan.RawInformation.Character.Skills;
+using Skills = Artisan.GameData.Character.Skills;
 
 namespace Artisan.CraftingLogic.Solvers;
 

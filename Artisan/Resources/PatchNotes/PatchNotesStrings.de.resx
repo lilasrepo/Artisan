@@ -226,4 +226,46 @@
   <data name="V503SendTo" xml:space="preserve">
     <value>Im Reiter „{0}“ einer Liste sind die Schaltflächen, mit denen du Zutaten an andere Plugins schickst, jetzt in Menüs namens „{1}“ zusammengefasst: eines bei jeder Überschrift und eines für die ganze Liste. Die beiden Export-Schaltflächen sind jetzt ein Menü „{2}“.</value>
   </data>
+  <data name="V504MogVault" xml:space="preserve">
+    <value>Artisan kann jetzt auch über MogVault statt Allagan Tools abfragen, was deine Gehilfen besitzen, sodass alle Gehilfen-Funktionen mit beiden Plugins funktionieren. Hast du beide, wird MogVault verwendet, außer du schaltest es unter {0} &gt; {1} aus.</value>
+  </data>
+  <data name="V504ResetRecipeConfigs" xml:space="preserve">
+    <value>Unter {0} &gt; {1} gibt es die neue Schaltfläche „{2}“. Sie entfernt die für alle Rezepte gespeicherten Solver, Verbrauchsgegenstände und Experten-Einstellungen, wodurch auch Artisans Konfigurationsdatei deutlich kleiner werden kann. Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="V504FeeshDisabled" xml:space="preserve">
+    <value>Die Integration von {0} wurde vorerst weggeschnippt. WahTools hat geändert, wie andere Plugins damit zusammenarbeiten, aber keine Sorge: Sie kehrt in Avengers: Doomsday zurück (oder sobald WahTools die Funktionen wieder bereitstellt, die Artisan benötigt – je nachdem, was zuerst passiert).</value>
+  </data>
+  <data name="V505FeeshRestored" xml:space="preserve">
+    <value>Die Integration von {0} wurde zurückgeschnippt und ist wieder da. Sie funktioniert mit der aktuellen Version von WahTools.</value>
+  </data>
+  <data name="V505ListIpc" xml:space="preserve">
+    <value>Neue IPC-Aufrufe erlauben anderen Plugins, Herstellungslisten zu erstellen und zu verwalten: Artisan.CreateList, Artisan.ImportList (nimmt einen Text aus „Liste exportieren“), Artisan.OpenList und Artisan.DeleteList.</value>
+  </data>
+  <data name="V505RemoveCraftedItems" xml:space="preserve">
+    <value>Neue Listeneinstellung „{0}“: Jede abgeschlossene Herstellung wird von der Liste genommen, sodass sie nur noch zeigt, was noch zu fertigen ist. Aktiviere zusätzlich „{1}“, dann wird die Liste gelöscht, sobald alles hergestellt ist. Die Schalter unten legen nur die Standardwerte für neue Listen fest. Bestehende Listen behalten ihre eigenen Einstellungen, die du in den Einstellungen jeder Liste ändern kannst.</value>
+  </data>
+  <data name="V505HideCraftingWindows" xml:space="preserve">
+    <value>Neue Einstellung „{0}“ unter {1} &gt; {2}: Blendet die Synthese- und Schnellsynthese-Fenster des Spiels beim Herstellen aus, da Artisans eigene Fenster dieselben Informationen bereits anzeigen.</value>
+  </data>
+  <data name="V505MappingTheRealm" xml:space="preserve">
+    <value>{0} ist jetzt für Krämerklingeln integriert: Wenn du über Gehilfen auffüllst, kann es dich zu einer sichtbaren Krämerklingel laufen lassen. Hast du auch {1}, wird {0} zuerst verwendet. Bitte wechsle vor dem Start von Evercold von {1} zu {0}.</value>
+  </data>
+  <data name="V506RepeatStatus" xml:space="preserve">
+    <value>Während die {0} läuft, zeigt ihre Seite jetzt den Fortschritt, wie viele HQ wurden oder fehlschlugen, wie lange sie schon läuft und wie lange es ungefähr noch dauert.</value>
+  </data>
+  <data name="V506RepeatStopConditions" xml:space="preserve">
+    <value>Neue Möglichkeiten, die {0} zu beenden: sobald du genug von dem Gegenstand besitzt oder nach einem Zeitlimit. Zu finden unter {0} &gt; {1}.</value>
+  </data>
+  <data name="V506RepeatFinishCommand" xml:space="preserve">
+    <value>Die {0} kann nach Abschluss einen Befehl ausführen, etwa ein /echo oder den Befehl eines anderen Plugins. Zu finden unter {0} &gt; {1}.</value>
+  </data>
+  <data name="V506RepeatSettingsTogether" xml:space="preserve">
+    <value>Einstellungen, die die {0} betreffen (der Abschlusston, das Beenden bei fehlgeschlagener Reparatur und das Beenden für die Inhaltssuche), sind jetzt auch auf ihrer Seite, damit alles an einem Ort ist. Sie sind weiterhin auch unter {1} zu finden.</value>
+  </data>
+  <data name="V506Sounds" xml:space="preserve">
+    <value>Die Töne wurden überarbeitet. Sie senken beim Abspielen nicht mehr die Lautstärke des Spiels. Jeder Ton (Ende der {0}, Ende einer Liste, Fehler) kann jetzt der Artisan-Klang, ein Soundeffekt des Spiels oder eine eigene Audiodatei sein, und mit einer Abspieltaste kannst du ihn beim Einrichten anhören. Der Artisan-Klang und Audiodateien werden höchstens 5 Sekunden lang abgespielt, mit einstellbarer Ein- und Ausblendung. Zu finden unter {1} &gt; {2} &gt; {3}.</value>
+  </data>
+  <data name="V506QuickSynthProgressOnly" xml:space="preserve">
+    <value>Neue Einstellung „{3}“ unter {0} &gt; {1} &gt; {2}: Rezepte, bei denen die Qualität keine Rolle spielen kann und daher nur der Nur-Fortschritt-Solver passt, werden in Herstellungslisten und in {4} per Schnellsynthese hergestellt, auch wenn sie nicht auf Schnellsynthese eingestellt sind.</value>
+  </data>
 </root>
