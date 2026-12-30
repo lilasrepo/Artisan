@@ -26,8 +26,8 @@ internal static class TcMenu
                 var current = Property(i)?.GetValue(manifest) as string;
                 Original[i] = current == Texts[i][2] ? Texts[i][1] : current;
             }
-            Show(pi.UiLanguage == "tw");
-            pi.LanguageChanged += code => Show(code == "tw");
+            Show(pi.UiLanguage is "tw" or "zh");
+            pi.LanguageChanged += code => Show(code is "tw" or "zh");
             // Dalamud saves the manifest to disk on the next load: put the English back when this plugin unloads.
             var context = global::System.Runtime.Loader.AssemblyLoadContext.GetLoadContext(typeof(TcMenu).Assembly);
             if (context != null) context.Unloading += _ => Show(false);

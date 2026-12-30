@@ -89,7 +89,7 @@ namespace Artisan.Resources
         /// </summary>
         internal static void Apply()
         {
-            var code = string.IsNullOrEmpty(P.Config?.Language) ? Svc.PluginInterface.UiLanguage : P.Config.Language;
+            var code = string.IsNullOrEmpty(P.Config?.Language) ? (Svc.PluginInterface.UiLanguage is "zh" ? "tw" : Svc.PluginInterface.UiLanguage) : P.Config.Language; // TC: Dalamud reports "zh" on a Traditional Chinese Windows when no language was chosen
             var culture = ResolveCulture(code);
 
             foreach (var property in CultureProperties.Value)
