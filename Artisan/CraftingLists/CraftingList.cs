@@ -266,7 +266,8 @@ namespace Artisan.CraftingLists
         {
             if (list.Recipes.Count == 0 && !isNew) return false;
 
-            list.Recipes.RemoveAll(x => LuminaSheets.RecipeSheet?[x.ID].Number == 0);
+            // porting-note(api13): a list from the international client can hold recipes TC does not have
+            list.Recipes.RemoveAll(x => LuminaSheets.RecipeSheet != null && (!LuminaSheets.RecipeSheet.TryGetValue(x.ID, out var recipe) || recipe.Number == 0));
 
             if (applyDefaults)
                 list.ApplyDefaultSettings();

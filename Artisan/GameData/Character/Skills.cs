@@ -80,7 +80,7 @@ namespace Artisan.GameData.Character
         public static int Level(this Skills skill)
         {
             var id = skill.ActionId(Job.CRP);
-            return id >= 100000 ? LuminaSheets.CraftActions[id].ClassJobLevel : LuminaSheets.ActionSheet[id].ClassJobLevel;
+            return id >= 100000 ? LuminaSheets.CraftActions[id].ClassJobLevel : LuminaSheets.ActionSheet.TryGetValue(id, out var row) ? row.ClassJobLevel : 0;
         }
 
         public static uint ActionId(this Skills skill, Job job) => skill is Skills.MaterialMiracle ? (uint)Skills.MaterialMiracle : skill is Skills.SteadyHand ? (uint)Skills.SteadyHand : job is >= Job.CRP and <= Job.CUL ? _skillToAction[SkillIndex(skill), job - Job.CRP] : 0;

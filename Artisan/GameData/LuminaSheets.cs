@@ -234,25 +234,28 @@ namespace Artisan.GameData
             if (skill == Skills.TouchCombo) return "Touch Combo";
             if (skill == Skills.TouchComboRefined) return "Touch Combo (Refined Touch Route)";
             var id = skill.ActionId(ECommons.ExcelServices.Job.CRP);
-            return id == 0 ? "Artisan Recommendation" : id < 100000 ? Svc.Data.GetExcelSheet<Action>(language)[id].Name.ToString() : Svc.Data.GetExcelSheet<CraftAction>(language)[id].Name.ToString();
+            // porting-note(api13): TC 7.20 has no SteadyHand (46843). A throw here left the expert solver settings half drawn and disabled.
+            return id == 0 ? "Artisan Recommendation" : id < 100000 ? Svc.Data.GetExcelSheet<Action>(language).GetRowOrDefault(id)?.Name.ToString() ?? MissingActionName(skill) : Svc.Data.GetExcelSheet<CraftAction>(language)[id].Name.ToString();
         }
+
+        private static string MissingActionName(Skills skill) => skill == Skills.SteadyHand ? "Stellar Steady Hand" : skill.ToString();
 
         public static ushort IconOfAction(this Skills skill, ECommons.ExcelServices.Job job)
         {
             var id = skill.ActionId(job);
-            return id == 0 ? default : id < 100000 ? LuminaSheets.ActionSheet[id].Icon : LuminaSheets.CraftActions[id].Icon;
+            return id == 0 ? default : id < 100000 ? (LuminaSheets.ActionSheet.TryGetValue(id, out var row) ? row.Icon : default) : LuminaSheets.CraftActions[id].Icon;
         }
 
         public static int StandardCPCost(this Skills skill)
         {
             var id = skill.ActionId(ECommons.ExcelServices.Job.CRP);
-            return id == 0 ? 0 : id < 100000 ? LuminaSheets.ActionSheet[id].PrimaryCostValue : LuminaSheets.CraftActions[id].Cost;
+            return id == 0 ? 0 : id < 100000 ? (LuminaSheets.ActionSheet.TryGetValue(id, out var row) ? row.PrimaryCostValue : 0) : LuminaSheets.CraftActions[id].Cost;
         }
 
         public static string GetSkillDescription(this Skills skill)
         {
             var id = skill.ActionId(ECommons.ExcelServices.Job.CRP);
-            string description = id == 0 ? "" : id < 100000 ? Svc.Data.GetExcelSheet<ActionTransient>(LuminaSheets.Language).GetRow(id).Description.ToDalamudString().ToString() : LuminaSheets.CraftActions[id].Description.ToDalamudString().ToString();
+            string description = id == 0 ? "" : id < 100000 ? Svc.Data.GetExcelSheet<ActionTransient>(LuminaSheets.Language).GetRowOrDefault(id)?.Description.ToDalamudString().ToString() ?? "" : LuminaSheets.CraftActions[id].Description.ToDalamudString().ToString();
             description = skill switch
             {
                 Skills.BasicSynthesis => description.Replace($": %", $": 100%/120%").Replace($"効率：", $"効率：100/120").Replace($"Effizienz: ", $"Effizienz: 100/120"),

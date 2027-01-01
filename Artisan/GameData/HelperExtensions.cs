@@ -160,7 +160,7 @@ namespace Artisan.GameData
                 Condition.Malleable => LuminaSheets.AddonSheet[13455].Text.ToString(),
                 Condition.Primed => LuminaSheets.AddonSheet[13454].Text.ToString(),
                 Condition.GoodOmen => LuminaSheets.AddonSheet[14214].Text.ToString(),
-                Condition.Robust => LuminaSheets.AddonSheet[14218].Text.ToString(),
+                Condition.Robust => LuminaSheets.AddonSheet.TryGetValue(14218, out var robust) ? robust.Text.ToString() : "Robust",
                 Condition.Unknown => "Unknown",
                 _ => throw new System.NotImplementedException()
             };
